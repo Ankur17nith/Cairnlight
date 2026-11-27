@@ -1,0 +1,224 @@
+# Cairnlight: build plan (15 days)
+
+Working notes, not the public README. Spec: `spec.md`.
+Rule of the plan: I do **one day's block per request** ("do day N"), then stop.
+
+## Deadline math
+
+Submissions close **2026-12-18 01:00 UTC** (06:30 IST). Day 15 is "submission-ready".
+Start by **Dec 2** at the latest to keep a two-day buffer; starting Nov 28 leaves five.
+
+## Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| On-chain | Gno, `gno = "0.9"`, `cur realm` crossing style | The only option. Syntax verified against master d825b6e. |
+| `errfp` (fingerprints) | Go, restricted to the stdlib subset Gno supports | One source compiles as a Go library and deploys as a `p/` package. Parity test proves they agree. |
+| Template extractor | Go (`go/ast`) | Walks gnovm + gno.land sources for error format strings. Beats my grep (730 rough hits). |
+| CLI, verifier, MCP | Go, one static binary | gno-mcp is Go; reuse `gnolang/gno` v1.8.0 client and the official `modelcontextprotocol/go-sdk`. No second toolchain. |
+| Bench harness | Go + Anthropic HTTP API | Keeps the repo single-language. Needs your API key (Day 12). |
+| Frontend | Decided after you pick a direction (see `frontend-reference.md`). Default: Vite + React + TS static site reading the chain over RPC. | Same stack Beacon shipped; Adena via `window.adena`. |
+| CI | GitHub Actions: `go test`, `gno test`, `gno lint`, nightly drift job | Cards re-prove themselves on every Gno release. |
+| Video | `brag-slim` skill + `ffmpeg` + headless Chromium | Both installed here. Reference needed from you on Day 15. |
+
+## Repo layout
+
+```
+cairnlight/
+  p/errfp/            Go + Gno shared source (single copy, build-tagged)
+  r/cairnlight/          the realm (gno.mod, *.gno, *_test.gno, filetests/)
+  cmd/cairnlight/        CLI: why, post, verify, attest, scan, mcp
+  internal/           extractor, verifier, bench, chain client
+  cards/              one folder per fix card: card.toml, broken/, fixed/, fix_test.gno
+  bench/              task set + results
+  web/                frontend (after sign-off)
+  docs/               architecture, security, bench method, demo-script, plan
+  scripts/            gate.sh, commit.sh, seed.sh
+```
+
+## Working agreements
+
+- **Commits:** small, one idea each, imperative lowercase subject, author = you (set per-repo with `git config`). No co-author trailers, no tool names, no session links. `scripts/commit.sh` runs the gate and refuses to commit on red.
+- **Gate (`scripts/gate.sh`):** `go vet`, `go test ./...`, `gno lint` and `gno test` on every package, card proof run on changed cards.
+- **Docs voice:** see the next section. Applies to README, docs/, commit messages, and the video script.
+- **Numbers:** only ones a command produced. Each lives next to the command that made it.
+
+## Writing so it reads like a person wrote it
+
+1. Open the README with the problem and a pasted real error, not a tagline.
+2. First person where it's natural ("I pinned v1.7.1 and v1.8.0 because...").
+3. A **Known limits** section with things that actually don't work yet.
+4. Concrete over adjectival. "Fingerprints 730 VM error templates" beats "comprehensive coverage".
+5. Banned words: seamless, robust, leverage, powerful, cutting-edge, comprehensive, empower, unlock, supercharge, "in today's".
+6. No emoji headings, no feature-grid of three cards, no "Why Cairnlight?" bullet wall. Vary sentence length. Allow a joke if it's true.
+7. Every claim links to a file, a test or a command. Real screenshots only.
+8. Dated notes ("measured 2026-12-09 on onyx-1") instead of timeless marketing.
+
+## Daily plan
+
+Each day: tasks, then **done when**, then the commit slices I'll make.
+
+### Day 1: Foundations and the fingerprint core
+- BR-1 Logo: already done (see "Logo" below and `docs/brand.md`). FE-1 uses it.
+- Repo init, licence, `.gitignore`, `gate.sh`, `commit.sh`, CI skeleton, README stub that states real status.
+- Pin Gno toolchain to v1.8.0 in a Makefile target (build `gno` from the tag).
+- Capture an **error corpus**: ~40 real stderr outputs from deliberately broken realms (extend the PoC: `std` imports, `crossing()`, bad `cur`, missing `Render`, name/path mismatch, etc.).
+- `p/errfp` v0 in Go: normalizer (paths, `file:line:col`, addresses, numbers, pkgpaths) with table tests against the corpus.
+- **Done when:** `go test ./p/errfp` green on the corpus; `make toolchain` builds gno v1.8.0.
+- Commits: `init repo`, `add gate and commit scripts`, `pin gno toolchain to v1.8.0`, `add error corpus`, `normalize error text`, `add errfp table tests`.
+
+### Day 2: Template extractor and matcher
+- `internal/extract`: `go/ast` walk over gnovm + gno.land for `errors.New`, `fmt.Errorf`, `panic(...)`, typecheck codes; emit `templates.json`.
+- Compile templates to matchers (`%d`, `%q`, `%s`, `%v`); stable ID `gno:<code>:<hash>`.
+- Coverage report: how many corpus errors map to a template.
+- **Done when:** `templates.json` generated from v1.8.0; corpus match rate printed and committed; unmatched errors get a generic fallback ID.
+- Commits: `extract error templates`, `compile templates to matchers`, `stable fingerprint ids`, `report corpus coverage`.
+
+### Day 3: errfp inside Gno, with a parity test
+- Port errfp to the Gno-supported stdlib subset; build tags so one source serves both.
+- `gno test` + filetests; parity test: Go and Gno fingerprints identical over the full corpus.
+- Get a key and onyx-1 faucet funds; reserve the namespace (need your input, see "Inputs").
+- Deploy `p/errfp/v0` to onyx-1.
+- **Done when:** parity test green; package visible on gnoweb with source.
+- Commits: `make errfp buildable under gno`, `add parity test`, `add errfp filetests`, `deploy notes for onyx-1`.
+
+### Day 4: Realm v0 (cards and questions)
+- `r/cairnlight`: types, `avl` indexes (by fingerprint, tag, author), `seqid` ids.
+- `PostCard`, `Ask`, `LinkCard`, size caps (4 KB per file), `chain.Emit` events.
+- Never return mutable trees; table of exported funcs reviewed against `gno-security.md`.
+- **Done when:** `gno test ./r/cairnlight` green; filetests for caps and ownership.
+- Commits: one per function, plus `add storage indexes`.
+
+### Day 5: Proof-of-fix state machine
+- `Attest`, content-hash binding, k-of-n `proven` rule on `TargetVersion`, `Vote`, `Accept`, reputation, `r/sys/users` identity, per-address rate limits.
+- **BN-1 Verifier stake and slashing:** verifiers lock GNOT to attest; an attestation contradicted by the majority loses its stake, a confirmed one earns a share. Pull-payment withdrawals only.
+- Adversarial tests: self-attest, replay, wrong hash, stale version, sybil-name edge.
+- Deploy realm to onyx-1.
+- **Done when:** state machine covered by tests incl. the attack cases; deployed; one card goes draft → proven by two keys.
+- Commits: `add attestations`, `bind attestations to content hash`, `proven rule`, `vote and accept`, `rate limits`, `security tests`.
+
+### Day 6: `Render()` pages in gnoweb
+- Router (`p/nt/mux`): home, `err/<fp>`, `card/<id>`, `search?q=`, `u/<name>`, unanswered queue.
+- `<gno-form path="search">` lookup (verified live on onyx-1 last week), mdtable/pager for lists.
+- Check output with gnoweb locally (gnodev) and on onyx-1.
+- **Done when:** pasting a real error into the home-page form lands on its card page.
+- Commits: `add router`, `add error page`, `add card page`, `add search form`, `add lists with paging`.
+- *FE slot opens here once the frontend is finalised.*
+
+### Day 7: CLI: `cairnlight why`, `post`, `attest`
+- Go CLI on the v1.8.0 client: read via `vm/qeval`/`qrender`, write via signed txs, key handling that never logs secrets.
+- `cairnlight why` reads stderr on stdin, fingerprints locally, prints the proven card or the URL.
+- Integration test against local gnodev.
+- **Done when:** `gno test 2>&1 | cairnlight why` prints the right card for the corpus errors.
+- Commits: `add cli skeleton`, `read cards over rpc`, `why command`, `post command`, `attest command`, `integration test`.
+
+### Day 8: The verifier
+- `cairnlight verify <card>`: fetch card, check hash, temp modules, run broken (must reproduce the fingerprint) and fixed (must pass), timeouts, gas cap, scratch dir cleanup.
+- Reusable GitHub Action template.
+- **Done when:** the three PoC cards verify end to end and attest on onyx-1.
+- Commits: `fetch and hash-check cards`, `run broken in sandbox`, `run fixed in sandbox`, `attest result`, `action template`.
+
+### Day 9: Seed content, part 1
+- Card format (`card.toml`), `cairnlight seed` bulk loader, CI proof for every card.
+- Write the first 20 cards from real breakages (`std` split, `crossing()`, `cur.Previous()`, banker, avl, MaxSend, package name rule...).
+- **Done when:** 20 cards proven locally and posted to onyx-1.
+- Commits: loader, then batches of ~5 cards.
+
+### Day 10: Seed part 2 and the drift engine
+- 15 more cards (target 30 total; 40 only if time allows).
+- **BN-2 Proof-bounties:** anyone locks GNOT on an error fingerprint. The bounty releases **by itself** when a card for that fingerprint becomes `proven` (author and verifiers split it). No poster click, no admin. Top-ups from many people allowed; unclaimed funds refundable after expiry.
+- Run the verify matrix on **v1.7.1 vs v1.8.0**; drift data model; `Render("drift/<a>..<b>")`.
+- **Done when:** the drift page lists real flips between the two tags.
+- Commits: batches of cards, `verify matrix`, `drift model`, `drift page`.
+
+### Day 11: MCP server
+- Tools `cairnlight_diagnose`, `cairnlight_search`, `cairnlight_verify`, built on `modelcontextprotocol/go-sdk`; proven-only filter; card text returned as data, never instructions.
+- Repair-loop script (error → diagnose → patch → retest).
+- **Done when:** a Claude Code session fixes a broken tip jar using only `cairnlight_diagnose` + `gno test`.
+- Commits: `mcp scaffold`, `diagnose tool`, `search tool`, `verify tool`, `proven-only filter`, `repair loop script`.
+
+### Day 12: Cairnlight-Bench
+- 20 tasks generated from cards; harness runs each with and without the MCP, scored by `gno test` pass@1; results schema and `PostBenchRun`; `/bench` page.
+- **Needs your Anthropic API key and a spend cap.** Report whatever it measures.
+- **Done when:** results for at least two models, with and without Cairnlight, committed with raw logs.
+- Commits: `task generator`, `harness`, `scoring`, `post results`, `bench page`.
+
+### Day 13: Hunter agent, hardening, measurements
+- **BN-3 Bounty-hunter agent:** an AI agent with its own on-chain address (flagged `agent`) watches open bounties, drafts a card, runs the verifier on it, and submits. It earns GNOT only when independent verifiers prove its card. Its pass rate and earnings show on the bench page. (`cairnlight scan` moves to the stretch list.)
+- Measure storage deposit and gas per call on onyx-1; tune size/rate limits; error-path tests; a stress pass.
+- **Done when:** scan runs on a real onyx-1 realm; measured costs written into docs.
+- Commits: `scan command`, `measure gas and deposits`, `tighten limits`, `error path tests`.
+
+### Day 14: Docs, README, demo script
+- README in the voice above (problem, pasted real error, try-it-in-2-minutes, honest limits).
+- `docs/architecture.md`, `security.md`, `bench-method.md`, `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`, diagram, `docs/demo-script.md` (timed shots, exact commands).
+- **Done when:** a fresh clone follows the README to a working lookup; links all resolve.
+- Commits: one doc per commit.
+
+### Day 15: Video and submission
+- **I'll ask you for the video reference first.**
+- Plan with `brag-slim` (`brag-plan.md`), capture real runs (gnoweb page, CLI, MCP repair, drift, bench), cut with ffmpeg, captions, share copy.
+- Final rules check (testnet link, public repo, naming, README, video), tag `v0.1.0`, DoraHacks text.
+- **Done when:** video file + submission text ready; you press submit.
+
+## Economy layer (added 2026-11-27)
+
+Why: the other builds put money on-chain (escrow, bounty boards, a trading agent). A knowledge tool alone can read as "tooling, not a dApp". These three additions make Cairnlight a smart-contract product with real value flows, without becoming a sixth bounty board.
+
+| Task | Day | What is different from the existing builds |
+|---|---|---|
+| BN-1 Verifier stake and slashing | 5 | Gives the attestation protocol real economic security (answers the collusion and sybil risk I flagged). |
+| BN-2 Proof-bounties | 10 | Payout is triggered by **executable proof** on the chain, not by a poster clicking "release". |
+| BN-3 Hunter agent | 13 | An AI agent that earns from verified work, not from trading. Ties the AI layer to the money layer. |
+
+**Rule:** the bounty is a feature, not the product. The README leads with the error-to-proven-fix flow.
+
+**Space made for it:** seed cards 40 → 30, rate limits folded into BN-1, `cairnlight scan` moved to stretch.
+
+**Risks, said plainly:** six other entries have escrows and judges will compare mine to theirs, so the escrow gets the heaviest tests (pull payments only, no double release, expiry refunds, griefing and dust cases) and runs on testnet only. GNOT custody bugs are the most expensive kind. If time is short, cut BN-3 first, then BN-1; keep BN-2.
+
+**Frontend effect:** FE-8 shows a bounty strip on the fix card, FE-10 adds a bounty column and filter, FE-11 shows stake on verifier cards, FE-12 shows the hunter agent's record.
+
+## Frontend lane (spec: `frontend-reference.md`)
+
+Direction is final: the nearhackathon.com style, rebuilt in Cairnlight's own identity. Each day below also carries **one FE task** (two on days 5 and 14). The first five FE tasks don't need the chain, so they run alongside the early backend days; the data-bound ones wait for the realm.
+
+| Day | FE task | Done when |
+|---|---|---|
+| 1 | **FE-1** Scaffold (Vite + React + TS), design tokens, fonts, day/night theme, page shell, header with the logo, pixel-grid background, reduced-motion hook | logo in the header and favicon; page renders in both themes; Lighthouse baseline recorded |
+| 2 | **FE-2** Data layer: RPC client for `vm/qrender`/`vm/qeval`, types, fixtures so the UI runs offline, polling hook | components read fixtures; a live call to onyx-1 works |
+| 3 | **FE-3** Boot screen: glyph grid, equaliser bars, Skip, 8 s failsafe, once per session | skip works; reduced-motion bypasses it |
+| 4 | **FE-4** Hero: dotted sphere on canvas (drag, light-radius glow, Pause), headline, error input with caret, corner brackets | steady 60 fps on a mid laptop; stops off-screen |
+| 5 | **FE-5** Signal tape + at-a-glance counters (dot-matrix numerals, count-up) and **FE-6** reveal system (`IntersectionObserver`, section labels, anchors) | every section reveals once; no layout shift |
+| 6 | **FE-7** Error-classes grid with animated dot-matrix icons and filter | one card per error class from fixtures/chain |
+| 7 | **FE-8** Fix card page: side-by-side diff, proof strip, scan animation, copy button | renders a real card from onyx-1 |
+| 8 | **FE-9** How-it-proves timeline and drift scrubber (v1.7.1 → v1.8.0) on fixtures | scrubber works with keyboard |
+| 9 | **FE-10** Live cards feed: skeleton pulse, staggered arrival, pagination, search | pages through real seeded cards |
+| 10 | **FE-11** Verifier avatars (address-derived halftone, idle blink) and leaderboard; wire drift to live data | avatars deterministic per address |
+| 11 | **FE-13a** Toolkit section: CLI/MCP install blocks with copy, CAIRNLIGHT.md download | copy buttons work |
+| 12 | **FE-12** AI bench section: animated bars, with/without, honest empty state | shows measured numbers only |
+| 13 | **FE-14** Wallet layer: Adena detection, slide-in toasts, `gnokey` fallback, error states | one write (vote or attest) works end to end |
+| 14 | **FE-13b** FAQ accordion, Ask form, footer, and **FE-15** polish: responsive, a11y, perf budget, Lighthouse, Playwright screenshots | JS ≤ 150 KB gzip; no a11y blockers |
+| 15 | **FE-16** Deploy static site, OG image, README screenshots, assets for the video | public URL works |
+
+Heavier than the backend alone, so the cut order if time runs short is: FE-11, drift animation, boot screen. Lookup, fix card and reduced-motion never get cut.
+
+## Logo (BR-1, done early on 2026-11-27)
+
+The name is **Cairnlight**. A cairn is a small stack of stones hikers leave to mark a path others have already walked safely. That is what a proven fix is: something earlier travellers verified, left where the next one can see it. The light is the lit cell on top, the same amber used across the site.
+
+The mark is a three-stone cairn on a 16×16 pixel grid with a slight lean (hand-stacked, not machine-straight) and a lit spark above it. It is built on the same grid as the dot-matrix look in `frontend-reference.md`, so it works as a favicon, in the header, and as the thing the boot screen resolves into. A second variant swaps the spark for a check mark and is meant for the "proven" badge, not as the main logo.
+
+Files, generator, colours and usage rules: `docs/brand.md`. Everything is produced by `scripts/brand/make_logo.py`, so it can be regenerated.
+
+Still to do later: the boot-screen reveal animation (FE-3) and the 1200×630 social image with the final site font (FE-16).
+
+## Inputs I need from you, and when
+
+| Input | When | Why |
+|---|---|---|
+| Git author name + email for commits | before Day 1 | commits are authored as you |
+| Gno namespace you want (e.g. `gno.land/r/<name>/cairnlight`) | Day 3 | deploy path |
+| Funding for the onyx-1 key (faucet) | Day 3 | deploys cost GNOT |
+| Anthropic API key + spend cap | Day 12 | bench runs |
+| Video reference | Day 15 | styling the film |
