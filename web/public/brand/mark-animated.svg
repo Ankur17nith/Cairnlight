@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="160" height="160" shape-rendering="crispEdges" role="img" aria-label="Cairnlight">
+<style>@keyframes cl-flicker{0%,18%,60%,100%{opacity:1}38%{opacity:.45}}@keyframes cl-glow{0%,100%{opacity:.12}50%{opacity:.55}}.cl-lit{animation:cl-flicker 4.2s ease-in-out infinite}.cl-glow{animation:cl-glow 2.6s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.cl-lit,.cl-glow{animation:none}}</style>
+<rect x="6" y="0" width="2" height="1" fill="#ffb340" class="cl-lit"/>
+<rect x="3" y="1" width="1" height="1" fill="#ffb340" fill-opacity="0.4" class="cl-glow"/>
+<rect x="5" y="1" width="4" height="1" fill="#ffb340" class="cl-lit"/>
+<rect x="10" y="1" width="1" height="1" fill="#ffb340" fill-opacity="0.4" class="cl-glow"/>
+<rect x="6" y="2" width="2" height="1" fill="#ffb340" class="cl-lit"/>
+<rect x="5" y="4" width="4" height="1" fill="#e8e2d0"/>
+<rect x="4" y="5" width="6" height="1" fill="#e8e2d0"/>
+<rect x="5" y="6" width="4" height="1" fill="#e8e2d0" fill-opacity="0.6"/>
+<rect x="6" y="8" width="6" height="1" fill="#e8e2d0"/>
+<rect x="4" y="9" width="10" height="1" fill="#e8e2d0"/>
+<rect x="5" y="10" width="8" height="1" fill="#e8e2d0" fill-opacity="0.6"/>
+<rect x="4" y="12" width="8" height="1" fill="#e8e2d0"/>
+<rect x="2" y="13" width="12" height="1" fill="#e8e2d0"/>
+<rect x="1" y="14" width="14" height="1" fill="#e8e2d0"/>
+<rect x="3" y="15" width="10" height="1" fill="#e8e2d0" fill-opacity="0.6"/>
+</svg>
