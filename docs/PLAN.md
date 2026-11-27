@@ -1,7 +1,7 @@
 # Cairnlight: build plan (15 days)
 
 Working notes, not the public README. Spec: `spec.md`.
-Rule of the plan: I do **one day's block per request** ("do day N"), then stop.
+Rule of the plan: work proceeds one day's block at a time.
 
 ## Deadline math
 
@@ -16,10 +16,10 @@ Start by **Dec 2** at the latest to keep a two-day buffer; starting Nov 28 leave
 | `errfp` (fingerprints) | Go, restricted to the stdlib subset Gno supports | One source compiles as a Go library and deploys as a `p/` package. Parity test proves they agree. |
 | Template extractor | Go (`go/ast`) | Walks gnovm + gno.land sources for error format strings. Beats my grep (730 rough hits). |
 | CLI, verifier, MCP | Go, one static binary | gno-mcp is Go; reuse `gnolang/gno` v1.8.0 client and the official `modelcontextprotocol/go-sdk`. No second toolchain. |
-| Bench harness | Go + Anthropic HTTP API | Keeps the repo single-language. Needs your API key (Day 12). |
-| Frontend | Decided after you pick a direction (see `frontend-reference.md`). Default: Vite + React + TS static site reading the chain over RPC. | Same stack Beacon shipped; Adena via `window.adena`. |
+| Bench harness | Go + Anthropic HTTP API | Keeps the repo single-language. Needs an API key (Day 12). |
+| Frontend | Direction fixed in `frontend-reference.md`. Default: Vite + React + TS static site reading the chain over RPC. | Same stack Beacon shipped; Adena via `window.adena`. |
 | CI | GitHub Actions: `go test`, `gno test`, `gno lint`, nightly drift job | Cards re-prove themselves on every Gno release. |
-| Video | `brag-slim` skill + `ffmpeg` + headless Chromium | Both installed here. Reference needed from you on Day 15. |
+| Video | `brag-slim` skill + `ffmpeg` + headless Chromium | Both available in the dev environment. A style reference is needed before Day 15. |
 
 ## Repo layout
 
@@ -38,7 +38,7 @@ cairnlight/
 
 ## Working agreements
 
-- **Commits:** small, one idea each, imperative lowercase subject, author = you (set per-repo with `git config`). No co-author trailers, no tool names, no session links. `scripts/commit.sh` runs the gate and refuses to commit on red.
+- **Commits:** small, one idea each, imperative lowercase subject, author is the repo owner (set per-repo with `git config`). No co-author trailers, no tool names, no session links. `scripts/commit.sh` runs the gate and refuses to commit on red.
 - **Gate (`scripts/gate.sh`):** `go vet`, `go test ./...`, `gno lint` and `gno test` on every package, card proof run on changed cards.
 - **Docs voice:** see the next section. Applies to README, docs/, commit messages, and the video script.
 - **Numbers:** only ones a command produced. Each lives next to the command that made it.
@@ -56,7 +56,7 @@ cairnlight/
 
 ## Daily plan
 
-Each day: tasks, then **done when**, then the commit slices I'll make.
+Each day: tasks, then **done when**, then the planned commit slices.
 
 ### Day 1: Foundations and the fingerprint core
 - BR-1 Logo: already done (see "Logo" below and `docs/brand.md`). FE-1 uses it.
@@ -77,7 +77,7 @@ Each day: tasks, then **done when**, then the commit slices I'll make.
 ### Day 3: errfp inside Gno, with a parity test
 - Port errfp to the Gno-supported stdlib subset; build tags so one source serves both.
 - `gno test` + filetests; parity test: Go and Gno fingerprints identical over the full corpus.
-- Get a key and onyx-1 faucet funds; reserve the namespace (need your input, see "Inputs").
+- Get a key and onyx-1 faucet funds; reserve the namespace (needs the owner's input, see "Inputs").
 - Deploy `p/errfp/v0` to onyx-1.
 - **Done when:** parity test green; package visible on gnoweb with source.
 - Commits: `make errfp buildable under gno`, `add parity test`, `add errfp filetests`, `deploy notes for onyx-1`.
@@ -139,7 +139,7 @@ Each day: tasks, then **done when**, then the commit slices I'll make.
 
 ### Day 12: Cairnlight-Bench
 - 20 tasks generated from cards; harness runs each with and without the MCP, scored by `gno test` pass@1; results schema and `PostBenchRun`; `/bench` page.
-- **Needs your Anthropic API key and a spend cap.** Report whatever it measures.
+- **Needs an Anthropic API key and a spend cap.** Report whatever it measures.
 - **Done when:** results for at least two models, with and without Cairnlight, committed with raw logs.
 - Commits: `task generator`, `harness`, `scoring`, `post results`, `bench page`.
 
@@ -156,10 +156,10 @@ Each day: tasks, then **done when**, then the commit slices I'll make.
 - Commits: one doc per commit.
 
 ### Day 15: Video and submission
-- **I'll ask you for the video reference first.**
+- **Get the video style reference first.**
 - Plan with `brag-slim` (`brag-plan.md`), capture real runs (gnoweb page, CLI, MCP repair, drift, bench), cut with ffmpeg, captions, share copy.
 - Final rules check (testnet link, public repo, naming, README, video), tag `v0.1.0`, DoraHacks text.
-- **Done when:** video file + submission text ready; you press submit.
+- **Done when:** video file + submission text ready; the owner submits.
 
 ## Economy layer (added 2026-11-27)
 
@@ -167,7 +167,7 @@ Why: the other builds put money on-chain (escrow, bounty boards, a trading agent
 
 | Task | Day | What is different from the existing builds |
 |---|---|---|
-| BN-1 Verifier stake and slashing | 5 | Gives the attestation protocol real economic security (answers the collusion and sybil risk I flagged). |
+| BN-1 Verifier stake and slashing | 5 | Gives the attestation protocol real economic security (answers the collusion and sybil risk noted in the spec). |
 | BN-2 Proof-bounties | 10 | Payout is triggered by **executable proof** on the chain, not by a poster clicking "release". |
 | BN-3 Hunter agent | 13 | An AI agent that earns from verified work, not from trading. Ties the AI layer to the money layer. |
 
@@ -213,11 +213,11 @@ Files, generator, colours and usage rules: `docs/brand.md`. Everything is produc
 
 Still to do later: the boot-screen reveal animation (FE-3) and the 1200×630 social image with the final site font (FE-16).
 
-## Inputs I need from you, and when
+## Inputs needed from the owner, and when
 
 | Input | When | Why |
 |---|---|---|
-| Git author name + email for commits | before Day 1 | commits are authored as you |
+| Git author name + email for commits | before Day 1 | commits are authored as the owner |
 | Gno namespace you want (e.g. `gno.land/r/<name>/cairnlight`) | Day 3 | deploy path |
 | Funding for the onyx-1 key (faucet) | Day 3 | deploys cost GNOT |
 | Anthropic API key + spend cap | Day 12 | bench runs |
