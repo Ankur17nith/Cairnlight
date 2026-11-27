@@ -1,0 +1,730 @@
+%T was modified by DeepFill: got %v, want %v
+%d trailing bytes after primitive repr
+%s Span.End = %d:%d; want 3:%d
+%s Span.Pos = %d:%d; want 3:%d
+%s contains duplicate address %s
+%s has %d entries, exceeding the maximum of %d
+%s has %s = %d, but the runtime uses %d — the fitter would 
+%s must be <= %d, got %d
+%s must be non-negative, got %d
+%s/gnomod.toml: parse error: %w
+%s: %s = %q, not an integer
+%s: %s not found — the fitter must define it, or this test 
+%s: builtin identifiers cannot be shadowed: %s
+%s: no %s (run 'gno mod tidy' if this package still carries gno.mod)
+%s:0: expected package name %q but got %q
+%s[%d] is a zero address
+%v is not a method function
+%w: response cap
+(deref) interface method value path must have depth 0
+(deref) interface value path must have name
+(deref) method value path must have depth 0
+(deref) ptr receiver method value path must have depth 0
+*BasicLitExpr not supported with OpStaticTypeOf
+*ConstExpr.Copy() not yet implemented
+*bodyStmt.Copy() not yet implemented
+*constTypeExpr.Copy() not yet implemented
+.Location can ony be set once. loc:
+.Span can ony be set once. s:
+.origin can only be used as the first argument to a crossing function
+256-byte synthesized rejected: %s
+ATTR_REF_ELEM_TYPE not set during preprocessing
+Block with RefNode source: GetShallowSize() = %d, want %d (normal %d + allocRefNode %d)
+CPU gas = %d, want %d
+ConvertTo() requires non-nil type
+DataByteType should call GetDataByte or GetUint8OrDataByte
+DataByteType should call SetDataByte
+DataByteValue should not be copied independently
+DeclaredType.GetStaticValueAt() expects depth == 0
+DeclaredType.GetValueAt() expects depth == 0
+DefineNative expects a function, but got nil
+DerivePkgBech32Addr(%q) = %v, want %v
+DerivePkgCryptoAddr(%q) = %v, want %v
+FieldType is a pseudotype of unknown kind
+FieldType is a pseudotype with no elements
+FieldType is a pseudotype with no package path
+FieldType is a pseudotype with no property called named
+FileNode has no body (but it does have .Decls)
+GetFirstObject() cannot handle RefValue{PkgPath}
+IfStmt has no body (but .Then and .Else do)
+IsEphemeralPath(%q) = %v, want %v
+IsGnoEphemeralRunPath(%q) addr = %v, want %v
+IsGnoEphemeralRunPath(%q) ok = %v, want %v
+IsReadonlyBy() cannot handle RefValue{PkgPath}
+IterNextCostFlat must be <= %d, got %d
+IterNextCostFlat must be positive, got %d
+MP*Integration packages have no prod files
+MP*Integration packages have no prod/test files
+MP*Prod and MP*Test packages have no integration test files
+MP*Prod packages have no test files
+Machine.RunDeclaration cannot be used for init functions
+N=%d: CPU=%d, want %d
+NewMachineWithOptions: alloc must be non-nil
+PackageNode has no body
+PackageNode.PrepareNewValues() package mismatch
+Params.String() = %q; want %q
+PreprocessGasPerByte must be <= %d, got %d
+PreprocessGasPerByte must be positive, got %d
+RefType has no elem type
+RefType has no package path
+RefType has no property called named
+RunFiles requires Machine.Package
+SetNativeResolver may not be called in a transaction store
+Sign() = %d, want %d
+SizeModExpWork is pre-call only; it cannot be used as a post-call slope kind
+Span.End = %d:%d; want %d:%d
+Span.Pos = %d:%d; want %d:%d
+StaticBlock already initialized
+StaticBlock.Define2() requires .T if .V is set
+StaticBlock.NumNames and len(.NameSources) mismatch
+StaticBlock.NumNames and len(.Names) mismatch
+StaticBlock.NumNames and len(.Types) mismatch
+SwitchStmt has no body (but its cases do)
+T.Elem generic must follow specification of T
+Transcribe() expects a non-pointer concrete Node struct
+Unnamed composite literals must have exact number of fields
+VM panic: %s
+[]FieldTypeExpr has inconsistent namedness (starts named)
+[]FieldTypeExpr has inconsistent namedness (starts unnamed)
+a banker can spend a user's account only inside that user's run
+a crossing function's first realm argument must have name `cur`
+a.gno:1:1: undefined: foo
+all types from files in file-set should have already been predefined
+alloc constant 
+allocation limit exceeded
+allocation limit exceeded (no GC)
+ancestor should cannot be escaped or new escaped to be marked as dirty
+ancestor should have a non-zero reference count to be marked as dirty
+ancestor's owner ID cannot be zero to be marked as dirty
+arg name should have been set in initStaticBlocks
+array lit key out of order
+assignment operator 
+attach() is not yet supported
+attach() not yet supported
+b.gno:12:1: declared and not used: x
+b.gno:9:9: cannot range over p: requires go1.23 or later
+bigint overflows float32
+bigint overflows float64
+bigint overflows target kind
+bigint underflows float32 (too close to zero)
+bigint underflows float64 (too close to zero)
+bigint underflows target kind
+block node depth reached maximum MaxUint8
+block source not found for %s
+blockType has no elem type
+blockType has no package path
+blockType has no property called named
+borrow rule set m.Realm=nil for realm-bearing package: 
+break statement out of place
+built new: recovered %v
+callRealmBool: expected 1 return value, got %d
+callRealmBool: expected bool return value, got %s
+cannot add %q in filetests: same filename in package dir %q
+cannot attach a deleted object
+cannot attach to a deleted object
+cannot attach to a transient object
+cannot clear marks if new created exist with refCount not zero
+cannot clear marks if new deleted exist
+cannot clear marks if new escaped exist
+cannot convert to databyte type
+cannot convert to untyped type
+cannot convert untyped bigdec to bool
+cannot convert untyped bigdec to float32 -- too close to +-Inf
+cannot convert untyped bigdec to float64 -- too close to +-Inf
+cannot copy data byte value
+cannot copy field types
+cannot copy function value with native body when there is no native package
+cannot copy nil types
+cannot decrement references of deleted descendants of object with no finalized ID
+cannot decrement references of deleted descendants of object with references
+cannot elide unknown composite type
+cannot fallthrough final case in switch
+cannot fallthrough in type switch
+cannot fill field types
+cannot find package value from store for path 
+cannot get children from data byte objects
+cannot have negative limit value
+cannot import stdlib internal/ package outside of standard library
+cannot increase reference count of package descendant that is unreferenced
+cannot increase reference of descendants of dirty objects
+cannot increase reference of descendants of unreferenced object
+cannot issue or remove a non realm-qualified denom: 
+cannot mark deleted object as new deleted
+cannot mark deleted object as new escaped
+cannot mark escaped object as new escaped
+cannot mark non-singly referenced package as new real
+cannot mark object as new real if owner is not real
+cannot mark owned package as new real
+cannot mark unowned object as new real
+cannot mark unreal object as dirty
+cannot mark unreal object as new deleted
+cannot mark unreal object as new escaped
+cannot persist bound method from the private realm 
+cannot persist function or method from the private realm 
+cannot persist object from the private realm 
+cannot persist object of type defined in the private realm 
+cannot persist package from the private realm 
+cannot range over nil
+cannot resolve an interface path at static time
+cannot save deleted objects
+cannot save dirty new real object
+cannot save new real existing object
+cannot save new real or non-dirty objects
+cannot save non-dirty existing object
+cannot save object with no finalized ID
+cannot save unreal existing object
+cannot use _ as value or type
+cannot use iota outside constant declaration
+cannot use nil as %v value
+cannot use nil as %v value in argument to %v
+cannot use nil as %v value in array, slice literal or map literal
+cannot use nil as %v value in assignment
+cannot use nil as %v value in variable declaration
+channel type is not yet supported
+checkAssignableTo() returned unexpected wrong error: got: %v
+checkAssignableTo() returned wrong error: want: %v got: %v
+checkAssignableTo() should panic on nil dt
+child reference count should be greater than zero after increasing
+circular dependency error message is non-deterministic across %d runs: %v
+command not available
+command not available: 
+comparison on arrays of unequal length
+comparison on arrays of unequal type
+comparison on structs of unequal size
+comparison on structs of unequal types
+const declaration inheritance of a function literal is not supported; repeat the expression explicitly
+const-type at the cap: len %d
+const-type past the cap: len %d
+constant at the cap: len %d
+constant past the cap: len %d
+contents %q, want %q
+continue statement out of place
+conversion expressions only take 1 argument
+corrupted TypeValue (nil interface)
+could not fix golden file: %w
+count=%d innerLen=%d: got %d, want %d
+cross argument must be a bare realm-typed identifier (a name, not an expression)
+cross takes exactly one argument: the in-scope realm
+cross(rlm) can only be used as the first argument to a crossing-function call
+cross(rlm): internal — parent is not a CallExpr
+cross: rlm is not the current cur (stale capture or sibling frame)
+crossing could not find corresponding cross(fn)(...) call
+crossing() is reserved and deprecated
+cyclic embedded interface in method-value dispatch
+d.Name 'init' should have been appended with a number in initStaticBlocks
+d.Recv.Name should have been set in initStaticBlocks
+deadline exceeded in location: CPUCycles
+defer discards result of 
+deleted descendants should not have a reference count of less than zero
+deprecated
+deref field value path must have depth 0, 1, 2, or 3
+doOpAssign: value stack changed mid-loop
+dot imports not allowed in gno
+dunno how to construct statement from argument
+dunno how to construct statement from arguments
+duplicate default clause
+encountered fieldNum: %v, but we have already seen fnum: %v
+entry %d (%s) should not be marked Embedded
+entry %d = (%s, %q), want (%s, %q)
+eof while parsing escape sequence
+error in parsing character literal: 
+error in parsing string literal: 
+error parsing gotypecheck .gnobuiltins.gno file: %w
+escaped object should not have an owner ID
+expLen=%d modLen=%d: got %d cycles, want %d
+expected %d errors, got %d
+expected %v, got %v
+expected 1 string result, got %d
+expected 1 string result, got %v
+expected <pkgpath>:<path> syntax in query input data
+expected NumNames to be %d, got %d
+expected ParseCheckGnoMod() to auto-generate a gno.mod for stdlibs
+expected an error, got nil
+expected block path
+expected block type value path but got 
+expected block value path type; check this is not shadowing a builtin type
+expected call stack to remain empty, got length %d
+expected crossing function in a realm package
+expected final vargs slice but got many
+expected fn(cur, ...) or fn(cross(rlm), ...)
+expected heap use for top level value decl
+expected int or float before 'i'
+expected len(Names) to be %d, got %d
+expected lv.V to be nil for primitive type for OpDec
+expected lv.V to be nil for primitive type for OpInc
+expected name expr heap define type
+expected package value to have refcount 1 or greater
+expected panic message to be %q, got %q
+expected path.Depth of 0
+expected path.Type of VPBlock but got %v
+expected pkgPath to start with gnobuiltins/
+expected prod
+expected the source of a block node to be itself
+expected unbound method function type, but found no receiver parameter.
+export depth limit exceeded
+export size limit exceeded
+expression not supported: %v
+failed loading stdlib %q: %w
+failed loading stdlib %q: does not exist
+failed to marshal names: %w
+failed to marshal values: %w
+failed to read example package 
+failed type checking stdlib %q: %w
+fallthrough statement out of place
+field %s.%s does not have a json tag but is exported
+field 10: expected typ3 %v, got %v
+field 11: expected typ3 %v, got %v
+field 12: expected typ3 %v, got %v
+field 13: expected typ3 %v, got %v
+field 14: expected typ3 %v, got %v
+field 15: expected typ3 %v, got %v
+field 16: expected typ3 %v, got %v
+field 17: expected typ3 %v, got %v
+field 18: expected typ3 %v, got %v
+field 19: expected typ3 %v, got %v
+field 1: expected typ3 %v, got %v
+field 20: expected typ3 %v, got %v
+field 21: expected typ3 %v, got %v
+field 2: expected typ3 %v, got %v
+field 3: expected typ3 %v, got %v
+field 4: expected typ3 %v, got %v
+field 5: expected typ3 %v, got %v
+field 6: expected typ3 %v, got %v
+field 7: expected typ3 %v, got %v
+field 8: expected typ3 %v, got %v
+field 9: expected typ3 %v, got %v
+field value path must have depth 0 or 1
+found leftover %s
+fr.DidCrossing already set
+fr.IsRevive already set
+frame not found
+function %q does not terminate
+function types have no elements
+function types have no package path
+function with generic results require matching generic params
+generating gnomod.toml: %w
+generic <%s> does not expect type kind
+generic type has no TypeID
+generic type outside uverse
+getPointerToFromTV() on undefined value
+gnovm: dereferenced a pointer into a recycled block; escape analysis should have heap-promoted this local
+go2GnoValue2() requires valid rv
+goroutines are not yet supported
+got %q, want %q
+hash does not match required CLA hash
+heapItemType has no elem type
+heapItemType has no package path
+heapItemType has no property called named
+id at the cap: len %d
+id past the cap: recovered %v
+illegal_value_type
+imaginaries are not supported
+incompatible types %v and %v %s
+inert submission charge must be <= %d%s, got %d
+info field is not accepted
+input cannot be blank for X()
+input doesn't start with brace: 
+insufficient bytes for [8]byte: have %d
+interface method value path must have depth 0
+interface type expressions not supported, use InterfaceT(Flds(...)) instead
+interface types have no elements
+interface value path must have name
+internal/ packages can only be imported by packages rooted at the parent of \
+intialization error type checking %q: %w
+invalid BigdecValue (float form): %q: %w
+invalid BigdecValue: %q
+invalid CLA package path %q
+invalid ObjectID %s
+invalid [8]byte length: expected 8, got %d
+invalid basic literal value: %s
+invalid bech32 address in run path: 
+invalid bigdec literal: 
+invalid bigdec string: 
+invalid bigint literal: 
+invalid breakpoint id: %v
+invalid chain domain %q, failed to match %q
+invalid code_submission_policy %q
+invalid comparison operator
+invalid default storage deposit %q, want a single %s amount
+invalid depth
+invalid escape sequence
+invalid file %q: file name cannot contain a slash
+invalid file %q: file name cannot start with a dot
+invalid file %q: illegal file extension
+invalid file %q: invalid package name
+invalid file %q: unexpected file given type %v
+invalid file %q: unrecognized file type
+invalid file name %q: must be a local path
+invalid file name %q: must not contain path separators
+invalid inert_submission_charge in params: 
+invalid input size
+invalid limit argument
+invalid mempackage: %w
+invalid nil pointer element type
+invalid nil pointer type
+invalid operation: %v (mismatched types %v and untyped nil)
+invalid operation: cannot indirect nil
+invalid operation: division by zero
+invalid package %q: %w
+invalid package name %q
+invalid package path: 
+invalid package/realm path %q
+invalid package/realm path %q: %q is reserved for sub-realm derivation
+invalid param: 
+invalid pattern while matching pkgpath
+invalid realm param key %q: want <realm-path>:<name>
+invalid selector: %s
+invalid storage fee collector, cannot be empty
+invalid storage price %q, want a single %s amount
+invalid typ3 %v for reserved field 10
+invalid typ3 %v for reserved field 8
+invalid type has no kind
+invalid type has no specificity
+invalid type has no typeid
+invalid usage of GetFirstObject() on heap item
+invalid usage of IsReadonly() on heap item
+invalid user package path %q
+invalid username format
+invariant violation: DidUpdate called on external-realm object without prior readonly check
+invariant: NewTime set but PkgID zero
+isEql: unexpected non-nil InterfaceType (dynamic type should have been unwrapped)
+isValidSubpath(%q) = false, want true
+isValidSubpath(%q) = true, want false
+key:value requires 1 colon
+lambda at %v does not terminate
+left=%d right=%d: got %d, want %d
+list id: %q
+make does not accept variadic spread (...)
+make() of map type takes 1 or 2 arguments
+make() of slice type takes 2 or 3 arguments
+meteredWriter.reserve: need exceeds buffer size
+method %s has pointer receiver
+method value path must have depth 0
+mismatched braces/brackets
+mismatched curly: 
+mismatched round: 
+mismatched square: 
+missing argument
+missing argument to make
+missing exception
+missing method %s
+missing package path or file name
+mixed keyed and unkeyed elements
+modExpWork(%d, %d) = %d, want %d
+n must be positive
+n=%d: got %d cycles, want %d
+n=%d: got %d, want %d (rightmost RHS should win)
+n=%d: value stack: got %d values left, want 0
+name %s not declared
+name cannot be zero
+name not found in block
+new created mark cannot be dirty
+new deleted mark should have a finalized object ID
+new escaped mark already escaped
+new escaped mark not marked as new escaped
+newMeteredWriter: nil machine; use newUnmeteredWriter for unmetered rendering
+nil Source outside uverse
+nil is not a type
+nil struct pointers in lists not supported unless nil_elements field tag is also set
+no space left on device
+non-const function value should have no generics
+non-crossing function in cross call
+non-escaped object should not have refcount > 1
+non-escaped object should not have zero hash
+non-string primitive types have no elements
+not a pointer value: %v
+not yet implemented
+numbers cannot start with +
+object id must be finalized at SetObject
+oid with time set at 1 does not refer to package value
+only the `cur` argument of a containing crossing function maybe passed by cross-call
+only the first realm type argument of a crossing function may have name `cur`
+original
+package block not found for %s
+package has no .gno files
+package has no files
+package mismatch
+package name %q does not match path element %q
+package name %q not found in files
+package name could be determined
+package name should be 'main'
+package path %q must not end with consecutive version suffixes
+package size error
+package types has no package path (unlike package values)
+package types have no elements
+package types have no property called named
+pad %d: invalid UTF-8 at the cut
+pad %d: len %d, want at most 2 under %d
+pad %d: text ends %q
+pkgpath cannot be empty
+pkgpath cannot be empty in DeriveStorageDepositBech32Addr()
+pkgpath cannot be empty in DeriveStorageDepositCryptoAddr()
+pointer with nil base
+previous exception already exists
+ptr receiver method value path must have depth 0
+queryType panic for %q: %v
+range iteration over pointer requires array elem type
+read back: id of %d bytes
+realm packages cannot be gotten from pkgGetter
+realm should not have created, deleted, or escaped marks before beginning finalization
+recovered panic with: %v
+refusing allocated %d bytes
+repr field 1: expected typ3 %v, got num=%v typ=%v
+result name should have been set in initStaticBlock
+run sends more coins than its max send allows
+runOnce: unbalanced Allocator anchor — every PushAnchor needs a PopAnchor on the op's normal path
+rune overflows target kind
+rune underflows target kind
+running package %q: %w
+select is not yet supported
+should have been marked new-deleted
+should not happen
+should not happen (undecided MPAny*)
+should not happen, attribute is expected to be non-empty.
+should not happen, depthBlocks exeeds total blocks
+should not happen, depthFrames exeeds total frames
+should not happen, idx not found
+should not happen, length of captured variables must not exceed the number of values
+should not happen, not pointer nor nil
+should not happen, should be heapItemType: 
+should not happen, should be heapItemValue: 
+should not happen: nil dt in checkAssignableTo (blank targets must be skipped by the caller)
+should not happen: ref type in assert type is public
+should not happen: unfolded nil NameExpr in isNilIdentifier
+should not happen; unexpected list array for array with uint8 element kind
+should not use
+should panic
+should panic on OutOfGasException only, got: %T %v
+sign of NaN is undefined
+slice composite literal cannot mix keyed and unkeyed elements
+slice/array literals may not contain non-const keys
+slice[0]: got %d, want 10 (lvs[0] should resolve to index 0)
+slice[0]: got %d, want 10 (the write before the panic stays)
+slice[1]: got %d, want 20 (lvs[1] should resolve to index 1)
+spec must not be generic
+stdlib error
+storage deposit processing encountered one or more errors: %w
+struct type expressions not supported
+struct types have no (universal) elements
+subref field value path must have depth 0, 1, 2, or 3
+synthetic failure
+text allocated %d bytes
+text at the cap: len %d
+text of %d bytes was cut
+text past the cap: len %d
+the code did not panic
+too many assignment operators
+too many fields
+too many variables in block
+tupleType has no singular elem type
+type assert assignment used with return 2 values; has no type
+type conversion requires single argument
+type should be numeric
+type should not be nil
+type value's text: len %d
+types cannot be elided in composite literals for struct types
+typeval at the cap: len %d
+typeval past the cap: len %d
+typeval types have no elements
+typeval types have no package path
+typeval types have no property called 'named'
+typleType has no package path
+typleType has no property called named
+unable to lock deposit %s, %w
+unable to marshal result: %w
+unable to marshal results: %w
+unable to return deposit %s, %w
+unable to transfer deposit %s, %w
+undecided mptype
+undefined MPAnyAll
+unexpected NameExpr in resolvePointer
+unexpected NameExpr type
+unexpected NameExpr type for GetPointerToMaybeHeapDefine
+unexpected already-finalized object id
+unexpected array type in contract arg
+unexpected attribute
+unexpected block node
+unexpected chan dir
+unexpected dirty non-realm package 
+unexpected dirty package 
+unexpected error converting to ref value
+unexpected faux blocknode
+unexpected file blocknode
+unexpected file name in node location
+unexpected heap item
+unexpected import spec path type
+unexpected inc/dec operation
+unexpected inner func decl
+unexpected input type for X()
+unexpected mptype
+unexpected name type
+unexpected nil type
+unexpected node type %v (expected func node)
+unexpected non-call (loop) frame
+unexpected non-finalized object id
+unexpected non-finalized object id at save
+unexpected operator
+unexpected output\nwant\
+unexpected package blocknode
+unexpected pkg path in node location
+unexpected ref value of form RefValue{PkgPath}
+unexpected selector base typeval.
+unexpected slice type in contract arg
+unexpected star expression
+unexpected stdlib
+unexpected struct composite lit key path generation value
+unexpected test files from GoParseMemPackage()
+unexpected transcribe stage
+unexpected type for default untyped const conversion
+unexpected unary operation
+unexpected unary operation & - use RefExpr instead
+unexpected unary operation * - use StarExpr instead
+unexpected undefined gno value
+unexpected uninitialized array
+unexpected untyped const type for array type len during runtime
+unexpected untyped type
+unexpected value in range stmt with no key
+unexpected zero block node location
+unexpected zero location in blocknode
+unexpected: %w
+unhandled expr (expected func node, name expr, or selector expr) but 
+unhandled selector base in %v (expected package or decl)
+unhandled selector base in %v (expected something const)
+unknown branch op
+unknown field number %d for ArrayType
+unknown field number %d for ArrayTypeExpr
+unknown field number %d for ArrayValue
+unknown field number %d for AssignStmt
+unknown field number %d for Attributes
+unknown field number %d for BasicLitExpr
+unknown field number %d for BinaryExpr
+unknown field number %d for Block
+unknown field number %d for BlockStmt
+unknown field number %d for BoundMethodValue
+unknown field number %d for BranchStmt
+unknown field number %d for CallExpr
+unknown field number %d for ChanType
+unknown field number %d for ChanTypeExpr
+unknown field number %d for CompositeLitExpr
+unknown field number %d for ConstExpr
+unknown field number %d for DeclStmt
+unknown field number %d for DeclaredType
+unknown field number %d for DeferStmt
+unknown field number %d for EmptyStmt
+unknown field number %d for ExportDepthExceededError
+unknown field number %d for ExportRefValue
+unknown field number %d for ExportSizeExceededError
+unknown field number %d for ExprStmt
+unknown field number %d for FieldType
+unknown field number %d for FieldTypeExpr
+unknown field number %d for FileNode
+unknown field number %d for FileSet
+unknown field number %d for ForStmt
+unknown field number %d for FuncDecl
+unknown field number %d for FuncLitExpr
+unknown field number %d for FuncType
+unknown field number %d for FuncTypeExpr
+unknown field number %d for FuncValue
+unknown field number %d for GenesisState
+unknown field number %d for GoStmt
+unknown field number %d for HeapItemValue
+unknown field number %d for IfCaseStmt
+unknown field number %d for IfStmt
+unknown field number %d for ImportDecl
+unknown field number %d for IncDecStmt
+unknown field number %d for IndexExpr
+unknown field number %d for InterfaceType
+unknown field number %d for InterfaceTypeExpr
+unknown field number %d for InvalidExprError
+unknown field number %d for InvalidFileError
+unknown field number %d for InvalidPackageError
+unknown field number %d for InvalidPkgPathError
+unknown field number %d for InvalidStmtError
+unknown field number %d for KeyValueExpr
+unknown field number %d for Location
+unknown field number %d for MapListItem
+unknown field number %d for MapType
+unknown field number %d for MapTypeExpr
+unknown field number %d for MapValue
+unknown field number %d for MsgAddPackage
+unknown field number %d for MsgCall
+unknown field number %d for MsgEnablePackage
+unknown field number %d for MsgRejectPackage
+unknown field number %d for MsgRun
+unknown field number %d for NameExpr
+unknown field number %d for NameSource
+unknown field number %d for NoRenderDeclError
+unknown field number %d for ObjectInfo
+unknown field number %d for ObjectNotFoundError
+unknown field number %d for PackageNode
+unknown field number %d for PackageType
+unknown field number %d for PackageValue
+unknown field number %d for Params
+unknown field number %d for PkgExistError
+unknown field number %d for PointerType
+unknown field number %d for PointerValue
+unknown field number %d for Pos
+unknown field number %d for RangeStmt
+unknown field number %d for Realm
+unknown field number %d for RefExpr
+unknown field number %d for RefNode
+unknown field number %d for RefType
+unknown field number %d for RefValue
+unknown field number %d for ReturnStmt
+unknown field number %d for SelectCaseStmt
+unknown field number %d for SelectStmt
+unknown field number %d for SelectorExpr
+unknown field number %d for SendStmt
+unknown field number %d for SliceExpr
+unknown field number %d for SliceType
+unknown field number %d for SliceTypeExpr
+unknown field number %d for SliceValue
+unknown field number %d for Span
+unknown field number %d for StarExpr
+unknown field number %d for StaticBlock
+unknown field number %d for StructType
+unknown field number %d for StructTypeExpr
+unknown field number %d for StructValue
+unknown field number %d for SwitchClauseStmt
+unknown field number %d for SwitchStmt
+unknown field number %d for TypeAssertExpr
+unknown field number %d for TypeCheckError
+unknown field number %d for TypeDecl
+unknown field number %d for TypeType
+unknown field number %d for TypeValue
+unknown field number %d for TypedValue
+unknown field number %d for UnaryExpr
+unknown field number %d for UnauthorizedUserError
+unknown field number %d for UnobservedSendError
+unknown field number %d for UnspendableSendError
+unknown field number %d for ValueDecl
+unknown field number %d for ValuePath
+unknown field number %d for blockType
+unknown field number %d for bodyStmt
+unknown field number %d for constTypeExpr
+unknown field number %d for heapItemType
+unknown field number %d for tupleType
+unknown source file
+unmatched quote
+unparseable expression 
+unrecognized binary/unary/assignment operator 
+unrecognized gnobuiltins pkgpath
+unresolved MPAny*
+unsaved child is not an object
+unsupported gno version 
+unsupported gno.mod version 
+untyped conversion should not happen at runtime
+untyped data byte type has no typeid
+use of untyped nil in assignment
+use of untyped nil in variable declaration
+uverse value path must have depth 0
+value path depth overflow
+value stack: got %d values left, want 0
+value's text: len %d
+vm genesis state cannot be empty
+vmap holds %d keys
+wrong column in block node location
+wrong line in block node location
+wrong type for method %s
+~name already defined in fle
+~name not added to fle atomically
