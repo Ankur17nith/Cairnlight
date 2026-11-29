@@ -3,7 +3,7 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain templates test gate corpus web-install web-dev web-build clean-tools
+.PHONY: help toolchain templates coverage test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
@@ -31,6 +31,12 @@ corpus: toolchain
 # Walks the gno checkout and the Go toolchain it was built with.
 templates: toolchain
 	go run ./cmd/gen-templates -gno .tools/gno -goroot "$$(cd .tools/gno && go env GOROOT)"
+
+# The narrative is written by hand; the tables are generated.
+coverage:
+	{ cat docs/fingerprint-coverage.intro.md; echo; \
+	  go run ./cmd/errfp-report -corpus testdata/corpus -title "Tuning set"; echo; \
+	  go run ./cmd/errfp-report -corpus testdata/heldout -title "Held-out set"; } > docs/fingerprint-coverage.md
 
 test:
 	go test ./...
