@@ -73,6 +73,7 @@ button { font: inherit; color: inherit; }
 .hero { padding: 88px 0 72px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; font-family: var(--font-pixel); font-size: 13px; }
 .chips li { border: 1px solid var(--line); padding: 2px 10px; color: var(--muted); }
+.chips li { white-space: nowrap; }
 .chips li.on { border-color: var(--accent-ink); color: var(--accent-ink); }
 .hero h1 {
   margin: 0 0 20px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.04;
@@ -130,6 +131,9 @@ button { font: inherit; color: inherit; }
   .nav { display: none; }
   .hero { padding: 56px 0 48px; }
   .section { padding: 56px 0; }
+  /* The chips are one row in one font and two in another. Reserve both rows so
+     nothing below moves when the web font arrives. */
+  .chips { min-height: 62px; align-content: flex-start; }
   .wrap { padding: 0 16px; }
   .sample .row { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
