@@ -3,11 +3,12 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain test gate corpus web-install web-dev web-build clean-tools
+.PHONY: help toolchain templates test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
 	@echo "corpus       regenerate the error corpus with the pinned gno"
+	@echo "templates    re-extract error templates from gno and its Go toolchain"
 	@echo "test         go test ./..."
 	@echo "gate         everything a commit has to pass"
 	@echo "web-install  npm ci in web/"
@@ -26,6 +27,10 @@ $(TOOLS)/bin/gno:
 
 corpus: toolchain
 	python3 -I scripts/corpus/build.py
+
+# Walks the gno checkout and the Go toolchain it was built with.
+templates: toolchain
+	go run ./cmd/gen-templates -gno .tools/gno -goroot "$$(cd .tools/gno && go env GOROOT)"
 
 test:
 	go test ./...
