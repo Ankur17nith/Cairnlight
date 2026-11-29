@@ -1,0 +1,1 @@
+t.node undefined (cannot refer to unexported field node) (code=gnoTypeCheckError)

@@ -1,0 +1,2 @@
+panic: runtime error: uninitialized map index
+--- FAIL: TestF (<dur>)

@@ -1,0 +1,2 @@
+cannot use Tip (value of type func(cur realm)) as realm value in argument to cross: func(cur realm) does not implement gno0p9.realm (missing method Address) (code=gnoTypeCheckError)
+invalid operation: cannot call cross(Tip) (value of interface type realm): realm is not a function (code=gnoTypeCheckError)

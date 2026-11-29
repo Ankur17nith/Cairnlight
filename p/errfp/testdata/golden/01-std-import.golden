@@ -1,0 +1,2 @@
+package std is not in std (<stdlibs>/std)
+open <stdlibs>/std: no such file or directory (type: *fs.PathError)

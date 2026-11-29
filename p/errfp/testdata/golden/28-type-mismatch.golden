@@ -1,0 +1,1 @@
+cannot use <n> (untyped int constant) as string value in variable declaration (code=gnoTypeCheckError)

@@ -1,0 +1,3 @@
+too many arguments in call to Add
+have (realm, number, number)
+want (int, int) (code=gnoTypeCheckError)

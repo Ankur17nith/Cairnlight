@@ -1,0 +1,2 @@
+panic: runtime error: nil pointer dereference
+--- FAIL: TestF (<dur>)

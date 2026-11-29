@@ -1,0 +1,2 @@
+panic: runtime error: slice index out of bounds: <n> (len=<n>)
+--- FAIL: TestF (<dur>)

@@ -1,0 +1,2 @@
+panic: cannot pair attributes due to odd count
+--- FAIL: TestF (<dur>)
