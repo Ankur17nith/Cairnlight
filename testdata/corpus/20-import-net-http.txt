@@ -1,0 +1,1 @@
+gno.land/r/demo/c20:0: open $GNOROOT/gnovm/stdlibs/net/http: no such file or directory (code=gnoUnknownError)

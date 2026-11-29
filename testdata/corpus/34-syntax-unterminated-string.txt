@@ -1,0 +1,1 @@
+c34.gno:3:9: string literal not terminated (code=gnoParserError)

@@ -1,0 +1,1 @@
+c28.gno:3:16: cannot use 1 (untyped int constant) as string value in variable declaration (code=gnoTypeCheckError)

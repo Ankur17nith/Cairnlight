@@ -1,0 +1,16 @@
+panic: boom
+Stacktrace:
+Boom<VPBlock(3,0)>()
+    gno.land/r/demo/c38/c38.gno:3
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/demo/c38/c38_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
+RunTest(,false,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:341
+
+--- FAIL: TestBoom (0.00s)
+failed: "TestBoom"
+FAIL    . 	1.13s
+FAIL
+FAIL: 0 build errors, 1 test errors

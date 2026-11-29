@@ -1,0 +1,1 @@
+c03.gno:6:2: undefined: crossing (code=gnoTypeCheckError)

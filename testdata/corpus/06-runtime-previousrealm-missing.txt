@@ -1,0 +1,1 @@
+c06.gno:5:36: undefined: runtime.PreviousRealm (code=gnoTypeCheckError)

@@ -1,0 +1,1 @@
+c25.gno:3:23: undefined: missing (code=gnoTypeCheckError)

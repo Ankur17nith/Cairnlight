@@ -1,0 +1,2 @@
+gno: downloading gno.land/r/demo/c18
+gno.land/r/demo/c18:gno.land/r/demo/c18/c18.gno:3:8-29: import cycle detected: "gno.land/r/demo/c18" (through [gno.land/r/demo/c18]) (code=gnoPreprocessError)

@@ -1,0 +1,2 @@
+gno: downloading gno.land/p/demo/nonexistent/v0
+gno.land/r/demo/c17:0: open /root/.config/gno/pkg/mod/gno.land/p/demo/nonexistent/v0: no such file or directory (code=gnoUnknownError)

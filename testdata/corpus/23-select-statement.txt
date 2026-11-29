@@ -1,0 +1,1 @@
+c23.gno:c23.gno:3:13: channels are not permitted (code=gnoUnknownError)

@@ -1,0 +1,16 @@
+panic: runtime error: division by zero
+Stacktrace:
+F<VPBlock(3,0)>(1,0)
+    gno.land/r/demo/c42/c42.gno:3
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/demo/c42/c42_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
+RunTest(,false,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:341
+
+--- FAIL: TestF (0.00s)
+failed: "TestF"
+FAIL    . 	1.29s
+FAIL
+FAIL: 0 build errors, 1 test errors

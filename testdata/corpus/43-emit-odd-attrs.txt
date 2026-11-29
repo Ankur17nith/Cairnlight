@@ -1,0 +1,20 @@
+panic: cannot pair attributes due to odd count
+Stacktrace:
+emit<VPBlock(3,20)>(typ<VPBlock(1,0)>,attrs<VPBlock(1,1)>)
+    gonative:chain/emit_event.gno
+ref(chain).Emit(x,only-key)
+    chain/emit_event.gno:18
+F<VPBlock(3,0)>()
+    gno.land/r/demo/c43/c43.gno:5
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/demo/c43/c43_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
+RunTest(,false,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:341
+
+--- FAIL: TestF (0.00s)
+failed: "TestF"
+FAIL    . 	1.25s
+FAIL
+FAIL: 0 build errors, 1 test errors

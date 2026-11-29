@@ -1,0 +1,1 @@
+c36.gno:7:8: cannot use 1 (untyped int constant) as string value in argument to t.Get (code=gnoTypeCheckError)

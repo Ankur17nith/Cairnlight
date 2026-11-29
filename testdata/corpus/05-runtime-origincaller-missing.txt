@@ -1,0 +1,1 @@
+c05.gno:5:36: undefined: runtime.OriginCaller (code=gnoTypeCheckError)

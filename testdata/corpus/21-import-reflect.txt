@@ -1,0 +1,1 @@
+gno.land/r/demo/c21:0: open $GNOROOT/gnovm/stdlibs/reflect: no such file or directory (code=gnoUnknownError)

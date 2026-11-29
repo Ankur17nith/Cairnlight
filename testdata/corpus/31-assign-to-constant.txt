@@ -1,0 +1,1 @@
+c31.gno:5:12: cannot assign to c (neither addressable nor a map index expression) (code=gnoTypeCheckError)

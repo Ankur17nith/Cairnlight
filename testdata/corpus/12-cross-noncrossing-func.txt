@@ -1,0 +1,6 @@
+c12_test.gno:6:25: too many arguments in call to Add
+	have (realm, number, number)
+	want (int, int) (code=gnoTypeCheckError)
+FAIL    . 	1.18s
+FAIL
+FAIL: 0 build errors, 1 test errors

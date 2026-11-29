@@ -1,0 +1,251 @@
+{
+ "gno": "v1.8.0",
+ "cases": [
+  {
+   "id": "01-std-import",
+   "file": "01-std-import.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "02-std-origcaller",
+   "file": "02-std-origcaller.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "03-old-crossing-call",
+   "file": "03-old-crossing-call.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "04-old-cross-in-test",
+   "file": "04-old-cross-in-test.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "05-runtime-origincaller-missing",
+   "file": "05-runtime-origincaller-missing.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "06-runtime-previousrealm-missing",
+   "file": "06-runtime-previousrealm-missing.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "07-banker-missing-realm-arg",
+   "file": "07-banker-missing-realm-arg.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "08-bad-cur-name",
+   "file": "08-bad-cur-name.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "10-cross-undefined-cur",
+   "file": "10-cross-undefined-cur.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "11-cross-on-expression",
+   "file": "11-cross-on-expression.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "12-cross-noncrossing-func",
+   "file": "12-cross-noncrossing-func.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "14-package-name-mismatch",
+   "file": "14-package-name-mismatch.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "15-missing-gnomod",
+   "file": "15-missing-gnomod.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "16-bad-gno-version",
+   "file": "16-bad-gno-version.txt",
+   "cmd": "gno lint .",
+   "exit": 2
+  },
+  {
+   "id": "17-unknown-import",
+   "file": "17-unknown-import.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "18-import-cycle-self",
+   "file": "18-import-cycle-self.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "19-import-os",
+   "file": "19-import-os.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "20-import-net-http",
+   "file": "20-import-net-http.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "21-import-reflect",
+   "file": "21-import-reflect.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "22-goroutine",
+   "file": "22-goroutine.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "23-select-statement",
+   "file": "23-select-statement.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "24-time-sleep",
+   "file": "24-time-sleep.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "25-undefined-identifier",
+   "file": "25-undefined-identifier.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "26-unused-variable",
+   "file": "26-unused-variable.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "27-unused-import",
+   "file": "27-unused-import.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "28-type-mismatch",
+   "file": "28-type-mismatch.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "29-missing-return",
+   "file": "29-missing-return.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "30-too-many-arguments",
+   "file": "30-too-many-arguments.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "31-assign-to-constant",
+   "file": "31-assign-to-constant.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "32-duplicate-declaration",
+   "file": "32-duplicate-declaration.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "33-syntax-missing-brace",
+   "file": "33-syntax-missing-brace.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "34-syntax-unterminated-string",
+   "file": "34-syntax-unterminated-string.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "35-unexported-field-access",
+   "file": "35-unexported-field-access.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "36-avl-wrong-key-type",
+   "file": "36-avl-wrong-key-type.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "37-test-assertion-fails",
+   "file": "37-test-assertion-fails.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "38-panic-custom",
+   "file": "38-panic-custom.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "39-nil-map-write",
+   "file": "39-nil-map-write.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "40-index-out-of-range",
+   "file": "40-index-out-of-range.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "41-nil-pointer",
+   "file": "41-nil-pointer.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "42-divide-by-zero",
+   "file": "42-divide-by-zero.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "43-emit-odd-attrs",
+   "file": "43-emit-odd-attrs.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  }
+ ]
+}

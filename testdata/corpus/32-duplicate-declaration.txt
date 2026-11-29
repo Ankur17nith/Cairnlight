@@ -1,0 +1,2 @@
+c32.gno:4:6: F redeclared in this block
+	previous declaration at c32.gno:3:6 (code=gnoParserError)

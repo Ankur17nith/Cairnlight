@@ -1,0 +1,1 @@
+gno.land/r/demo/c08:gno.land/r/demo/c08/c08.gno:5:1-18: a crossing function's first realm argument must have name `cur` (code=gnoPreprocessError)

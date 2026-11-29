@@ -1,0 +1,4 @@
+gno.land/r/demo/c11:gno.land/r/demo/c11/c11_test.gno:5:1-24: a crossing function's first realm argument must have name `cur` (code=gnoPreprocessError)
+FAIL    . 	1.20s
+FAIL
+FAIL: 0 build errors, 1 test errors

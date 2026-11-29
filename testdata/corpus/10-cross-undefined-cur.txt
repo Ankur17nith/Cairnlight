@@ -1,0 +1,4 @@
+c10_test.gno:6:12: undefined: cur (code=gnoTypeCheckError)
+FAIL    . 	1.13s
+FAIL
+FAIL: 0 build errors, 1 test errors

@@ -1,0 +1,6 @@
+--- FAIL: TestTip (0.00s)
+want 2
+failed: "TestTip"
+FAIL    . 	1.14s
+FAIL
+FAIL: 0 build errors, 1 test errors
