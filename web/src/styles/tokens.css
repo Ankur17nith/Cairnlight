@@ -1,0 +1,42 @@
+/* Design tokens. Night is the default; day follows prefers-color-scheme or the toggle. */
+:root {
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-pixel: 'Pixelify Sans', 'IBM Plex Mono', monospace;
+
+  --radius: 0;
+  --space: 4px; /* everything sits on a 4px grid */
+  --grid: 24px; /* background grid cell */
+  --maxw: 1180px;
+  --header-h: 56px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-reveal: 0.6s;
+}
+
+:root[data-theme='night'] {
+  --bg: #0e1116;
+  --card: #151a21;
+  --line: #2a313b;
+  --ink: #e8e2d0;
+  --muted: #8d9487;
+  --accent: #ffb340;
+  --accent-ink: #ffb340; /* amber for small text and button fills */
+  --proven: #5fd6c1;
+  --danger: #ff6b5e;
+  --on-accent: #0e1116;
+  color-scheme: dark;
+}
+
+:root[data-theme='day'] {
+  --bg: #efe8d6;
+  --card: #f6f0e0;
+  --line: #cfc4a8;
+  --ink: #2b2a24;
+  --muted: #6d6556;
+  --accent: #c4670a; /* logo and large type: 3:1 is enough */
+  --accent-ink: #9c4d00; /* small text and button fills: 4.9:1 on the paper background */
+  --proven: #1f7a5c;
+  --danger: #b53124;
+  --on-accent: #fff7e9;
+  color-scheme: light;
+}
