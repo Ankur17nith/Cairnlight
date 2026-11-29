@@ -14,4 +14,4 @@ if [ "${NO_GATE:-0}" != "1" ]; then bash scripts/gate.sh >/tmp/cairnlight-gate.l
   || { tail -30 /tmp/cairnlight-gate.log; echo "gate failed, not committing" >&2; exit 1; }; fi
 git add -- "$@"
 git commit -q -m "$msg"
-git log --oneline | head -1
+git log -1 --oneline
