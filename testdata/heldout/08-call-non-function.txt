@@ -1,0 +1,1 @@
+h08.gno:5:2: invalid operation: cannot call x (variable of type int): int is not a function (code=gnoTypeCheckError)

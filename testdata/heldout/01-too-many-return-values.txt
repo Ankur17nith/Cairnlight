@@ -1,0 +1,3 @@
+h01.gno:3:26: too many return values
+	have (number, number)
+	want (int) (code=gnoTypeCheckError)

@@ -1,0 +1,3 @@
+h02.gno:3:30: not enough return values
+	have (number)
+	want (int, int) (code=gnoTypeCheckError)

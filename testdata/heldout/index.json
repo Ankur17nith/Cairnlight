@@ -1,0 +1,107 @@
+{
+ "gno": "v1.8.0",
+ "cases": [
+  {
+   "id": "01-too-many-return-values",
+   "file": "01-too-many-return-values.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "02-not-enough-return-values",
+   "file": "02-not-enough-return-values.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "03-mismatched-types",
+   "file": "03-mismatched-types.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "04-undefined-method",
+   "file": "04-undefined-method.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "05-non-boolean-condition",
+   "file": "05-non-boolean-condition.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "06-break-outside-loop",
+   "file": "06-break-outside-loop.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "07-constant-overflow",
+   "file": "07-constant-overflow.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "08-call-non-function",
+   "file": "08-call-non-function.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "09-interface-not-implemented",
+   "file": "09-interface-not-implemented.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "10-duplicate-case",
+   "file": "10-duplicate-case.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "12-unused-label",
+   "file": "12-unused-label.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "13-unknown-struct-field",
+   "file": "13-unknown-struct-field.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "14-import-after-declaration",
+   "file": "14-import-after-declaration.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "15-assign-to-string-index",
+   "file": "15-assign-to-string-index.txt",
+   "cmd": "gno lint .",
+   "exit": 1
+  },
+  {
+   "id": "16-type-assertion-fails",
+   "file": "16-type-assertion-fails.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "17-panic-with-error-value",
+   "file": "17-panic-with-error-value.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  },
+  {
+   "id": "18-slice-bounds-out-of-range",
+   "file": "18-slice-bounds-out-of-range.txt",
+   "cmd": "gno test .",
+   "exit": 1
+  }
+ ]
+}

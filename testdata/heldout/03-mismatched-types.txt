@@ -1,0 +1,1 @@
+h03.gno:6:6: invalid operation: a + b (mismatched types int and string) (code=gnoTypeCheckError)

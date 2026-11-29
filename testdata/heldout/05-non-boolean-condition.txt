@@ -1,0 +1,1 @@
+h05.gno:4:5: non-boolean condition in if statement (code=gnoTypeCheckError)

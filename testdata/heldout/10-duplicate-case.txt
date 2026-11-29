@@ -1,0 +1,2 @@
+h10.gno:6:7: duplicate case 1 (constant of type int) in expression switch (code=gnoTypeCheckError)
+h10.gno:5:7: 	previous case (code=gnoTypeCheckError)

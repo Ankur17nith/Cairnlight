@@ -5,7 +5,8 @@ Each case is a tiny deliberately-broken realm. The pinned gno (make toolchain)
 runs on it and the real output is stored under testdata/corpus/. Nothing here is
 invented: if a case doesn't fail the way it should, it is reported and skipped.
 
-    make corpus
+    make corpus              # the 41 cases the matcher was tuned on
+    python3 -I scripts/corpus/build.py --heldout   # the second set, never used for tuning
 """
 import json
 import os
@@ -100,9 +101,34 @@ CASES = [
 ]
 
 
-def build_case(c, idx):
-    p = f"c{idx:02d}"
-    d = os.path.join(WORK, f"{idx:02d}-{c['name']}")
+# A second set, written after the matcher was frozen and never used to tune it.
+# It measures how the matcher does on errors it has not seen.
+HELDOUT = [
+    case("too-many-return-values", "lint", body='package {p}\n\nfunc F() int {{ return 1, 2 }}\n'),
+    case("not-enough-return-values", "lint", body='package {p}\n\nfunc F() (int, int) {{ return 1 }}\n'),
+    case("mismatched-types", "lint", body='package {p}\n\nfunc F() {{\n\tvar a int = 1\n\tvar b string = "x"\n\t_ = a + b\n}}\n'),
+    case("undefined-method", "lint", body='package {p}\n\ntype T struct{{}}\n\nfunc F() {{\n\tvar t T\n\tt.Foo()\n}}\n'),
+    case("non-boolean-condition", "lint", body='package {p}\n\nfunc F() {{\n\tif 1 {{\n\t}}\n}}\n'),
+    case("break-outside-loop", "lint", body='package {p}\n\nfunc F() {{\n\tbreak\n}}\n'),
+    case("constant-overflow", "lint", body='package {p}\n\nvar b byte = 300\n'),
+    case("call-non-function", "lint", body='package {p}\n\nfunc F() {{\n\tx := 1\n\tx()\n}}\n'),
+    case("interface-not-implemented", "lint", body='package {p}\n\ntype I interface{{ M() }}\ntype T struct{{}}\n\nvar _ I = T{{}}\n'),
+    case("duplicate-case", "lint", body='package {p}\n\nfunc F() {{\n\tswitch 1 {{\n\tcase 1:\n\tcase 1:\n\t}}\n}}\n'),
+    case("init-with-arguments", "lint", body='package {p}\n\nfunc init(x int) {{}}\n'),
+    case("unused-label", "lint", body='package {p}\n\nfunc F() {{\nL:\n\tfor {{\n\t}}\n}}\n'),
+    case("unknown-struct-field", "lint", body='package {p}\n\ntype T struct{{ a int }}\n\nvar _ = T{{b: 1}}\n'),
+    case("import-after-declaration", "lint", body='package {p}\n\nvar x = 1\n\nimport "strings"\n'),
+    case("assign-to-string-index", "lint", body='package {p}\n\nfunc F() {{\n\ts := "abc"\n\ts[0] = \'x\'\n}}\n'),
+    case("type-assertion-fails", "test", body='package {p}\n\nfunc F() string {{\n\tvar i interface{{}} = 1\n\treturn i.(string)\n}}\n', test='package {p}\n\nimport "testing"\n\nfunc TestF(t *testing.T) {{\n\t_ = F()\n}}\n'),
+    case("panic-with-error-value", "test", body='package {p}\n\nimport "errors"\n\nfunc F() {{ panic(errors.New("it failed")) }}\n', test='package {p}\n\nimport "testing"\n\nfunc TestF(t *testing.T) {{\n\tF()\n}}\n'),
+    case("slice-bounds-out-of-range", "test", body='package {p}\n\nfunc F() []int {{\n\ts := []int{{1, 2, 3}}\n\treturn s[2:9]\n}}\n', test='package {p}\n\nimport "testing"\n\nfunc TestF(t *testing.T) {{\n\t_ = F()\n}}\n'),
+]
+
+
+def build_case(c, idx, prefix):
+    p = f"{prefix}{idx:02d}"
+    # the tuned set keeps its original directory names so a rebuild is byte-identical
+    d = os.path.join(WORK, f"{idx:02d}-{c['name']}" if prefix == "c" else f"{prefix}-{idx:02d}-{c['name']}")
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     gm = c["gnomod"]
@@ -133,11 +159,14 @@ def run(c, d):
 def main():
     if not os.path.exists(GNO):
         sys.exit("run `make toolchain` first")
-    shutil.rmtree(OUT, ignore_errors=True)
-    os.makedirs(OUT)
+    which = "heldout" if "--heldout" in sys.argv else "corpus"
+    cases, prefix = (HELDOUT, "h") if which == "heldout" else (CASES, "c")
+    out_dir = os.path.join(ROOT, "testdata", which)
+    shutil.rmtree(out_dir, ignore_errors=True)
+    os.makedirs(out_dir)
     index, skipped = [], []
-    for i, c in enumerate(CASES, 1):
-        d = build_case(c, i)
+    for i, c in enumerate(cases, 1):
+        d = build_case(c, i, prefix)
         code, out = run(c, d)
         if code is None:
             skipped.append((c["name"], "timeout"))
@@ -151,10 +180,10 @@ def main():
             continue
         out = out.replace(GNOROOT, "$GNOROOT").replace(WORK, "$WORK")
         fname = f"{i:02d}-{c['name']}.txt"
-        open(os.path.join(OUT, fname), "w").write(out)
+        open(os.path.join(out_dir, fname), "w").write(out)
         index.append(dict(id=f"{i:02d}-{c['name']}", file=fname, cmd=f"gno {c['cmd']} .", exit=code))
-    json.dump(dict(gno="v1.8.0", cases=index), open(os.path.join(OUT, "index.json"), "w"), indent=1)
-    print(f"stored {len(index)} cases in {OUT}")
+    json.dump(dict(gno="v1.8.0", cases=index), open(os.path.join(out_dir, "index.json"), "w"), indent=1)
+    print(f"stored {len(index)} cases in {out_dir}")
     for n, why in skipped:
         print(f"  skipped {n}: {why}")
 

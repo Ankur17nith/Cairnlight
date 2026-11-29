@@ -1,0 +1,1 @@
+h06.gno:4:2: break not in for, switch, or select statement (code=gnoTypeCheckError)
