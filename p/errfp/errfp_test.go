@@ -114,6 +114,21 @@ func TestNormalizeExamples(t *testing.T) {
 			"undefined: TestFix2",
 		},
 		{
+			"windows paths",
+			`C:\work\tipjar.gno:3:8: package std is not in std (C:\gno\gnovm\stdlibs\std)`,
+			"package std is not in std (<stdlibs>/std)",
+		},
+		{
+			"windows drive with forward slashes",
+			"D:/work/x.gno:41:2: package std is not in std (D:/gno/gnovm/stdlibs/std)",
+			"package std is not in std (<stdlibs>/std)",
+		},
+		{
+			"a drive letter is not confused with a word ending in a letter and colon",
+			"see tool:/opt/x/y here",
+			"see tool:<path> here",
+		},
+		{
 			"config file names are words, not locations",
 			"gnowork.toml file not found in current or any parent directory",
 			"gnowork.toml file not found in current or any parent directory",

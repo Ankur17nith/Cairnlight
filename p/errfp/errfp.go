@@ -135,7 +135,8 @@ func normalizeLine(s string) string {
 			continue
 		}
 
-		if !isWordByte(c) {
+		drive := isDriveStart(s, i)
+		if !drive && !isWordByte(c) {
 			b.WriteByte(c)
 			i++
 			if c != ' ' {
@@ -145,10 +146,14 @@ func normalizeLine(s string) string {
 		}
 
 		j := i
-		for j < n && isWordByte(s[j]) {
+		for j < n && (isWordByte(s[j]) || drive && (s[j] == '\\' || s[j] == ':' && j == i+1)) {
 			j++
 		}
 		tok := s[i:j]
+		if drive {
+			// C:\work\x.gno is the same place as /work/x.gno
+			tok = strings.ReplaceAll(tok, "\\", "/")
+		}
 		trail := 0 // sentence punctuation stuck to the token
 		for len(tok) > 1 && tok[len(tok)-1] == '.' {
 			tok = tok[:len(tok)-1]
@@ -215,8 +220,21 @@ func normalizeLine(s string) string {
 	return strings.Join(strings.Fields(b.String()), " ")
 }
 
+// isDriveStart reports a Windows drive path (C:/ or C:\) beginning at s[i].
+func isDriveStart(s string, i int) bool {
+	if i+2 >= len(s) || !(s[i] >= 'a' && s[i] <= 'z' || s[i] >= 'A' && s[i] <= 'Z') || s[i+1] != ':' {
+		return false
+	}
+	if i > 0 && isWordByte(s[i-1]) {
+		return false // the end of a longer word, not a drive letter
+	}
+	return s[i+2] == '/' || s[i+2] == '\\'
+}
+
 func classify(tok string) kind {
 	switch {
+	case len(tok) > 2 && tok[1] == ':' && tok[2] == '/' && !strings.HasSuffix(tok, ".gno") && !strings.HasSuffix(tok, ".go") && !strings.Contains(tok, "/stdlibs/"):
+		return kPath
 	case strings.HasSuffix(tok, ".gno") || strings.HasSuffix(tok, ".go"):
 		return kFile
 	case strings.HasPrefix(tok, "gno.land/") || strings.HasPrefix(tok, "github.com/") || strings.HasPrefix(tok, "golang.org/"):
