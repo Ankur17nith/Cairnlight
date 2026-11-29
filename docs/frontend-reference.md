@@ -63,9 +63,12 @@ I reproduce the **techniques and structure**. I don't copy their code, art, copy
 | `--ink` | `#e8e2d0` | `#2b2a24` |
 | `--muted` | `#8d9487` | `#6d6556` |
 | `--accent` (lamp amber) | `#ffb340` | `#c4670a` |
+| `--accent-ink` (small text, button fills) | `#ffb340` | `#9c4d00` |
 | `--proven` | `#5fd6c1` | `#1f7a5c` |
 | `--danger` | `#ff6b5e` | `#b53124` |
 | radius | 0 | 0 |
+
+`--accent` is for the logo and large type (3:1 is enough). Anything small or on a button uses `--accent-ink`: on the day background `#c4670a` is only 3.25:1, which fails WCAG for body-size text.
 
 Type: IBM Plex Mono (UI, code), Pixelify Sans (numerals, labels). Spacing on a 4 px grid. Default theme follows `prefers-color-scheme`.
 
