@@ -60,7 +60,7 @@ CASES = [
     case("bad-cur-name", "lint", body='package {p}\n\nvar total int\n\nfunc Tip(c realm) {{\n\ttotal++\n}}\n'),
     case("call-crossing-without-cross", "test", body=GOOD, test='package {p}\n\nimport "testing"\n\nfunc TestTip(cur realm, t *testing.T) {{\n\tTip(cur)\n}}\n'),
     case("cross-undefined-cur", "test", body=GOOD, test='package {p}\n\nimport "testing"\n\nfunc TestTip(t *testing.T) {{\n\tTip(cross(cur))\n}}\n'),
-    case("cross-on-expression", "test", body=GOOD, test='package {p}\n\nimport "testing"\n\nfunc get(r realm) realm {{ return r }}\n\nfunc TestTip(cur realm, t *testing.T) {{\n\tTip(cross(get(cur)))\n}}\n'),
+    case("bad-cur-name-in-helper", "test", body=GOOD, test='package {p}\n\nimport "testing"\n\nfunc get(r realm) realm {{ return r }}\n\nfunc TestTip(cur realm, t *testing.T) {{\n\tTip(cross(get(cur)))\n}}\n'),
     case("cross-noncrossing-func", "test", body='package {p}\n\nfunc Add(a, b int) int {{ return a + b }}\n', test='package {p}\n\nimport "testing"\n\nfunc TestAdd(cur realm, t *testing.T) {{\n\t_ = Add(cross(cur), 1, 2)\n}}\n'),
     case("assert-origin-call", "test", body='package {p}\n\nimport "chain/runtime"\n\nfunc Guard(cur realm) {{\n\truntime.AssertOriginCall()\n}}\n', test='package {p}\n\nimport "testing"\n\nfunc TestGuard(cur realm, t *testing.T) {{\n\tGuard(cross(cur))\n}}\n'),
     # --- module and package setup -----------------------------------------

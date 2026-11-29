@@ -11,6 +11,6 @@ RunTest(,false,false,(const-type testing.InternalTest)<len=3>)
 
 --- FAIL: TestBoom (0.00s)
 failed: "TestBoom"
-FAIL    . 	1.13s
+FAIL    . 	1.15s
 FAIL
 FAIL: 0 build errors, 1 test errors

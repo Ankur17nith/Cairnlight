@@ -1,4 +1,4 @@
 c24.gno:5:19: undefined: time.Sleep (code=gnoTypeCheckError)
-FAIL    . 	0.15s
+FAIL    . 	0.17s
 FAIL
 FAIL: 0 build errors, 1 test errors

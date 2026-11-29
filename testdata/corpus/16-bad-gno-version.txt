@@ -3,23 +3,23 @@ panic: unsupported gno version 9.9 in package gno.land/r/demo/c16 [recovered, re
 goroutine 1 [running]:
 main.catchPanic.func1()
 	$GNOROOT/gnovm/cmd/gno/common.go:215 +0xd8
-panic({0x1139c00?, 0xc000056c90?})
+panic({0x1139c00?, 0xc0004913c0?})
 	/root/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.25.9.linux-amd64/src/runtime/panic.go:783 +0x132
-github.com/gnolang/gno/gnovm/pkg/gnolang.ParseCheckGnoMod(0xc00017d3e0)
+github.com/gnolang/gno/gnovm/pkg/gnolang.ParseCheckGnoMod(0xc00052faa0)
 	$GNOROOT/gnovm/pkg/gnolang/gnomod.go:73 +0x29f
-github.com/gnolang/gno/gnovm/pkg/gnolang.(*gnoImporter).typeCheckMemPackage(0xc000466c60, 0xc00017d3e0, 0x0, 0x1)
+github.com/gnolang/gno/gnovm/pkg/gnolang.(*gnoImporter).typeCheckMemPackage(0xc000466c60, 0xc00052faa0, 0x0, 0x1)
 	$GNOROOT/gnovm/pkg/gnolang/gotypecheck.go:459 +0x5a
-github.com/gnolang/gno/gnovm/pkg/gnolang.TypeCheckMemPackage(0xc00017d3e0, {{0x7fce150a1a08, 0xc000127ce0}, {0x7fce150a1a08, 0xc000127dc0}, 0x2, 0xc000ac85a0, 0xc000ac8840, 0x0, 0x0})
+github.com/gnolang/gno/gnovm/pkg/gnolang.TypeCheckMemPackage(0xc00052faa0, {{0x7f0e84521008, 0xc0004a3dc0}, {0x7f0e84521008, 0xc0004a3ea0}, 0x2, 0xc000a9a510, 0xc000a9a7b0, 0x0, 0x0})
 	$GNOROOT/gnovm/pkg/gnolang/gotypecheck.go:244 +0x315
-main.lintTypeCheck({0x1669a90, 0xc000456f50}, {0xc000164b40, 0x29}, 0xc00017d3e0, {{0x7fce150a1a08, 0xc000127ce0}, {0x7fce150a1a08, 0xc000127dc0}, 0x2, ...})
+main.lintTypeCheck({0x1669a90, 0xc0005145f0}, {0xc0003611a0, 0x29}, 0xc00052faa0, {{0x7f0e84521008, 0xc0004a3dc0}, {0x7f0e84521008, 0xc0004a3ea0}, 0x2, ...})
 	$GNOROOT/gnovm/cmd/gno/lint.go:425 +0x7a
 main.execLint.func4()
 	$GNOROOT/gnovm/cmd/gno/lint.go:281 +0x29d
-main.catchPanic({0xc000164b40, 0x29}, {0xc0001314a0, 0x13}, {0x16569d0, 0xc000076048}, 0xc00060fc40)
+main.catchPanic({0xc0003611a0, 0x29}, {0xc00053b2e0, 0x13}, {0x16569d0, 0xc000076048}, 0xc00013fc40)
 	$GNOROOT/gnovm/cmd/gno/common.go:220 +0x169
-main.execLint(0xc00058dc20, {0xc0005a1c70, 0x1, 0x1}, {0x1669a90, 0xc000456f50})
+main.execLint(0xc000519c60, {0xc000490880, 0x1, 0x1}, {0x1669a90, 0xc0005145f0})
 	$GNOROOT/gnovm/cmd/gno/lint.go:261 +0xd3b
-main.newLintCmd.func1({0x11ea440?, 0xc000036230?}, {0xc0005a1c70?, 0xc00017cde0?, 0x0?})
+main.newLintCmd.func1({0x11ea440?, 0xc000036230?}, {0xc000490880?, 0xc00052f440?, 0x0?})
 	$GNOROOT/gnovm/cmd/gno/lint.go:50 +0x30
 github.com/gnolang/gno/tm2/pkg/commands.(*Command).Run(0xc0000e6240?, {0x165bff0?, 0x20327a0?})
 	$GNOROOT/tm2/pkg/commands/command.go:265 +0x192
