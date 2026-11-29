@@ -39,3 +39,27 @@ Add `--preset=desktop` for the desktop run. One informational item remains ("net
 ## Budget for the rest of the site
 
 JS stays at or under 150 kB gzipped and layout shift near zero. Re-measure after FE-3 (boot screen) and FE-4 (hero sphere), which are the first two things likely to cost something.
+
+## After FE-2 (2026-11-30)
+
+Measured the same way, after adding the chain client and the live chip. Each figure is a single run.
+
+| | Performance | Accessibility | Best practices | SEO | CLS | LCP |
+|---|---|---|---|---|---|---|
+| Mobile | 99 | 100 | 100 | 100 | 0.015 | 1.7 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.005 | 0.4 s |
+
+JS is 49.6 kB gzipped (up from 47.8 kB), CSS 9.9 kB.
+
+### A regression this caught
+
+The first re-measure after FE-2 scored **87 on mobile, with a layout shift of 0.242**, three runs in a row. The Day 1 baseline had been 99 and 0.001.
+
+I first suspected the new chip, which changes text when the chain answers. Measuring showed the headline didn't move at all between the "connecting" and "live" states, at phone or desktop width. The real cause, found by recording the browser's own layout-shift entries on a throttled load (`scripts/web-layout-shift.cjs`):
+
+- In the fallback font the three status chips wrapped onto two lines. When Pixelify Sans loaded they fit on one, so the headline, paragraph, buttons and sample box all jumped up 35 px together.
+- Day 1 passed only because its chips were short enough to fit on one line even in the fallback font. The longer "connecting to onyx-1…" text tipped it over.
+
+The fix doesn't depend on which font is showing: chips can't wrap inside themselves, and on narrow screens the row reserves the height of two lines. Layout shift went from 0.242 to 0.015. The 0.015 left is one chip moving from the second row to the first when the font arrives; nothing below it moves.
+
+The lesson for the animation work: the first paint uses a fallback font, so anything whose wrapping depends on text width needs its space reserved. Re-run `scripts/web-layout-shift.cjs` after FE-3 and FE-4.
