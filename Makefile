@@ -1,0 +1,46 @@
+# Cairnlight dev tasks. Run `make help`.
+
+GNO_VERSION ?= v1.8.0
+TOOLS       := $(CURDIR)/.tools
+
+.PHONY: help toolchain test gate corpus web-install web-dev web-build clean-tools
+
+help:
+	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
+	@echo "corpus       regenerate the error corpus with the pinned gno"
+	@echo "test         go test ./..."
+	@echo "gate         everything a commit has to pass"
+	@echo "web-install  npm ci in web/"
+	@echo "web-dev      run the site locally"
+	@echo "web-build    production build of the site"
+
+# The pinned toolchain. GNOROOT points at the checkout so stdlibs resolve.
+toolchain: $(TOOLS)/bin/gno
+
+$(TOOLS)/bin/gno:
+	mkdir -p $(TOOLS)/bin
+	test -d $(TOOLS)/gno || GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch $(GNO_VERSION) \
+		https://github.com/gnolang/gno $(TOOLS)/gno
+	cd $(TOOLS)/gno && go build -o $(TOOLS)/bin/gno ./gnovm/cmd/gno
+	@echo "built gno $(GNO_VERSION)"
+
+corpus: toolchain
+	python3 -I scripts/corpus/build.py
+
+test:
+	go test ./...
+
+gate:
+	bash scripts/gate.sh
+
+web-install:
+	cd web && npm ci
+
+web-dev:
+	cd web && npm run dev
+
+web-build:
+	cd web && npm run build
+
+clean-tools:
+	rm -rf $(TOOLS)
