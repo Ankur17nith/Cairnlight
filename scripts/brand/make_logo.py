@@ -231,16 +231,18 @@ def main():
     spark, check = mark_rows("spark"), mark_rows("check")
     wm, lh, lv = wordmark_rows(), lockup_h(), lockup_v()
 
+    # B (dots) is the primary mark. The square version is kept for sizes where
+    # a dot can't render round (favicons, 16 to 32 px).
     for name, pal in (("night", NIGHT), ("day", DAY)):
-        write(f"{OUT}/mark-{name}.svg", svg(spark, pal))
-        write(f"{OUT}/mark-dots-{name}.svg", svg(spark, pal, dots=True))
-        write(f"{OUT}/mark-proven-{name}.svg", svg(check, pal))
-        write(f"{OUT}/wordmark-{name}.svg", svg(wm, pal, scale=8))
-        write(f"{OUT}/lockup-horizontal-{name}.svg", svg(lh, pal, scale=8))
-        write(f"{OUT}/lockup-stacked-{name}.svg", svg(lv, pal, scale=8))
-    write(f"{OUT}/mark-mono-black.svg", svg(spark, NIGHT, mono="#000000"))
-    write(f"{OUT}/mark-mono-white.svg", svg(spark, NIGHT, mono="#ffffff"))
-    write(f"{OUT}/mark-animated.svg", svg(spark, NIGHT, animated=True))
+        write(f"{OUT}/mark-{name}.svg", svg(spark, pal, dots=True))
+        write(f"{OUT}/mark-pixel-{name}.svg", svg(spark, pal))
+        write(f"{OUT}/mark-proven-{name}.svg", svg(check, pal, dots=True))
+        write(f"{OUT}/wordmark-{name}.svg", svg(wm, pal, dots=True, scale=8))
+        write(f"{OUT}/lockup-horizontal-{name}.svg", svg(lh, pal, dots=True, scale=8))
+        write(f"{OUT}/lockup-stacked-{name}.svg", svg(lv, pal, dots=True, scale=8))
+    write(f"{OUT}/mark-mono-black.svg", svg(spark, NIGHT, dots=True, mono="#000000"))
+    write(f"{OUT}/mark-mono-white.svg", svg(spark, NIGHT, dots=True, mono="#ffffff"))
+    write(f"{OUT}/mark-animated.svg", svg(spark, NIGHT, dots=True, animated=True))
 
     # favicon.svg follows the browser's light/dark setting
     fav = svg(spark, DAY, scale=4).replace(
@@ -253,8 +255,8 @@ def main():
 
     png(spark, NIGHT, 1).save(f"{OUT}/favicon-16.png")
     png(spark, NIGHT, 2).save(f"{OUT}/favicon-32.png")
-    png(spark, NIGHT, 8, margin=0, size=180).save(f"{OUT}/apple-touch-icon.png")
-    png(spark, NIGHT, 24, margin=0, size=512).save(f"{OUT}/icon-512.png")
+    png(spark, NIGHT, 8, dots=True, margin=0, size=180).save(f"{OUT}/apple-touch-icon.png")
+    png(spark, NIGHT, 24, dots=True, margin=0, size=512).save(f"{OUT}/icon-512.png")
 
     # concept sheet -----------------------------------------------------------
     brk = bracketed(spark)
@@ -264,8 +266,8 @@ def main():
     except Exception:
         font = small = ImageFont.load_default()
     items = [
-        ("A  cairn + spark (primary)", spark, False),
-        ("B  same, as dots", spark, True),
+        ("A  cairn + spark, square (favicons)", spark, False),
+        ("B  same, as dots (PRIMARY)", spark, True),
         ("C  in brackets", brk, False),
         ("D  cairn + check (proven)", check, False),
     ]
@@ -281,11 +283,11 @@ def main():
             sheet.paste(im, (ci * cellw + (cellw - im.width) // 2, y0 + 30), im)
             d.text((ci * cellw + 20, y0 + 275), label, fill=_rgb(pal["ink"]), font=small)
         # lockup and small sizes
-        lk = png(lh, pal, 6, bg=False)
+        lk = png(lh, pal, 6, dots=True, bg=False)
         sheet.paste(lk, (30, y0 + 320), lk)
         x = 30 + lk.width + 60
         for s, tag in ((1, "16"), (2, "32"), (4, "64")):
-            im = png(spark, pal, s, bg=False)
+            im = png(spark, pal, s, dots=(s >= 3), bg=False)
             sheet.paste(im, (x, y0 + 330), im)
             d.text((x, y0 + 330 + im.height + 6), tag + "px", fill=_rgb(pal["ink"]), font=small)
             x += im.width + 50
