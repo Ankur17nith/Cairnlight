@@ -69,6 +69,7 @@ func Walk(roots []Root) ([]Template, error) {
 	byFormat := map[string]*Template{}
 	for _, r := range roots {
 		codes := codeNames(r.Dir)
+		consts := collectConsts(r.Dir)
 		err := filepath.WalkDir(r.Dir, func(path string, d fs.DirEntry, err error) error {
 			if err != nil {
 				return err
@@ -84,7 +85,7 @@ func Walk(roots []Root) ([]Template, error) {
 				return nil
 			}
 			rel, _ := filepath.Rel(r.Dir, path)
-			return fromFile(path, filepath.ToSlash(filepath.Join(r.Prefix, rel)), r.Kind, codes, byFormat)
+			return fromFile(path, filepath.ToSlash(filepath.Join(r.Prefix, rel)), r.Kind, codes, consts, byFormat)
 		})
 		if err != nil {
 			return nil, fmt.Errorf("walking %s: %w", r.Dir, err)
@@ -110,7 +111,7 @@ func FromSource(src, kind string, codes map[string]bool) ([]Template, error) {
 		return nil, err
 	}
 	by := map[string]*Template{}
-	if err := fromFile(p, "x.go", kind, codes, by); err != nil {
+	if err := fromFile(p, "x.go", kind, codes, nil, by); err != nil {
 		return nil, err
 	}
 	var out []Template
@@ -121,7 +122,7 @@ func FromSource(src, kind string, codes map[string]bool) ([]Template, error) {
 	return out, nil
 }
 
-func fromFile(path, rel, kind string, codes map[string]bool, by map[string]*Template) error {
+func fromFile(path, rel, kind string, codes map[string]bool, consts map[string]string, by map[string]*Template) error {
 	fset := token.NewFileSet()
 	f, err := parser.ParseFile(fset, path, nil, 0)
 	if err != nil {
@@ -145,67 +146,179 @@ func fromFile(path, rel, kind string, codes map[string]bool, by map[string]*Temp
 		}
 	}
 
-	// Sprintf inside Error() and String() methods builds the text of an error type.
-	for _, decl := range f.Decls {
-		fd, ok := decl.(*ast.FuncDecl)
-		if !ok || fd.Body == nil || (fd.Name.Name != "Error" && fd.Name.Name != "String") {
-			continue
-		}
-		ast.Inspect(fd.Body, func(n ast.Node) bool {
-			if r, ok := n.(*ast.ReturnStmt); ok && len(r.Results) == 1 {
-				if s, ok := stringOf(r.Results[0]); ok {
-					add(s, "", r.Pos())
-				}
-			}
-			if c, ok := n.(*ast.CallExpr); ok {
-				if recv, name := callee(c.Fun); recv == "fmt" && name == "Sprintf" && len(c.Args) > 0 {
-					if s, ok := stringOf(c.Args[0]); ok {
-						add(s, "", c.Pos())
+	fileConsts := mergeConsts(consts, constsOf(f))
+
+	// process looks for messages under root. locals are the strings the
+	// enclosing function has stored in variables (ex := fmt.Sprintf(...)).
+	process := func(root ast.Node, locals map[string]string) {
+		en := &env{consts: fileConsts, locals: locals}
+		ast.Inspect(root, func(n ast.Node) bool {
+			if kv, ok := n.(*ast.KeyValueExpr); ok {
+				if k, ok := kv.Key.(*ast.Ident); ok && msgFields[k.Name] {
+					if s, ok := stringOf(kv.Value, en); ok {
+						add(s, "", kv.Pos())
 					}
+				}
+				return true
+			}
+			c, ok := n.(*ast.CallExpr)
+			if !ok {
+				return true
+			}
+			recv, name := callee(c.Fun)
+			if !callNames[name] && !errConstructor(name) {
+				return true
+			}
+			if name == "New" && recv != "errors" {
+				return true
+			}
+			if name == "panic" && recv != "" {
+				return true
+			}
+			for i, a := range c.Args {
+				if s, ok := stringOf(a, en); ok {
+					code := ""
+					for _, b := range c.Args[:i] {
+						if id := identName(b); id != "" && codes[id] {
+							code = id
+						}
+					}
+					add(s, code, c.Pos())
+					break
 				}
 			}
 			return true
 		})
 	}
 
-	ast.Inspect(f, func(n ast.Node) bool {
-		if kv, ok := n.(*ast.KeyValueExpr); ok {
-			if k, ok := kv.Key.(*ast.Ident); ok && msgFields[k.Name] {
-				if s, ok := stringOf(kv.Value); ok {
-					add(s, "", kv.Pos())
+	for _, decl := range f.Decls {
+		fd, ok := decl.(*ast.FuncDecl)
+		if !ok || fd.Body == nil {
+			process(decl, nil)
+			continue
+		}
+		locals := localStrings(fd.Body, &env{consts: fileConsts})
+		en := &env{consts: fileConsts, locals: locals}
+		// Sprintf inside Error() and String() methods builds the text of an error type.
+		if fd.Name.Name == "Error" || fd.Name.Name == "String" {
+			ast.Inspect(fd.Body, func(n ast.Node) bool {
+				if r, ok := n.(*ast.ReturnStmt); ok && len(r.Results) == 1 {
+					if s, ok := stringOf(r.Results[0], en); ok {
+						add(s, "", r.Pos())
+					}
 				}
-			}
+				if c, ok := n.(*ast.CallExpr); ok {
+					if recv, name := callee(c.Fun); recv == "fmt" && name == "Sprintf" && len(c.Args) > 0 {
+						if s, ok := stringOf(c.Args[0], en); ok {
+							add(s, "", c.Pos())
+						}
+					}
+				}
+				return true
+			})
+		}
+		process(fd.Body, locals)
+	}
+	return nil
+}
+
+// env holds the names that can be resolved to a string while reading a message.
+type env struct {
+	consts map[string]string // package-level string constants and variables
+	locals map[string]string // strings assigned to local variables in this function
+}
+
+// localStrings records ex := fmt.Sprintf("...") style assignments in a function,
+// so a later typedRuntimeError(ex) can be traced back to its format.
+func localStrings(body *ast.BlockStmt, base *env) map[string]string {
+	out := map[string]string{}
+	ast.Inspect(body, func(n ast.Node) bool {
+		as, ok := n.(*ast.AssignStmt)
+		if !ok || len(as.Lhs) != 1 || len(as.Rhs) != 1 {
 			return true
 		}
-		c, ok := n.(*ast.CallExpr)
+		id, ok := as.Lhs[0].(*ast.Ident)
 		if !ok {
 			return true
 		}
-		recv, name := callee(c.Fun)
-		if !callNames[name] && !errConstructor(name) {
-			return true
-		}
-		if name == "New" && recv != "errors" {
-			return true
-		}
-		if name == "panic" && recv != "" {
-			return true
-		}
-		for i, a := range c.Args {
-			if s, ok := stringOf(a); ok {
-				code := ""
-				for _, b := range c.Args[:i] {
-					if id := identName(b); id != "" && codes[id] {
-						code = id
-					}
-				}
-				add(s, code, c.Pos())
-				break
-			}
+		if s, ok := stringOf(as.Rhs[0], &env{consts: base.consts, locals: out}); ok {
+			out[id.Name] = s
 		}
 		return true
 	})
-	return nil
+	return out
+}
+
+// constsOf returns the string constants and variables a file declares at package level.
+func constsOf(f *ast.File) map[string]string {
+	out := map[string]string{}
+	for _, d := range f.Decls {
+		g, ok := d.(*ast.GenDecl)
+		if !ok || (g.Tok != token.CONST && g.Tok != token.VAR) {
+			continue
+		}
+		for _, sp := range g.Specs {
+			vs, ok := sp.(*ast.ValueSpec)
+			if !ok || len(vs.Names) != len(vs.Values) {
+				continue
+			}
+			for i, n := range vs.Names {
+				if s, ok := stringOf(vs.Values[i], nil); ok {
+					out[n.Name] = s
+				}
+			}
+		}
+	}
+	return out
+}
+
+// collectConsts gathers package-level string constants across a root. A name
+// declared with different values in different packages is dropped rather than
+// guessed at.
+func collectConsts(dir string) map[string]string {
+	vals := map[string]string{}
+	conflict := map[string]bool{}
+	filepath.WalkDir(dir, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if d.IsDir() {
+			switch d.Name() {
+			case "testdata", "vendor", "node_modules", ".git":
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+			return nil
+		}
+		f, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)
+		if err != nil {
+			return nil
+		}
+		for name, v := range constsOf(f) {
+			if prev, ok := vals[name]; ok && prev != v {
+				conflict[name] = true
+			}
+			vals[name] = v
+		}
+		return nil
+	})
+	for name := range conflict {
+		delete(vals, name)
+	}
+	return vals
+}
+
+func mergeConsts(a, b map[string]string) map[string]string {
+	out := make(map[string]string, len(a)+len(b))
+	for k, v := range a {
+		out[k] = v
+	}
+	for k, v := range b {
+		out[k] = v
+	}
+	return out
 }
 
 // errConstructor reports names like ErrUnknownRequest or NewInvalidPathError,
@@ -239,7 +352,7 @@ func identName(e ast.Expr) string {
 }
 
 // stringOf returns the constant text of an expression that carries a message.
-func stringOf(e ast.Expr) (string, bool) {
+func stringOf(e ast.Expr, en *env) (string, bool) {
 	switch x := e.(type) {
 	case *ast.BasicLit:
 		if x.Kind == token.STRING {
@@ -247,14 +360,23 @@ func stringOf(e ast.Expr) (string, bool) {
 				return s, true
 			}
 		}
+	case *ast.Ident:
+		if en != nil {
+			if v, ok := en.locals[x.Name]; ok {
+				return v, true
+			}
+			if v, ok := en.consts[x.Name]; ok {
+				return v, true
+			}
+		}
 	case *ast.ParenExpr:
-		return stringOf(x.X)
+		return stringOf(x.X, en)
 	case *ast.BinaryExpr:
 		if x.Op != token.ADD {
 			return "", false
 		}
-		l, lok := stringOf(x.X)
-		r, rok := stringOf(x.Y)
+		l, lok := stringOf(x.X, en)
+		r, rok := stringOf(x.Y, en)
 		switch {
 		case lok && rok:
 			return l + r, true
@@ -266,7 +388,7 @@ func stringOf(e ast.Expr) (string, bool) {
 	case *ast.CallExpr:
 		_, name := callee(x.Fun)
 		if wrappers[name] && len(x.Args) > 0 {
-			return stringOf(x.Args[0])
+			return stringOf(x.Args[0], en)
 		}
 	}
 	return "", false

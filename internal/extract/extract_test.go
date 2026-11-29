@@ -113,6 +113,71 @@ func f() {
 	}
 }
 
+func TestConstantsAreResolved(t *testing.T) {
+	src := `package p
+
+const invalidOp = "invalid operation: "
+
+func f() {
+	check.errorf(x, InvalidCall, invalidOp+"cannot call %s: %s", a, b)
+}
+`
+	got, _ := FromSource(src, "t", map[string]bool{"InvalidCall": true})
+	m := byFormat(got)
+	tp, ok := m["invalid operation: cannot call %s: %s"]
+	if !ok || tp.Code != "InvalidCall" {
+		t.Fatalf("constant not resolved: %+v", got)
+	}
+	if _, bad := m["%vcannot call %s: %s"]; bad {
+		t.Error("the unresolved form should not be produced")
+	}
+}
+
+func TestLocalVariableIndirection(t *testing.T) {
+	src := `package p
+
+func (m *Machine) assert() {
+	ex := fmt.Sprintf("%s is not of type %s", a, b)
+	m.pushPanic(typedRuntimeError(ex))
+}
+
+func other() {
+	ex := fmt.Sprintf("a different format in another function")
+	_ = ex
+}
+`
+	got, _ := FromSource(src, "t", nil)
+	m := byFormat(got)
+	if _, ok := m["%s is not of type %s"]; !ok {
+		t.Fatalf("local variable not traced: %+v", got)
+	}
+	if _, ok := m["a different format in another function"]; ok {
+		t.Error("a string that never reaches an error call must not be extracted")
+	}
+}
+
+func TestConflictingConstantsAreDropped(t *testing.T) {
+	dir := t.TempDir()
+	// two packages define the same name differently; a third only uses it
+	os.WriteFile(filepath.Join(dir, "a.go"), []byte("package a\nconst prefix = \"first: \"\n"), 0o644)
+	os.WriteFile(filepath.Join(dir, "b.go"), []byte("package b\nconst prefix = \"second: \"\n"), 0o644)
+	os.WriteFile(filepath.Join(dir, "c.go"), []byte("package c\nfunc f() { panic(prefix + \"something broke\") }\n"), 0o644)
+	got, _ := Walk([]Root{{Kind: "k", Dir: dir}})
+	for _, tp := range got {
+		if tp.Format == "first: something broke" || tp.Format == "second: something broke" {
+			t.Fatalf("guessed at an ambiguous constant: %q", tp.Format)
+		}
+	}
+}
+
+func TestConstantInTheSameFileResolves(t *testing.T) {
+	src := "package p\nconst prefix = \"own: \"\nfunc f() { panic(prefix + \"something broke\") }\n"
+	got, _ := FromSource(src, "t", nil)
+	if _, ok := byFormat(got)["own: something broke"]; !ok {
+		t.Fatalf("got %+v", got)
+	}
+}
+
 func TestCountsAndDedup(t *testing.T) {
 	src := `package p
 func f() { panic("same text here"); panic("same text here"); panic("other text here") }`
