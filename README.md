@@ -12,11 +12,13 @@ Cairnlight is a registry of error-to-fix cards on Gno.land where each fix has to
 
 ## Status
 
-Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Day 1 of a 15-day plan is done. What exists:
+Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Days 1 and 2 of a 15-day plan are done. What exists:
 
-- **`p/errfp`**: Go code that turns raw `gno` output into text that is the same on any machine, by stripping paths, line numbers, addresses, memory pointers, timings, quoted values and stack traces. It is tested against 41 real error outputs from `gno` v1.8.0 (in [`testdata/corpus`](testdata/corpus)) and checked for idempotence and for staying stable when paths and line numbers change. It doesn't produce the final fingerprint IDs yet; that is Day 2.
-- **The error corpus and its generator** ([`scripts/corpus`](scripts/corpus)): 43 deliberately broken realms run through a pinned `gno` build. Two turned out to be valid code and are skipped, and an infinite-recursion case was dropped: it used so much memory that the kernel killed the process, which leaves no error message to store.
-- **The site shell** in [`web/`](web/): Vite, React and TypeScript, night and day themes, the logo, a pixel grid background. It builds and scores 99 to 100 on Lighthouse ([`docs/perf-baseline.md`](docs/perf-baseline.md)). It has no working features yet and is not deployed.
+- **Error fingerprinting** (`p/errfp`, Go): raw `gno` output goes in, a stable ID comes out. It strips paths, line numbers, addresses, timings and stack traces, then finds the message template the error came from and derives the ID from it, so the same kind of mistake gets the same ID on any machine. `undefined: crossing` and `undefined: foo` share a class and differ in their subject. It is written to compile as a Gno package too, which is Day 3.
+- **Templates** (`data/templates.json`): 2,367 error-message formats extracted with `go/ast` from gno v1.8.0 and from Go's type-checker, which Gno reuses. The type-checker messages (`undefined: x`, `declared and not used`) are Go's, not Gno's, so both trees are walked.
+- **How well it works**, measured, with the caveats: on the 41 real errors it was tuned on, 39 match a template and 2 are caught by built-in rules. On 17 fresh ones written after it was frozen, 15 matched on first contact and 16 after I fixed two gaps in the extractor that the review turned up. The sample is small and mostly compile errors; the full account is in [`docs/fingerprint-coverage.md`](docs/fingerprint-coverage.md).
+- **The error corpus and its generator** ([`scripts/corpus`](scripts/corpus)): deliberately broken realms run through a pinned `gno` build, so the outputs are real. Cases that turned out to be valid code, or that got the process killed for lack of memory, are dropped instead of stored as if they were error messages.
+- **The site** in [`web/`](web/): Vite, React and TypeScript, night and day themes, a chain client that reads the live onyx-1 node (the block number in the header is real), and a cards list that runs on clearly labelled sample data until something is deployed. Lighthouse scores 99 to 100 ([`docs/perf-baseline.md`](docs/perf-baseline.md)), re-measured after the data layer; that run also caught a layout-shift regression, which is written up there.
 - **A proof of concept** in [`poc/`](poc/): three versions of one tiny realm. The broken ones fail with the error above; the fixed one passes `gno test` in about a second.
 - **The logo** and its generator ([`docs/brand.md`](docs/brand.md)).
 
@@ -35,8 +37,11 @@ The full design, with the parts I'm unsure about called out, is in [`docs/spec.m
 ## Layout
 
 ```
-p/errfp/        error normalizer (Go, written so it can also compile as a Gno package)
-testdata/       the error corpus
+p/errfp/        error normalizer, matcher and fingerprints (Go, written so it can also compile as a Gno package)
+internal/       the template extractor
+cmd/            gen-templates (extracts templates), errfp-report (coverage report)
+data/           the extracted templates
+testdata/       the error corpus and the held-out set
 poc/            the proof of concept and the extracted error templates
 web/            the site
 docs/           spec, plan, frontend and brand notes, early research
@@ -48,12 +53,16 @@ scripts/        gate, commit helper, pinned gno wrapper, corpus and logo generat
 ```bash
 make toolchain   # builds the pinned gno (v1.8.0) into .tools/
 make corpus      # regenerates the error corpus with it
-make gate        # vet, tests, and the site's typecheck and build
+make templates   # re-extracts the templates from gno and its Go toolchain
+make coverage    # regenerates the coverage report
+make gate        # vet, tests, and the site's typecheck, tests and build
 ```
 
 ## Known limits
 
-- Apart from the normalizer, nothing under "What it will do" exists yet. It is a plan, not a feature list.
+- Apart from the fingerprinting, nothing under "What it will do" exists yet. It is a plan, not a feature list.
+- A matched template does not guarantee the class is the right one: some are broad on purpose, and the subject (what the variable parts held) can be long and full of the user's own names when a template has several.
+- Fingerprint IDs come from template text, so they change when a Gno release rewords a message. That is intended, and it is what the drift report will show.
 - The verifier protocol is not designed to resist a determined group of colluding verifiers; the stake-and-slash part is meant to make that expensive, not impossible.
 - It targets the current Gno test network (onyx-1), which can be reset.
 

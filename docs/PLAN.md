@@ -7,6 +7,11 @@ Rule of the plan: work proceeds one day's block at a time.
 
 - **Day 1 done (2026-11-29).** Logo B (dots) adopted; repo scaffolding, pinned toolchain, gate and CI; 41-case error corpus; `p/errfp` normalizer with tests; FE-1 site shell with a Lighthouse baseline. Differences from the plan: the corpus has 41 cases rather than about 40 because two snippets turned out to be valid code; the licence is MIT, chosen by default.
 
+- **Day 2 done (2026-11-30).** Template extractor and generator (`internal/extract`, `cmd/gen-templates`): 2,367 templates from gno v1.8.0 and the Go 1.25.9 it is built with. Matcher and stable fingerprint IDs in `p/errfp`. Coverage report (`docs/fingerprint-coverage.md`). FE-2: RPC client, polling hook, sample fixtures, live chain chip. Measured: on the 41-case tuning set, 39 by template, 2 by built-in rule, 0 fallback; on a 17-case held-out set written after the matcher was frozen, 15 of 17 by template on first contact and 16 of 17 after two extractor fixes found by reviewing the results (the held-out set is no longer untouched after that). 26 web tests and the Go tests pass; the chain chip showed block 1,507,529 against a node reporting 1,507,530 seconds later.
+  - Differences from the plan: the extractor also walks Go's `go/types`, `go/parser` and `go/scanner`, because the type-checker messages are Go's, not Gno's; a held-out set was added; two hand-written supplement entries (`p/errfp/supplement.go`); vitest added to the web app.
+  - Found along the way: `vm/qeval` takes `<pkgpath>.<expression>` joined by a dot, not a newline. `IsNameTaken("cairnlight")` returns false on onyx-1 as of this run, so the name is free but not reserved until registered.
+- **Needed from the owner before Day 3 (the night of 1 Dec):** (1) the Gno namespace to deploy under; (2) a funded onyx-1 deployer key, supplied as the environment variable `CAIRNLIGHT_DEPLOY_MNEMONIC` in the environment settings, never in chat. Use a throwaway testnet key funded from the faucet, because anyone who can run commands in the environment can read it. Without these Day 3 builds and tests everything but does not deploy.
+
 ## Deadline math
 
 Submissions close **2026-12-18 01:00 UTC** (06:30 IST). Day 15 is "submission-ready".
