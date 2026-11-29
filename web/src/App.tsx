@@ -2,6 +2,7 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Section } from './components/Section'
+import { SampleCards } from './components/SampleCards'
 import { SECTIONS } from './content'
 
 export default function App() {
@@ -13,9 +14,15 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        {SECTIONS.map((s) => (
-          <Section key={s.id} {...s} />
-        ))}
+        {SECTIONS.map((s) =>
+          s.id === 'fixes' ? (
+            <Section key={s.id} {...s} built>
+              <SampleCards />
+            </Section>
+          ) : (
+            <Section key={s.id} {...s} />
+          ),
+        )}
       </main>
       <Footer />
     </div>

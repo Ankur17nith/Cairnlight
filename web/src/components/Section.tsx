@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react'
 import type { SectionContent } from '../content'
 
-export function Section({ id, index, code, title, accent, body }: SectionContent) {
+export function Section({ id, index, code, title, accent, body, children, built }: SectionContent & { children?: ReactNode; built?: boolean }) {
   return (
     <section id={id} className="section" aria-labelledby={`${id}-title`}>
       <div className="wrap">
@@ -14,7 +15,8 @@ export function Section({ id, index, code, title, accent, body }: SectionContent
           {body.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <span className="soon">not built yet</span>
+          {children}
+          {!built && <span className="soon">not built yet</span>}
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { REPO_URL } from '../content'
+import { ChainChip } from './ChainChip'
 
 export function Hero() {
   return (
@@ -6,7 +7,7 @@ export function Hero() {
       <div className="wrap">
         <ul className="chips" aria-label="Status">
           <li className="on">pre-alpha</li>
-          <li>onyx-1</li>
+          <ChainChip />
           <li>gno v1.8.0</li>
         </ul>
         <h1 id="hero-title">
