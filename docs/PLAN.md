@@ -3,6 +3,10 @@
 Working notes, not the public README. Spec: `spec.md`.
 Rule of the plan: work proceeds one day's block at a time.
 
+## Progress
+
+- **Day 1 done (2026-11-29).** Logo B (dots) adopted; repo scaffolding, pinned toolchain, gate and CI; 41-case error corpus; `p/errfp` normalizer with tests; FE-1 site shell with a Lighthouse baseline. Differences from the plan: the corpus has 41 cases rather than about 40 because two snippets turned out to be valid code; the licence is MIT, chosen by default.
+
 ## Deadline math
 
 Submissions close **2026-12-18 01:00 UTC** (06:30 IST). Day 15 is "submission-ready".

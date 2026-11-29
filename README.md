@@ -12,13 +12,15 @@ Cairnlight is a registry of error-to-fix cards on Gno.land where each fix has to
 
 ## Status
 
-Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18), so there's a plan and a spec but very little code yet. What exists today:
+Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Day 1 of a 15-day plan is done. What exists:
 
-- a proof of concept in [`poc/`](poc/): three versions of one tiny realm, run through a real `gno` built from `gnolang/gno` master (the Nov 26 commit, d825b6e). The broken ones fail with the error above; the fixed one passes `gno test` in about a second.
-- 730 error-message templates pulled out of the Gno sources, in [`poc/gnovm_error_templates.txt`](poc/gnovm_error_templates.txt). It's a rough extraction, good enough to size the problem.
-- the logo and its generator ([`docs/brand.md`](docs/brand.md)).
+- **`p/errfp`**: Go code that turns raw `gno` output into text that is the same on any machine, by stripping paths, line numbers, addresses, memory pointers, timings, quoted values and stack traces. It is tested against 41 real error outputs from `gno` v1.8.0 (in [`testdata/corpus`](testdata/corpus)) and checked for idempotence and for staying stable when paths and line numbers change. It doesn't produce the final fingerprint IDs yet; that is Day 2.
+- **The error corpus and its generator** ([`scripts/corpus`](scripts/corpus)): 43 deliberately broken realms run through a pinned `gno` build. Two turned out to be valid code and are skipped, and an infinite-recursion case was dropped: it used so much memory that the kernel killed the process, which leaves no error message to store.
+- **The site shell** in [`web/`](web/): Vite, React and TypeScript, night and day themes, the logo, a pixel grid background. It builds and scores 99 to 100 on Lighthouse ([`docs/perf-baseline.md`](docs/perf-baseline.md)). It has no working features yet and is not deployed.
+- **A proof of concept** in [`poc/`](poc/): three versions of one tiny realm. The broken ones fail with the error above; the fixed one passes `gno test` in about a second.
+- **The logo** and its generator ([`docs/brand.md`](docs/brand.md)).
 
-Nothing is deployed yet, so there is no live link to try.
+No realm is deployed yet, so there is nothing live to try.
 
 ## What it will do
 
@@ -33,18 +35,28 @@ The full design, with the parts I'm unsure about called out, is in [`docs/spec.m
 ## Layout
 
 ```
-docs/       spec, plan, frontend notes, brand notes, early research
-poc/        the proof of concept and the extracted error templates
-scripts/    tooling (logo generator for now)
-web/        site assets (logo files for now)
+p/errfp/        error normalizer (Go, written so it can also compile as a Gno package)
+testdata/       the error corpus
+poc/            the proof of concept and the extracted error templates
+web/            the site
+docs/           spec, plan, frontend and brand notes, early research
+scripts/        gate, commit helper, pinned gno wrapper, corpus and logo generators
+```
+
+## Working on it
+
+```bash
+make toolchain   # builds the pinned gno (v1.8.0) into .tools/
+make corpus      # regenerates the error corpus with it
+make gate        # vet, tests, and the site's typecheck and build
 ```
 
 ## Known limits
 
-- Everything above the "Status" line is a plan, not a feature.
+- Apart from the normalizer, nothing under "What it will do" exists yet. It is a plan, not a feature list.
 - The verifier protocol is not designed to resist a determined group of colluding verifiers; the stake-and-slash part is meant to make that expensive, not impossible.
 - It targets the current Gno test network (onyx-1), which can be reset.
 
 ## License
 
-Not chosen yet; it will be added with the first real code.
+MIT. See [LICENSE](LICENSE).
