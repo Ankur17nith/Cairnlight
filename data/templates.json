@@ -1,12 +1,12 @@
 {
  "gno": "v1.8.0",
  "go": "go1.25.9",
- "count": 2350,
+ "count": 2367,
  "by_kind": {
-  "gno": 1932,
+  "gno": 1944,
   "goparser": 1,
-  "goscanner": 25,
-  "gotypes": 392
+  "goscanner": 26,
+  "gotypes": 396
  },
  "templates": [
   {
@@ -19,7 +19,19 @@
    "format": "\n  Vesting:       %s",
    "kind": "gno",
    "source": "tm2/pkg/std/account.go:114",
+   "count": 2
+  },
+  {
+   "format": " (overflows)",
+   "kind": "gotypes",
+   "source": "go/types/assignments.go:81",
    "count": 1
+  },
+  {
+   "format": " before newline in %v",
+   "kind": "gno",
+   "source": "gnovm/pkg/parser/parser.go:375",
+   "count": 2
   },
   {
    "format": " unexpected active: %v",
@@ -345,6 +357,12 @@
    "count": 6
   },
   {
+   "format": "%s is not an expression",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:1340",
+   "count": 1
+  },
+  {
    "format": "%s is not an interface",
    "code": "InvalidTypeSwitch",
    "kind": "gotypes",
@@ -363,6 +381,12 @@
    "kind": "gotypes",
    "source": "go/types/assignments.go:131",
    "count": 1
+  },
+  {
+   "format": "%s is not of type %s",
+   "kind": "gno",
+   "source": "gnovm/pkg/gnolang/op_expressions.go:236",
+   "count": 5
   },
   {
    "format": "%s is too large",
@@ -405,6 +429,12 @@
    "format": "%s not supported as argument to built-in %s for go1.18 (see go.dev/issue/50937)",
    "kind": "gotypes",
    "source": "go/types/builtins.go:1071",
+   "count": 1
+  },
+  {
+   "format": "%s overflows %s",
+   "kind": "gotypes",
+   "source": "go/types/const.go:285",
    "count": 1
   },
   {
@@ -622,6 +652,12 @@
    "count": 2
   },
   {
+   "format": "%s:%d: %s",
+   "kind": "gotypes",
+   "source": "go/types/errors.go:26",
+   "count": 1
+  },
+  {
    "format": "%s:0: expected package name %q but got %q",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/mempackage.go:993",
@@ -695,12 +731,6 @@
    "count": 1
   },
   {
-   "format": "%v in %v",
-   "kind": "gno",
-   "source": "gnovm/pkg/parser/parser.go:375",
-   "count": 2
-  },
-  {
    "format": "%v is not a method function",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/nodes.go:2290",
@@ -716,155 +746,6 @@
    "format": "%v processed fileset already set",
    "kind": "gno",
    "source": "gnovm/cmd/gno/internal/cmdutil/cmdutil.go:27",
-   "count": 1
-  },
-  {
-   "format": "%v%s %s %s (%s)",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:600",
-   "count": 1
-  },
-  {
-   "format": "%v%s %s must be integer",
-   "kind": "gotypes",
-   "source": "go/types/index.go:431",
-   "count": 1
-  },
-  {
-   "format": "%v%s %s must not be negative",
-   "kind": "gotypes",
-   "source": "go/types/index.go:438",
-   "count": 1
-  },
-  {
-   "format": "%v%s %s overflows int",
-   "kind": "gotypes",
-   "source": "go/types/index.go:444",
-   "count": 1
-  },
-  {
-   "format": "%v%s %s= %s (mismatched types %s and %s)",
-   "code": "MismatchedTypes",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:820",
-   "count": 1
-  },
-  {
-   "format": "%v%s (%s)",
-   "code": "NotAGenericType",
-   "kind": "gotypes",
-   "source": "go/types/typexpr.go:449",
-   "count": 1
-  },
-  {
-   "format": "%v%s (mismatched types %s and %s)",
-   "code": "MismatchedTypes",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:818",
-   "count": 1
-  },
-  {
-   "format": "%v%s arguments for %v (expected %d, found %d)",
-   "code": "WrongArgCount",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:81",
-   "count": 1
-  },
-  {
-   "format": "%v%s cannot be ordered",
-   "code": "InvalidMinMaxOperand",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:592",
-   "count": 1
-  },
-  {
-   "format": "%v%s for built-in %s",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:214",
-   "count": 1
-  },
-  {
-   "format": "%v%s has no single field %s",
-   "code": "MissingFieldOrMethod",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:768",
-   "count": 1
-  },
-  {
-   "format": "%v%s is a method value",
-   "code": "InvalidOffsetof",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:775",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not a boolean constant",
-   "code": "Test",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:919",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not a map",
-   "code": "InvalidDelete",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:425",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not a pointer",
-   "code": "InvalidUnsafeSlice",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:847",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not a selector expression",
-   "code": "BadOffsetofSyntax",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:753",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not a slice",
-   "code": "InvalidUnsafeSliceData",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:869",
-   "count": 1
-  },
-  {
-   "format": "%v%s is not an interface",
-   "code": "InvalidAssert",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:1101",
-   "count": 1
-  },
-  {
-   "format": "%v%s%s (non-numeric type %s)",
-   "code": "NonNumericIncDec",
-   "kind": "gotypes",
-   "source": "go/types/stmt.go:493",
-   "count": 1
-  },
-  {
-   "format": "%v%v (mismatched types %s and %s)",
-   "code": "InvalidComplex",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:320",
-   "count": 1
-  },
-  {
-   "format": "%v%v expects %d or %d arguments; found %d",
-   "code": "WrongArgCount",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:553",
-   "count": 1
-  },
-  {
-   "format": "%v3-index slice of string",
-   "code": "InvalidSliceExpr",
-   "kind": "gotypes",
-   "source": "go/types/index.go:273",
    "count": 1
   },
   {
@@ -886,208 +767,6 @@
    "count": 2
   },
   {
-   "format": "%vargument has type %s, expected complex type",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:496",
-   "count": 1
-  },
-  {
-   "format": "%varguments have type %s, expected floating-point",
-   "code": "InvalidComplex",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:342",
-   "count": 1
-  },
-  {
-   "format": "%vcannot call %s: %s",
-   "code": "InvalidCall",
-   "kind": "gotypes",
-   "source": "go/types/call.go:256",
-   "count": 1
-  },
-  {
-   "format": "%vcannot clear %s: argument must be (or constrained by) map or slice",
-   "code": "InvalidClear",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:237",
-   "count": 1
-  },
-  {
-   "format": "%vcannot close non-channel %s",
-   "code": "InvalidClose",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:253",
-   "count": 1
-  },
-  {
-   "format": "%vcannot close receive-only channel %s",
-   "code": "InvalidClose",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:257",
-   "count": 1
-  },
-  {
-   "format": "%vcannot indirect %s",
-   "code": "InvalidIndirection",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:1128",
-   "count": 1
-  },
-  {
-   "format": "%vcannot make %s: %s",
-   "code": "InvalidMake",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:538",
-   "count": 1
-  },
-  {
-   "format": "%vcannot receive from %s %s",
-   "code": "InvalidReceive",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:225",
-   "count": 1
-  },
-  {
-   "format": "%vcannot receive from %s: %s",
-   "code": "InvalidReceive",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:222",
-   "count": 1
-  },
-  {
-   "format": "%vcannot send to %s %s",
-   "code": "InvalidSend",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:232",
-   "count": 1
-  },
-  {
-   "format": "%vcannot send to %s: %s",
-   "code": "InvalidSend",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:229",
-   "count": 1
-  },
-  {
-   "format": "%vcannot take address of %s",
-   "code": "UnaddressableOperand",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:141",
-   "count": 1
-  },
-  {
-   "format": "%vcannot use type assertion on type parameter value %s",
-   "code": "InvalidAssert",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:1097",
-   "count": 1
-  },
-  {
-   "format": "%vdivision by zero",
-   "code": "DivByZero",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:835",
-   "count": 2
-  },
-  {
-   "format": "%vfield %s is embedded via a pointer in %s",
-   "code": "InvalidOffsetof",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:779",
-   "count": 1
-  },
-  {
-   "format": "%vindex %s out of bounds [0:%d]",
-   "code": "InvalidIndex",
-   "kind": "gotypes",
-   "source": "go/types/index.go:410",
-   "count": 1
-  },
-  {
-   "format": "%vinvalid shift count %s",
-   "code": "InvalidShiftCount",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:697",
-   "count": 1
-  },
-  {
-   "format": "%vinvalid use of ... with built-in %s",
-   "code": "InvalidDotDotDot",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:29",
-   "count": 1
-  },
-  {
-   "format": "%vlength and capacity swapped",
-   "code": "SwappedMakeArgs",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:567",
-   "count": 1
-  },
-  {
-   "format": "%vmaps of %s must have identical key types",
-   "code": "InvalidDelete",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:429",
-   "count": 1
-  },
-  {
-   "format": "%vmismatched types %s (previous argument) and %s (type of %s)",
-   "code": "MismatchedTypes",
-   "kind": "gotypes",
-   "source": "go/types/builtins.go:604",
-   "count": 1
-  },
-  {
-   "format": "%vmore than one index",
-   "code": "InvalidIndex",
-   "kind": "gotypes",
-   "source": "go/types/index.go:380",
-   "count": 1
-  },
-  {
-   "format": "%vnegative shift count %s",
-   "code": "InvalidShiftCount",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:645",
-   "count": 1
-  },
-  {
-   "format": "%voperator %s not defined on %s",
-   "code": "UndefinedOp",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:76",
-   "count": 1
-  },
-  {
-   "format": "%vpointers of %s must have identical base types",
-   "code": "InvalidIndirection",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:1132",
-   "count": 1
-  },
-  {
-   "format": "%vshift count %s must be integer",
-   "code": "InvalidShiftCount",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:676",
-   "count": 1
-  },
-  {
-   "format": "%vshifted operand %s (type %s) must be integer",
-   "code": "InvalidShiftOperand",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:353",
-   "count": 1
-  },
-  {
-   "format": "%vshifted operand %s must be integer",
-   "code": "InvalidShiftOperand",
-   "kind": "gotypes",
-   "source": "go/types/expr.go:630",
-   "count": 2
-  },
-  {
    "format": "%w: between %q and %q",
    "kind": "gno",
    "source": "gnovm/pkg/gnofmt/package.go:89",
@@ -1103,7 +782,7 @@
    "format": "%w: response cap",
    "kind": "gno",
    "source": "gno.land/pkg/sdk/vm/keeper.go:93",
-   "count": 1
+   "count": 2
   },
   {
    "format": "'_' must separate successive digits",
@@ -1230,6 +909,12 @@
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/nodes_copy.go:13",
    "count": 1
+  },
+  {
+   "format": ", found '%v'",
+   "kind": "gno",
+   "source": "gnovm/pkg/parser/parser.go:304",
+   "count": 2
   },
   {
    "format": ".Location can ony be set once. loc:%v loc2:%v",
@@ -2598,6 +2283,13 @@
    "count": 1
   },
   {
+   "format": "array length %s must be integer",
+   "code": "InvalidArrayLen",
+   "kind": "gotypes",
+   "source": "go/types/typexpr.go:548",
+   "count": 1
+  },
+  {
    "format": "array length mismatch: declared [%d]byte, got %d bytes",
    "kind": "gno",
    "source": "gno.land/pkg/sdk/vm/convert.go:205",
@@ -3635,7 +3327,7 @@
    "count": 1
   },
   {
-   "format": "cannot persist object of type defined in the private realm %v",
+   "format": "cannot persist object of type defined in the private realm ",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/realm.go:1336",
    "count": 1
@@ -3644,6 +3336,12 @@
    "format": "cannot persist package from the private realm %v",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/realm.go:1262",
+   "count": 1
+  },
+  {
+   "format": "cannot persist realm value: realm values are ephemeral and tied to a call frame",
+   "kind": "gno",
+   "source": "gnovm/pkg/gnolang/uverse.go:375",
    "count": 1
   },
   {
@@ -5232,6 +4930,12 @@
    "count": 1
   },
   {
+   "format": "escape sequence not terminated",
+   "kind": "goscanner",
+   "source": "go/scanner/scanner.go:591",
+   "count": 2
+  },
+  {
    "format": "escaped object should not have an owner ID",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/realm.go:2112",
@@ -5332,6 +5036,12 @@
    "format": "expected 2 parts in chain-domain=rpc-url pair %q",
    "kind": "gno",
    "source": "gnovm/cmd/gno/mod.go:286",
+   "count": 1
+  },
+  {
+   "format": "expected \u003cpkgpath\u003e.\u003cexpression\u003e syntax in query input data",
+   "kind": "gno",
+   "source": "gno.land/pkg/sdk/vm/handler.go:366",
    "count": 1
   },
   {
@@ -5620,13 +5330,13 @@
    "format": "export depth limit exceeded",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/values_export.go:23",
-   "count": 2
+   "count": 3
   },
   {
    "format": "export size limit exceeded",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/values_export.go:15",
-   "count": 2
+   "count": 3
   },
   {
    "format": "exportref(%s)",
@@ -5763,14 +5473,15 @@
   {
    "format": "failed: %q",
    "kind": "gno",
-   "source": "gnovm/pkg/test/test.go:672",
-   "count": 2
+   "source": "gnovm/pkg/test/test.go:648",
+   "count": 3
   },
   {
    "format": "fallthrough statement out of place",
+   "code": "MisplacedFallthrough",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/op_exec.go:754",
-   "count": 3
+   "count": 4
   },
   {
    "format": "field 10: expected typ3 %v, got %v",
@@ -7187,9 +6898,130 @@
    "count": 1
   },
   {
+   "format": "invalid argument: %s %s must be integer",
+   "kind": "gotypes",
+   "source": "go/types/index.go:431",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s %s must not be negative",
+   "kind": "gotypes",
+   "source": "go/types/index.go:438",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s %s overflows int",
+   "kind": "gotypes",
+   "source": "go/types/index.go:444",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s cannot be ordered",
+   "code": "InvalidMinMaxOperand",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:592",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s for built-in %s",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:214",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s has no single field %s",
+   "code": "MissingFieldOrMethod",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:768",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is a method value",
+   "code": "InvalidOffsetof",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:775",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is not a boolean constant",
+   "code": "Test",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:919",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is not a map",
+   "code": "InvalidDelete",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:425",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is not a pointer",
+   "code": "InvalidUnsafeSlice",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:847",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is not a selector expression",
+   "code": "BadOffsetofSyntax",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:753",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: %s is not a slice",
+   "code": "InvalidUnsafeSliceData",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:869",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: argument has type %s, expected complex type",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:496",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: arguments have type %s, expected floating-point",
+   "code": "InvalidComplex",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:342",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: cannot clear %s: argument must be (or constrained by) map or slice",
+   "code": "InvalidClear",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:237",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: cannot make %s: %s",
+   "code": "InvalidMake",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:538",
+   "count": 1
+  },
+  {
    "format": "invalid argument: cannot make %s; type must be slice, map",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/preprocess.go:1950",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: field %s is embedded via a pointer in %s",
+   "code": "InvalidOffsetof",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:779",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: index %s out of bounds [0:%d]",
+   "code": "InvalidIndex",
+   "kind": "gotypes",
+   "source": "go/types/index.go:410",
    "count": 1
   },
   {
@@ -7214,6 +7046,27 @@
    "format": "invalid argument: len larger than cap in make(%s)",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/preprocess.go:2012",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: length and capacity swapped",
+   "code": "SwappedMakeArgs",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:567",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: maps of %s must have identical key types",
+   "code": "InvalidDelete",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:429",
+   "count": 1
+  },
+  {
+   "format": "invalid argument: mismatched types %s (previous argument) and %s (type of %s)",
+   "code": "MismatchedTypes",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:604",
    "count": 1
   },
   {
@@ -7879,9 +7732,64 @@
    "count": 1
   },
   {
+   "format": "invalid operation: %s %s %s (%s)",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:600",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s %s= %s (mismatched types %s and %s)",
+   "code": "MismatchedTypes",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:820",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s (%s)",
+   "code": "NotAGenericType",
+   "kind": "gotypes",
+   "source": "go/types/typexpr.go:449",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s (mismatched types %s and %s)",
+   "code": "MismatchedTypes",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:818",
+   "count": 1
+  },
+  {
    "format": "invalid operation: %s (variable of type %s) is not an interface",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/preprocess.go:2436",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s arguments for %v (expected %d, found %d)",
+   "code": "WrongArgCount",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:81",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s is not an interface",
+   "code": "InvalidAssert",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:1101",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %s%s (non-numeric type %s)",
+   "code": "NonNumericIncDec",
+   "kind": "gotypes",
+   "source": "go/types/stmt.go:493",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: %v (mismatched types %s and %s)",
+   "code": "InvalidComplex",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:320",
    "count": 1
   },
   {
@@ -7897,9 +7805,51 @@
    "count": 1
   },
   {
+   "format": "invalid operation: %v expects %d or %d arguments; found %d",
+   "code": "WrongArgCount",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:553",
+   "count": 1
+  },
+  {
    "format": "invalid operation: (mismatched types %v and %v)",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/type_check.go:735",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: 3-index slice of string",
+   "code": "InvalidSliceExpr",
+   "kind": "gotypes",
+   "source": "go/types/index.go:273",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot call %s: %s",
+   "code": "InvalidCall",
+   "kind": "gotypes",
+   "source": "go/types/call.go:256",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot close non-channel %s",
+   "code": "InvalidClose",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:253",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot close receive-only channel %s",
+   "code": "InvalidClose",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:257",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot indirect %s",
+   "code": "InvalidIndirection",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:1128",
    "count": 1
   },
   {
@@ -7915,10 +7865,53 @@
    "count": 1
   },
   {
+   "format": "invalid operation: cannot receive from %s %s",
+   "code": "InvalidReceive",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:225",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot receive from %s: %s",
+   "code": "InvalidReceive",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:222",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot send to %s %s",
+   "code": "InvalidSend",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:232",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot send to %s: %s",
+   "code": "InvalidSend",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:229",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot take address of %s",
+   "code": "UnaddressableOperand",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:141",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: cannot use type assertion on type parameter value %s",
+   "code": "InvalidAssert",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:1097",
+   "count": 1
+  },
+  {
    "format": "invalid operation: division by zero",
+   "code": "DivByZero",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/type_check.go:759",
-   "count": 1
+   "count": 3
   },
   {
    "format": "invalid operation: indexList is not permitted in Gno",
@@ -7927,10 +7920,24 @@
    "count": 1
   },
   {
+   "format": "invalid operation: invalid shift count %s",
+   "code": "InvalidShiftCount",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:697",
+   "count": 1
+  },
+  {
    "format": "invalid operation: invalid shift count: %v",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/type_check.go:641",
    "count": 3
+  },
+  {
+   "format": "invalid operation: invalid use of ... with built-in %s",
+   "code": "InvalidDotDotDot",
+   "kind": "gotypes",
+   "source": "go/types/builtins.go:29",
+   "count": 1
   },
   {
    "format": "invalid operation: make(%s) expects 1 or 2 arguments; found %d",
@@ -7952,14 +7959,57 @@
   },
   {
    "format": "invalid operation: more than one index",
+   "code": "InvalidIndex",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/go2gno.go:717",
+   "count": 2
+  },
+  {
+   "format": "invalid operation: negative shift count %s",
+   "code": "InvalidShiftCount",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:645",
    "count": 1
   },
   {
    "format": "invalid operation: negative shift count: %v",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/type_check.go:647",
+   "count": 2
+  },
+  {
+   "format": "invalid operation: operator %s not defined on %s",
+   "code": "UndefinedOp",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:76",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: pointers of %s must have identical base types",
+   "code": "InvalidIndirection",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:1132",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: shift count %s must be integer",
+   "code": "InvalidShiftCount",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:676",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: shifted operand %s (type %s) must be integer",
+   "code": "InvalidShiftOperand",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:353",
+   "count": 1
+  },
+  {
+   "format": "invalid operation: shifted operand %s must be integer",
+   "code": "InvalidShiftOperand",
+   "kind": "gotypes",
+   "source": "go/types/expr.go:630",
    "count": 2
   },
   {
@@ -8531,6 +8581,12 @@
    "count": 1
   },
   {
+   "format": "label %s not declared",
+   "kind": "gotypes",
+   "source": "go/types/labels.go:37",
+   "count": 1
+  },
+  {
    "format": "lambda at %v does not terminate",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/static_analysis.go:98",
@@ -8986,6 +9042,12 @@
    "count": 2
   },
   {
+   "format": "missing parameter name",
+   "kind": "gno",
+   "source": "gnovm/pkg/parser/parser.go:962",
+   "count": 4
+  },
+  {
    "format": "missing pkg_hash: an approval has to name the source it approves",
    "kind": "gno",
    "source": "gno.land/pkg/sdk/vm/keeper_inert.go:128",
@@ -9120,6 +9182,12 @@
    "code": "TooManyValues",
    "kind": "gotypes",
    "source": "go/types/expr.go:1351",
+   "count": 1
+  },
+  {
+   "format": "multistore doesn't support queries",
+   "kind": "gno",
+   "source": "tm2/pkg/sdk/baseapp.go:568",
    "count": 1
   },
   {
@@ -9400,6 +9468,12 @@
    "format": "no position %s found in package %s",
    "kind": "gotypes",
    "source": "go/types/eval.go:81",
+   "count": 1
+  },
+  {
+   "format": "no query path provided",
+   "kind": "gno",
+   "source": "tm2/pkg/sdk/baseapp.go:459",
    "count": 1
   },
   {
@@ -10103,7 +10177,7 @@
    "format": "pkg/doc: pkgPrinter.Fatalf called",
    "kind": "gno",
    "source": "gnovm/pkg/doc/print.go:79",
-   "count": 1
+   "count": 2
   },
   {
    "format": "pkgpath cannot be empty",
@@ -14014,6 +14088,18 @@
    "count": 58
   },
   {
+   "format": "unrecognized auth message type: %T",
+   "kind": "gno",
+   "source": "tm2/pkg/sdk/auth/handler.go:37",
+   "count": 1
+  },
+  {
+   "format": "unrecognized bank message type: %T",
+   "kind": "gno",
+   "source": "tm2/pkg/sdk/bank/handler.go:35",
+   "count": 1
+  },
+  {
    "format": "unrecognized binary/unary/assignment operator %v",
    "kind": "gno",
    "source": "gnovm/pkg/gnolang/helpers.go:783",
@@ -14032,9 +14118,21 @@
    "count": 1
   },
   {
+   "format": "unrecognized params message type: %T",
+   "kind": "gno",
+   "source": "tm2/pkg/sdk/params/handler.go:25",
+   "count": 1
+  },
+  {
    "format": "unrecognized public key type: %T",
    "kind": "gno",
    "source": "tm2/pkg/sdk/auth/ante.go:470",
+   "count": 1
+  },
+  {
+   "format": "unrecognized vm message type: %T",
+   "kind": "gno",
+   "source": "gno.land/pkg/sdk/vm/handler.go:41",
    "count": 1
   },
   {
@@ -14171,6 +14269,12 @@
    "kind": "gno",
    "source": "tm2/pkg/sdk/baseapp.go:417",
    "count": 2
+  },
+  {
+   "format": "value method %s.%s.%s called using nil *%s pointer",
+   "kind": "gno",
+   "source": "gnovm/pkg/gnolang/values.go:2199",
+   "count": 1
   },
   {
    "format": "value path depth overflow",
