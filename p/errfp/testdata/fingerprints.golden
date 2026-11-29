@@ -1,0 +1,41 @@
+01-std-import	gno:tool:a01b1091/std | <stdlibs>/std
+02-std-origcaller	gno:unknown:81fe908b/<stdlibs>/std
+03-old-crossing-call	gno:typecheck:1ba61c8e/crossing
+04-old-cross-in-test	gno:typecheck:d30cf1c7/Tip (value of type func(cur realm)) | realm | argument to cross | func(cur realm) does not implement
+05-runtime-origincaller-missing	gno:typecheck:1ba61c8e/runtime.OriginCaller
+06-runtime-previousrealm-missing	gno:typecheck:1ba61c8e/runtime.PreviousRealm
+07-banker-missing-realm-arg	gno:tool:e9d2f36b/not enough | banker.NewBanker
+08-bad-cur-name	gno:preprocess:d386067e
+10-cross-undefined-cur	gno:typecheck:1ba61c8e/cur
+11-bad-cur-name-in-helper	gno:preprocess:d386067e
+12-cross-noncrossing-func	gno:tool:e9d2f36b/too many | Add
+14-package-name-mismatch	gno:package:835edbd3
+15-missing-gnomod	gno:tool:a784ca82
+16-bad-gno-version	gno:panic:c7f962da/<n>.<n>
+17-unknown-import	gno:unknown:81fe908b
+18-import-cycle-self	gno:preprocess:b5c57c57/[<pkgpath>]
+19-import-os	gno:import:099cad24/os | unknown import path <str>
+20-import-net-http	gno:unknown:81fe908b/<stdlibs>/net/http
+21-import-reflect	gno:unknown:81fe908b/<stdlibs>/reflect
+22-goroutine	gno:unknown:a0109473
+23-select-statement	gno:unknown:51d77c10
+24-time-sleep	gno:typecheck:1ba61c8e/time.Sleep
+25-undefined-identifier	gno:typecheck:1ba61c8e/missing
+26-unused-variable	gno:typecheck:8603f54c/x
+27-unused-import	gno:typecheck:c802055e
+28-type-mismatch	gno:typecheck:62290a8a/<n> (untyped int constant) | string | variable declaration
+29-missing-return	gno:typecheck:7bfefcc4
+30-too-many-arguments	gno:tool:e9d2f36b/too many | f
+31-assign-to-constant	gno:typecheck:36a74435/c
+32-duplicate-declaration	gno:tool:84d526e0/F
+33-syntax-missing-brace	gno:parse:5bf85b13/'}' | 'EOF'
+34-syntax-unterminated-string	gno:parse:12b43e37
+35-unexported-field-access	gno:typecheck:947dd396/t | node | cannot refer to unexported field node
+36-avl-wrong-key-type	gno:typecheck:62290a8a/<n> (untyped int constant) | string | argument to t.Get
+37-test-assertion-fails	gno:test:failed
+38-panic-custom	gno:panic:custom/boom
+39-nil-map-write	gno:panic:1d43a896
+40-index-out-of-range	gno:panic:91aa5a83
+41-nil-pointer	gno:panic:675ae456
+42-divide-by-zero	gno:panic:3f099de7
+43-emit-odd-attrs	gno:panic:090fc758
