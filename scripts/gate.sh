@@ -19,7 +19,7 @@ if [ -x .tools/bin/gno ]; then
 fi
 
 if [ -f web/package.json ] && [ -d web/node_modules ]; then
-  echo "== web typecheck + build"
-  (cd web && npm run --silent typecheck && npm run --silent build)
+  echo "== web typecheck, tests, build"
+  (cd web && npm run --silent typecheck && npm run --silent test && npm run --silent build)
 fi
 echo "gate ok"
