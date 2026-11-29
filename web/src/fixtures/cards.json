@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sample-1",
+    "corpusCase": "01-std-import",
+    "fingerprint": "gno:tool:a01b1091/std | <stdlibs>/std",
+    "category": "tool",
+    "title": "package std is not in std",
+    "explanation": "std was split into chain, chain/runtime, chain/runtime/unsafe and chain/banker. The caller comes from the realm value passed to a crossing function: cur.Previous().Address(). The original caller is unsafe.OriginCaller().",
+    "broken": "package tipjar\n\nimport \"std\"\n\nvar owner std.Address\nvar total int\n\nfunc init() { owner = std.GetOrigCaller() }\n\nfunc Tip() {\n\tcrossing()\n\tcaller := std.PrevRealm().Addr()\n\t_ = caller\n\ttotal++\n}\n\nfunc Render(_ string) string { return \"tips\" }",
+    "fixed": "package tipjar\n\nimport \"chain/runtime/unsafe\"\n\nvar owner address\nvar total int\n\nfunc init() { owner = unsafe.OriginCaller() }\n\nfunc Tip(cur realm) {\n\tcaller := cur.Previous().Address()\n\t_ = caller\n\ttotal++\n}\n\nfunc Render(_ string) string { return \"tips\" }",
+    "status": "sample",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0
+  },
+  {
+    "id": "sample-2",
+    "corpusCase": "03-old-crossing-call",
+    "fingerprint": "gno:typecheck:1ba61c8e/crossing",
+    "category": "typecheck",
+    "title": "undefined: crossing",
+    "explanation": "crossing() was removed. A function that crosses realms takes the realm as its first parameter, named cur.",
+    "broken": "func Tip() {\n\tcrossing()\n\ttotal++\n}",
+    "fixed": "func Tip(cur realm) {\n\ttotal++\n}",
+    "status": "sample",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0
+  },
+  {
+    "id": "sample-3",
+    "corpusCase": "05-runtime-origincaller-missing",
+    "fingerprint": "gno:typecheck:1ba61c8e/runtime.OriginCaller",
+    "category": "typecheck",
+    "title": "undefined: runtime.OriginCaller",
+    "explanation": "chain/runtime has no OriginCaller. It lives in chain/runtime/unsafe, which is named that way on purpose.",
+    "broken": "import \"chain/runtime\"\n\nfunc who() string {\n\treturn runtime.OriginCaller().String()\n}",
+    "fixed": "import \"chain/runtime/unsafe\"\n\nfunc who() string {\n\treturn unsafe.OriginCaller().String()\n}",
+    "status": "sample",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0
+  }
+]
