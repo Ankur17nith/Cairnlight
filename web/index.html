@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cairnlight: Gno fixes that were actually run</title>
+    <meta name="description" content="A registry of Gno error-to-fix cards on Gno.land. Every fix is run against a specific Gno release by independent verifiers before it counts as proven." />
+    <meta name="theme-color" content="#0e1116" />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (function () {
+        var t = 'night';
+        try {
+          var s = localStorage.getItem('cl-theme');
+          if (s === 'night' || s === 'day') t = s;
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) t = 'day';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
