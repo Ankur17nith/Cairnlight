@@ -148,3 +148,48 @@ func TestFingerprintGolden(t *testing.T) {
 		t.Errorf("fingerprints changed:\n--- golden\n%s--- got\n%s", want, got)
 	}
 }
+
+// The held-out set was written after the matcher was frozen and never used to
+// tune it. Template matches there are the honest measure, so this guards them:
+// at least 16 of 17 by template, none falling back.
+func TestHeldoutStaysCovered(t *testing.T) {
+	set := loadHeldout(t)
+	templated, fallback := 0, 0
+	for id, raw := range set {
+		f := First(raw)
+		switch {
+		case !f.Matched:
+			fallback++
+			t.Errorf("%s: fell back for %q", id, f.Line)
+		case f.Kind != "builtin":
+			templated++
+		}
+	}
+	if templated < 16 {
+		t.Errorf("only %d of %d held-out cases matched a template, want at least 16", templated, len(set))
+	}
+	_ = fallback
+}
+
+func TestHeldoutGolden(t *testing.T) {
+	var lines []string
+	for id, raw := range loadHeldout(t) {
+		lines = append(lines, fmt.Sprintf("%s\t%s", id, First(raw).Key()))
+	}
+	sort.Strings(lines)
+	got := strings.Join(lines, "\n") + "\n"
+	path := filepath.Join("testdata", "heldout.golden")
+	if *update {
+		if err := os.WriteFile(path, []byte(got), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return
+	}
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("no golden file; run `go test ./p/errfp -update`: %v", err)
+	}
+	if string(want) != got {
+		t.Errorf("held-out fingerprints changed:\n--- golden\n%s--- got\n%s", want, got)
+	}
+}

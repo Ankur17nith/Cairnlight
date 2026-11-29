@@ -11,7 +11,10 @@ import (
 
 var update = flag.Bool("update", false, "rewrite the golden files from the current output")
 
-const corpusDir = "../../testdata/corpus"
+const (
+	corpusDir  = "../../testdata/corpus"
+	heldoutDir = "../../testdata/heldout"
+)
 
 type corpusCase struct {
 	ID   string `json:"id"`
@@ -20,7 +23,17 @@ type corpusCase struct {
 
 func loadCorpus(t *testing.T) map[string]string {
 	t.Helper()
-	raw, err := os.ReadFile(filepath.Join(corpusDir, "index.json"))
+	return loadSet(t, corpusDir, 40)
+}
+
+func loadHeldout(t *testing.T) map[string]string {
+	t.Helper()
+	return loadSet(t, heldoutDir, 15)
+}
+
+func loadSet(t *testing.T, dir string, min int) map[string]string {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join(dir, "index.json"))
 	if err != nil {
 		t.Fatalf("corpus missing, run `make corpus`: %v", err)
 	}
@@ -30,12 +43,12 @@ func loadCorpus(t *testing.T) map[string]string {
 	if err := json.Unmarshal(raw, &idx); err != nil {
 		t.Fatal(err)
 	}
-	if len(idx.Cases) < 40 {
-		t.Fatalf("corpus has %d cases, want at least 40", len(idx.Cases))
+	if len(idx.Cases) < min {
+		t.Fatalf("%s has %d cases, want at least %d", dir, len(idx.Cases), min)
 	}
 	out := map[string]string{}
 	for _, c := range idx.Cases {
-		b, err := os.ReadFile(filepath.Join(corpusDir, c.File))
+		b, err := os.ReadFile(filepath.Join(dir, c.File))
 		if err != nil {
 			t.Fatal(err)
 		}

@@ -1,0 +1,17 @@
+01-too-many-return-values	gno:tool:9a5333e5/too many
+02-not-enough-return-values	gno:tool:9a5333e5/not enough
+03-mismatched-types	gno:typecheck:b09cb222/a + b | int | string
+04-undefined-method	gno:typecheck:947dd396/t | Foo | type T has no field or method Foo
+05-non-boolean-condition	gno:typecheck:ec1811a0
+06-break-outside-loop	gno:typecheck:61ab5c16
+07-constant-overflow	gno:typecheck:62290a8a/<n> (untyped int constant) | byte | variable declaration (overflows)
+08-call-non-function	gno:typecheck:d3163f50/x (variable of type int) | int is not a function
+09-interface-not-implemented	gno:typecheck:d30cf1c7/T{} (value of struct type T) | I | variable declaration | T does not implement I (missing method M)
+10-duplicate-case	gno:typecheck:79ceb334/<n> (constant of type int)
+12-unused-label	gno:typecheck:09fdc612/L
+13-unknown-struct-field	gno:typecheck:94fd15a0/b | T
+14-import-after-declaration	gno:parse:02259de9
+15-assign-to-string-index	gno:typecheck:36a74435/s[<n>]
+16-type-assertion-fails	gno:panic:3cae6fcc/int | string
+17-panic-with-error-value	gno:panic:custom/it failed
+18-slice-bounds-out-of-range	gno:panic:116ae55d
