@@ -21,8 +21,9 @@ func Normalize(text string) string {
 }
 
 // Primary returns the first normalized error line, or "" when text holds none.
+// It stops reading at that line, which matters on-chain where every byte costs gas.
 func Primary(text string) string {
-	ls := Lines(text)
+	ls := lines(text, 1)
 	if len(ls) == 0 {
 		return ""
 	}
@@ -42,34 +43,49 @@ func Hash(s string) string {
 
 // Lines returns the normalized error lines of text, noise removed, in order.
 func Lines(text string) []string {
+	return lines(text, 0)
+}
+
+// lines is Lines with an optional cap: with limit > 0 it returns as soon as it
+// has that many lines instead of reading the rest of text. The text is walked
+// in place rather than split up front, so a cap also saves the splitting.
+func lines(text string, limit int) []string {
 	var out []string
 	inStack := false
-	for _, raw := range strings.Split(text, "\n") {
+	rest := text
+	for {
+		var raw string
+		last := false
+		if i := strings.IndexByte(rest, '\n'); i >= 0 {
+			raw, rest = rest[:i], rest[i+1:]
+		} else {
+			raw, last = rest, true
+		}
 		line := strings.TrimRight(raw, " \t\r")
-		if line == "" {
+		switch {
+		case line == "":
 			inStack = false // a blank line ends a Gno "Stacktrace:" block
-			continue
-		}
-		// A Go runtime crash prints "goroutine N [running]:" and then only
-		// frames. Nothing after it identifies the error.
-		if strings.HasPrefix(line, "goroutine ") && strings.Contains(line, "[") {
-			break
-		}
-		if inStack {
-			continue
-		}
-		if line == "Stacktrace:" {
+		case strings.HasPrefix(line, "goroutine ") && strings.Contains(line, "["):
+			// A Go runtime crash prints "goroutine N [running]:" and then only
+			// frames. Nothing after it identifies the error.
+			return out
+		case inStack:
+			// still inside a stack trace
+		case line == "Stacktrace:":
 			inStack = true
-			continue
+		case isNoise(line):
+		default:
+			if n := normalizeLine(line); n != "" {
+				out = append(out, n)
+				if limit > 0 && len(out) >= limit {
+					return out
+				}
+			}
 		}
-		if isNoise(line) {
-			continue
-		}
-		if n := normalizeLine(line); n != "" {
-			out = append(out, n)
+		if last {
+			return out
 		}
 	}
-	return out
 }
 
 // isNoise reports lines that carry no information about the error itself.

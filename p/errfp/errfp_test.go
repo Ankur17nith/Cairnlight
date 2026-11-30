@@ -3,6 +3,7 @@ package errfp
 import (
 	"encoding/json"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -326,5 +327,96 @@ func TestGolden(t *testing.T) {
 		if string(want) != got {
 			t.Errorf("%s changed:\n--- golden\n%s--- got\n%s", id, want, got)
 		}
+	}
+}
+
+// linesReference is the original implementation of Lines: split the whole text
+// up front and look at every line. It is kept here as the oracle that the
+// lazier, capped version must agree with.
+func linesReference(text string) []string {
+	var out []string
+	inStack := false
+	for _, raw := range strings.Split(text, "\n") {
+		line := strings.TrimRight(raw, " \t\r")
+		if line == "" {
+			inStack = false
+			continue
+		}
+		if strings.HasPrefix(line, "goroutine ") && strings.Contains(line, "[") {
+			break
+		}
+		if inStack {
+			continue
+		}
+		if line == "Stacktrace:" {
+			inStack = true
+			continue
+		}
+		if isNoise(line) {
+			continue
+		}
+		if n := normalizeLine(line); n != "" {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+func checkSameAsReference(t *testing.T, name, text string) {
+	t.Helper()
+	want := linesReference(text)
+	if got := Lines(text); strings.Join(got, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("%s: Lines differs from the reference\n got:  %q\n want: %q\n text: %q", name, got, want, text)
+	}
+	wantFirst := ""
+	if len(want) > 0 {
+		wantFirst = want[0]
+	}
+	if got := Primary(text); got != wantFirst {
+		t.Fatalf("%s: Primary = %q, reference first line = %q\n text: %q", name, got, wantFirst, text)
+	}
+}
+
+// Every prefix of every real output, plus Windows line endings, must give the
+// same answer as the original implementation. A prefix ends at every possible
+// place: mid-token, mid-line, just after a newline, inside a stack trace.
+func TestLinesMatchTheReferenceOnEveryPrefix(t *testing.T) {
+	sets := map[string]map[string]string{"corpus": loadCorpus(t), "heldout": loadHeldout(t)}
+	checked := 0
+	for set, cases := range sets {
+		for id, raw := range cases {
+			for _, text := range []string{raw, strings.ReplaceAll(raw, "\n", "\r\n")} {
+				for n := 0; n <= len(text); n++ {
+					checkSameAsReference(t, fmt.Sprintf("%s/%s[:%d]", set, id, n), text[:n])
+					checked++
+				}
+			}
+		}
+	}
+	if checked < 10000 {
+		t.Fatalf("only %d prefixes checked; the corpus looks too small", checked)
+	}
+	t.Logf("checked %d inputs against the reference", checked)
+}
+
+func TestPrimaryStopsAtTheFirstLine(t *testing.T) {
+	// Garbage after the first error line must not be looked at. An unbalanced
+	// quote or a huge token would make a full pass slow; Primary must not care.
+	first := "c.gno:1:1: undefined: x (code=gnoTypeCheckError)\n"
+	rest := strings.Repeat("c.gno:2:2: undefined: y \"never closed\n", 5000)
+	if got := Primary(first + rest); got != "undefined: x (code=gnoTypeCheckError)" {
+		t.Fatalf("got %q", got)
+	}
+	if n := len(Lines(first + rest)); n != 5001 {
+		t.Fatalf("Lines should still return every line, got %d", n)
+	}
+}
+
+func TestLinesEdgeShapes(t *testing.T) {
+	for _, text := range []string{
+		"", "\n", "\n\n\n", "no newline at all", "a\n", "\na", "x\r\n\r\ny", "Stacktrace:\n",
+		"Stacktrace:\nframe\n\nreal: error here", "goroutine 1 [running]:\n", "ok  \t.\nFAIL\n",
+	} {
+		checkSameAsReference(t, "shape", text)
 	}
 }
