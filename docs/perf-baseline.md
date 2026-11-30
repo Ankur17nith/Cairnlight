@@ -63,3 +63,20 @@ I first suspected the new chip, which changes text when the chain answers. Measu
 The fix doesn't depend on which font is showing: chips can't wrap inside themselves, and on narrow screens the row reserves the height of two lines. Layout shift went from 0.242 to 0.015. The 0.015 left is one chip moving from the second row to the first when the font arrives; nothing below it moves.
 
 The lesson for the animation work: the first paint uses a fallback font, so anything whose wrapping depends on text width needs its space reserved. Re-run `scripts/web-layout-shift.cjs` after FE-3 and FE-4.
+
+## After FE-3, the boot screen (2026-12-01)
+
+Measured with the intro playing, which is what a first visit sees (Lighthouse starts every run with an empty session). Each figure is a single run.
+
+| | Performance | Accessibility | Best practices | SEO | CLS | LCP | TBT | Speed Index |
+|---|---|---|---|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 100 | 0.015 | 1.4 s | 20 ms | 2.4 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.004 | 0.4 s | 0 ms | 1.0 s |
+
+JS is 52.4 kB gzipped (up from 49.6 kB: the intro code, its 66 text fragments and the mark's pixel grid), CSS 10.3 kB.
+
+The intro costs one thing you can see in these numbers: **mobile Speed Index went from 1.5 s to 2.4 s**, and total blocking time from 0 to 20 ms. Speed Index measures how soon the page looks finished, and for about 2.5 seconds a first-time visitor is looking at the overlay instead. It still scores 100, but it is a real cost, which is why the intro plays once per session, has a Skip button, and doesn't run at all under reduced motion. Layout shift is unchanged at 0.015, since the overlay is fixed-position and moves nothing.
+
+Why it stays cheap: each character is drawn once, as it appears, onto a canvas that is never redrawn; the dimming is a CSS opacity change on that canvas; the mark is a second small canvas. There is no per-frame full redraw.
+
+`scripts/web-boot-check.cjs` runs 14 checks in a real browser: the intro appears on a first visit, locks scroll and makes the page behind it inert, removes itself (2.8 s here), releases both afterwards, doesn't replay on reload, gives the Skip button focus, Skip and Escape both work (about 0.3 s), reduced motion never shows it, and with the script frozen the CSS failsafe still hides it by 8.8 s. It saves frames at four stages to look at.
