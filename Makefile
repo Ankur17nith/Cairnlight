@@ -3,11 +3,13 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain templates coverage test gate corpus web-install web-dev web-build clean-tools
+.PHONY: help toolchain gnokey templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
 	@echo "corpus       regenerate the error corpus with the pinned gno"
+	@echo "gnokey       build gnokey (needed to deploy)"
+	@echo "gno-port     regenerate the Gno copy of errfp and run its tests under the Gno VM"
 	@echo "templates    re-extract error templates from gno and its Go toolchain"
 	@echo "test         go test ./..."
 	@echo "gate         everything a commit has to pass"
@@ -27,6 +29,17 @@ $(TOOLS)/bin/gno:
 
 corpus: toolchain
 	python3 -I scripts/corpus/build.py
+
+# The key tool, for deploying. Needs the checkout that `make toolchain` makes.
+gnokey: toolchain $(TOOLS)/bin/gnokey
+
+$(TOOLS)/bin/gnokey:
+	cd $(TOOLS)/gno && go build -o $(TOOLS)/bin/gnokey ./gno.land/cmd/gnokey
+
+# Regenerates the Gno copy of p/errfp and its parity test, then runs them.
+gno-port:
+	go run ./cmd/gen-gno
+	cd gno/p/errfp/v0 && ../../../../scripts/gno.sh test .
 
 # Walks the gno checkout and the Go toolchain it was built with.
 templates: toolchain
