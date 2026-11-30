@@ -41,3 +41,43 @@ func TestSiteFixturesMatchTheMatcher(t *testing.T) {
 		}
 	}
 }
+
+// The boot screen fills the page with fragments of real errors and real
+// fingerprint IDs. They are data in the web app, so this checks each one really
+// came out of the corpus and the matcher, not from somebody's imagination.
+func TestBootFragmentsAreReal(t *testing.T) {
+	raw, err := os.ReadFile("../../web/src/boot/fragments.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var f struct {
+		Errors       []string `json:"errors"`
+		Fingerprints []string `json:"fingerprints"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatal(err)
+	}
+	if len(f.Errors) < 20 || len(f.Fingerprints) < 20 {
+		t.Fatalf("too few fragments: %d errors, %d fingerprints", len(f.Errors), len(f.Fingerprints))
+	}
+	lines := map[string]bool{}
+	ids := map[string]bool{}
+	for _, set := range []map[string]string{loadCorpus(t), loadHeldout(t)} {
+		for _, out := range set {
+			for _, l := range Lines(out) {
+				lines[l] = true
+			}
+			ids[First(out).ID] = true
+		}
+	}
+	for _, e := range f.Errors {
+		if !lines[e] {
+			t.Errorf("error fragment %q is not a normalized line of any corpus output", e)
+		}
+	}
+	for _, id := range f.Fingerprints {
+		if !ids[id] {
+			t.Errorf("fingerprint %q is not produced for any corpus output", id)
+		}
+	}
+}
