@@ -12,17 +12,18 @@ Cairnlight is a registry of error-to-fix cards on Gno.land where each fix has to
 
 ## Status
 
-Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Days 1 and 2 of a 15-day plan are done. What exists:
+Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Days 1 to 3 of a 15-day plan are done, except that nothing is deployed. What exists:
 
 - **Error fingerprinting** (`p/errfp`, Go): raw `gno` output goes in, a stable ID comes out. It strips paths, line numbers, addresses, timings and stack traces, then finds the message template the error came from and derives the ID from it, so the same kind of mistake gets the same ID on any machine. `undefined: crossing` and `undefined: foo` share a class and differ in their subject. It is written to compile as a Gno package too, which is Day 3.
 - **Templates** (`data/templates.json`): 2,367 error-message formats extracted with `go/ast` from gno v1.8.0 and from Go's type-checker, which Gno reuses. The type-checker messages (`undefined: x`, `declared and not used`) are Go's, not Gno's, so both trees are walked.
 - **How well it works**, measured, with the caveats: on the 41 real errors it was tuned on, 39 match a template and 2 are caught by built-in rules. On 17 fresh ones written after it was frozen, 15 matched on first contact and 16 after I fixed two gaps in the extractor that the review turned up. The sample is small and mostly compile errors; the full account is in [`docs/fingerprint-coverage.md`](docs/fingerprint-coverage.md).
 - **The error corpus and its generator** ([`scripts/corpus`](scripts/corpus)): deliberately broken realms run through a pinned `gno` build, so the outputs are real. Cases that turned out to be valid code, or that got the process killed for lack of memory, are dropped instead of stored as if they were error messages.
-- **The site** in [`web/`](web/): Vite, React and TypeScript, night and day themes, a chain client that reads the live onyx-1 node (the block number in the header is real), and a cards list that runs on clearly labelled sample data until something is deployed. Lighthouse scores 99 to 100 ([`docs/perf-baseline.md`](docs/perf-baseline.md)), re-measured after the data layer; that run also caught a layout-shift regression, which is written up there.
+- **The site** in [`web/`](web/): Vite, React and TypeScript, night and day themes, a chain client that reads the live onyx-1 node (the block number in the header is real), a cards list that runs on clearly labelled sample data until something is deployed, and a first-visit intro: a grid of real error text and fingerprints that resolves into the logo. It plays once per session, can be skipped, never plays under reduced motion, and a CSS-only failsafe removes it after 8 seconds even if the script dies. Lighthouse scores 99 to 100 ([`docs/perf-baseline.md`](docs/perf-baseline.md)), re-measured after the data layer; that run also caught a layout-shift regression, which is written up there.
+- **The normalizer inside Gno** (`gno/p/errfp/v0`): the Go source copied byte for byte and run under the Gno VM, checked against the Go version on 80 inputs, with filetests and gas measurements ([`docs/gno-port.md`](docs/gno-port.md)). A typical call costs about 12M gas, roughly 0.4% of a block. It is not deployed yet.
 - **A proof of concept** in [`poc/`](poc/): three versions of one tiny realm. The broken ones fail with the error above; the fixed one passes `gno test` in about a second.
 - **The logo** and its generator ([`docs/brand.md`](docs/brand.md)).
 
-No realm is deployed yet, so there is nothing live to try.
+Nothing is deployed yet (it needs a funded key and a namespace; see [`docs/deploy-onyx.md`](docs/deploy-onyx.md)), so there is nothing live to try.
 
 ## What it will do
 
@@ -37,7 +38,8 @@ The full design, with the parts I'm unsure about called out, is in [`docs/spec.m
 ## Layout
 
 ```
-p/errfp/        error normalizer, matcher and fingerprints (Go, written so it can also compile as a Gno package)
+p/errfp/        error normalizer, matcher and fingerprints (Go)
+gno/            the Gno copy of the normalizer, its parity test and filetests
 internal/       the template extractor
 cmd/            gen-templates (extracts templates), errfp-report (coverage report)
 data/           the extracted templates
@@ -55,7 +57,9 @@ make toolchain   # builds the pinned gno (v1.8.0) into .tools/
 make corpus      # regenerates the error corpus with it
 make templates   # re-extracts the templates from gno and its Go toolchain
 make coverage    # regenerates the coverage report
-make gate        # vet, tests, and the site's typecheck, tests and build
+make gnokey      # builds gnokey, needed to deploy
+make gno-port    # regenerates the Gno copy of errfp and runs it under the Gno VM
+make gate        # vet, tests, the Gno tests, and the site's typecheck, tests and build
 ```
 
 ## Known limits
