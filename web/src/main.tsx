@@ -7,6 +7,7 @@ import '@fontsource/pixelify-sans/400.css'
 import '@fontsource/pixelify-sans/600.css'
 import './styles/tokens.css'
 import './styles/base.css'
+import './styles/boot.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(

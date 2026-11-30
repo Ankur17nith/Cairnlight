@@ -1,0 +1,62 @@
+/* The intro. Everything here is decoration over a page that is already in place. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--bg);
+  color: var(--ink);
+  isolation: isolate;
+  opacity: 1;
+  transition: opacity 0.26s var(--ease);
+  /* The failsafe. If the script that removes this ever fails, CSS hides it at 8 s.
+     It needs no JavaScript, so it can't be broken by it. */
+  animation: boot-failsafe 0s 8s forwards;
+}
+.boot.out { opacity: 0; pointer-events: none; }
+
+.boot canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.boot-base { transition: opacity 0.7s var(--ease); }
+.boot-base.dim { opacity: 0.14; }
+.boot-mark { opacity: 0; transition: opacity 0.5s var(--ease); }
+.boot-mark.show { opacity: 1; }
+
+/* a thin line sweeping across while the grid fills */
+.boot-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0.6;
+  box-shadow: 0 0 14px var(--accent);
+  animation: boot-scan 1.5s linear forwards;
+}
+
+.boot-bars {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 24px;
+}
+.boot-bars span {
+  width: 4px;
+  height: 100%;
+  background: var(--accent-ink);
+  transform-origin: bottom;
+  animation: boot-bar 0.7s ease-in-out infinite alternate;
+}
+
+.boot-skip { position: absolute; right: 24px; bottom: 24px; background: var(--bg); }
+
+@keyframes boot-failsafe { to { visibility: hidden; pointer-events: none; } }
+@keyframes boot-scan { from { transform: translateX(0); } to { transform: translateX(100vw); } }
+@keyframes boot-bar { to { opacity: 0.3; transform: scaleY(0.35); } }
+
+@media (max-width: 760px) {
+  .boot-skip { right: 16px; bottom: 16px; }
+}
