@@ -61,8 +61,8 @@ checks, which I have not been able to measure without a funded key.
 
 - `PostCard` with a tiny card: 1.9M gas, and the filetest reports 6.5 KB of new
   storage for it. A card with three 4 KB files will use about that plus 12 KB.
-- `Ask` runs errfp on the error: a few million gas for a typical 200-byte error,
-  growing with its length (about 60k gas per byte, see `gno-port.md`), which is
+- `Ask` runs errfp on the error: roughly 8M gas in the unit tests for a 3-line error with
+  noise; it grows with the length (about 60k gas per byte, see `gno-port.md`), which is
   why `errText` is capped at 512 bytes.
 - A block allows 3,000M gas, so none of these comes close.
 
