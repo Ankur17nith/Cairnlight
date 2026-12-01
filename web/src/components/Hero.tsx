@@ -1,10 +1,13 @@
 import { REPO_URL } from '../content'
+import { ErrorInput } from '../hero/ErrorInput'
+import { Sphere } from '../hero/Sphere'
 import { ChainChip } from './ChainChip'
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
         <ul className="chips" aria-label="Status">
           <li className="on">pre-alpha</li>
           <ChainChip />
@@ -28,6 +31,7 @@ export function Hero() {
             Source on GitHub ↗
           </a>
         </div>
+        <ErrorInput />
         <figure className="sample">
           <div className="row err">tipjar.gno:3:8: package std is not in std (…/gnovm/stdlibs/std)</div>
           <div className="row fix">
@@ -35,6 +39,8 @@ export function Hero() {
           </div>
           <figcaption>From the proof of concept in the repo. Nothing is deployed yet.</figcaption>
         </figure>
+        </div>
+        <Sphere />
       </div>
     </section>
   )
