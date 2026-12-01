@@ -80,3 +80,16 @@ The intro costs one thing you can see in these numbers: **mobile Speed Index wen
 Why it stays cheap: each character is drawn once, as it appears, onto a canvas that is never redrawn; the dimming is a CSS opacity change on that canvas; the mark is a second small canvas. There is no per-frame full redraw.
 
 `scripts/web-boot-check.cjs` runs 14 checks in a real browser: the intro appears on a first visit, locks scroll and makes the page behind it inert, removes itself (2.8 s here), releases both afterwards, doesn't replay on reload, gives the Skip button focus, Skip and Escape both work (about 0.3 s), reduced motion never shows it, and with the script frozen the CSS failsafe still hides it by 8.8 s. It saves frames at four stages to look at.
+
+## After FE-4, the hero (2026-12-01)
+
+Sphere and input added; the intro still plays on a fresh session. Single runs.
+
+| | Performance | Accessibility | Best practices | SEO | CLS | LCP | TBT |
+|---|---|---|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 100 | 0.015 | 0.8 s | 70 ms |
+| Desktop | 100 | 100 | 100 | 100 | 0.015 | 0.2 s | 0 ms |
+
+JS is 54.3 kB gzipped (from 52.4 kB), CSS 10.9 kB. Mobile total blocking time rose from 20 ms to 70 ms, which is the sphere's first draw of 720 dots; still well under the 200 ms that starts to matter. Layout shift is unchanged: the canvas sits in an `aspect-ratio: 1` box, so it reserves its space before it draws.
+
+The sphere is one canvas redrawn each frame (720 small rectangles, far to near). In headless Chromium it ran at 61 frames per second. It stops in four cases, each checked in `scripts/web-hero-check.cjs`: Pause, scrolled out of view, tab hidden, and reduced motion (one still frame, no loop, no Pause button). I did not measure it on a real mid-range laptop or phone, so "steady 60 fps" from the plan is only shown for headless desktop.
