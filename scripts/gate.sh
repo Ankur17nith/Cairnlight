@@ -12,6 +12,8 @@ go test ./...
 # Gno packages: lint and test every one under gno/ with the pinned gno.
 root="$(pwd)"
 if [ -x .tools/bin/gno ]; then
+  echo "== gno dependencies (from onyx-1)"
+  bash scripts/gno-deps.sh
   while IFS= read -r mod; do
     dir="$(dirname "$mod")"
     echo "== gno lint + test: $dir"
