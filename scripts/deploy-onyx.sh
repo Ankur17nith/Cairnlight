@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Deploy p/errfp to the onyx-1 test network.
+# Deploy p/errfp or the realm to the onyx-1 test network.
+#
+#   WHAT=errfp (default) or WHAT=realm. The realm imports errfp, so deploy errfp first.
 #
 #   NS=<namespace> scripts/deploy-onyx.sh --check      key, address, balance, namespace. No transaction.
 #   NS=<namespace> scripts/deploy-onyx.sh --simulate   dry run of the deploy. Nothing is broadcast.
@@ -80,15 +82,27 @@ echo "namespace: $NS is registered to this address"
 
 # Build the package with the namespace in its module path. Only the production
 # files go up; the tests and filetests stay local.
-pkgdir="$work/errfp"
-go run ./cmd/gen-gno -root . -out "$pkgdir" -ns "$NS" >/dev/null
+WHAT="${WHAT:-errfp}"
+pkgdir="$work/pkg"
+case "$WHAT" in
+  errfp)
+    go run ./cmd/gen-gno -root . -out "$pkgdir" -ns "$NS" >/dev/null
+    pkgpath="gno.land/p/$NS/errfp/v0" ;;
+  realm)
+    mkdir -p "$pkgdir"
+    cp gno/r/cairnlight/v0/*.gno gno/r/cairnlight/v0/gnomod.toml "$pkgdir"/
+    # The sources name the project's own namespace; point them at the deployer's.
+    sed -i "s#gno.land/p/cairnlight/errfp/v0#gno.land/p/$NS/errfp/v0#; s#gno.land/r/cairnlight/cairnlight/v0#gno.land/r/$NS/cairnlight/v0#" "$pkgdir"/*.gno "$pkgdir"/gnomod.toml
+    pkgpath="gno.land/r/$NS/cairnlight/v0" ;;
+  *) echo "WHAT must be errfp or realm" >&2; exit 2 ;;
+esac
 rm -f "$pkgdir"/*_test.gno "$pkgdir"/*_filetest.gno
-echo "deploying: $(ls "$pkgdir" | tr '\n' ' ')($(cat "$pkgdir"/*.gno | wc -c) bytes of source)"
+echo "deploying $pkgpath: $(ls "$pkgdir" | tr '\n' ' ')($(cat "$pkgdir"/*.gno | wc -c) bytes of source)"
 
 sim="test"
 [ "$mode" = "--simulate" ] && sim="only"
 printf '%s\n' "$pass" |
   "$GNOKEY" maketx addpkg -insecure-password-stdin -home "$work/keys" \
-    -pkgpath "gno.land/p/$NS/errfp/v0" -pkgdir "$pkgdir" \
+    -pkgpath "$pkgpath" -pkgdir "$pkgdir" \
     -gas-fee "$GAS_FEE" -gas-wanted "$GAS_WANTED" \
     -chainid "$CHAIN_ID" -remote "$REMOTE" -broadcast -simulate "$sim" deployer
