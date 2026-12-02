@@ -1,8 +1,8 @@
 # The realm (v0)
 
 `gno/r/cairnlight/v0` is the on-chain part: it stores fix cards and the
-questions people ask, and nothing else yet. There is no proof logic in it.
-Cards are drafts; attestations and the `proven` state arrive on Day 5.
+questions people ask, and runs the protocol that decides whether a card is
+proven (attestations, stakes, votes, reputation).
 
 Package path in the repo: `gno.land/r/cairnlight/cairnlight/v0`. The deploy
 script rewrites that, and the `errfp` import, to the deployer's namespace.
@@ -28,9 +28,51 @@ but not that it is right.
 | `PostCard(cur, title, explanation, broken, fixed, test, fingerprints, tags, gnoVersion)` | yes | anyone | sizes, printable text, `broken != fixed`, 1 to 8 fingerprints starting `gno:`, tags `[a-z0-9-]`, version `vN.N.N` |
 | `Ask(cur, title, body, errText, fingerprint, tags)` | yes | anyone | sizes, `errText` at most 512 bytes and must contain an error line |
 | `LinkCard(cur, questionID, cardID)` | yes | the question's asker or the card's author | both exist, not linked twice, at most 20 links per question |
+| `Attest(cur, card, hash, version, reproduces, passes, gas)` | yes, takes the attached ugnot | any account, called directly | hash matches the card, target version, not the author, once per version, stake at least 1,000,000 ugnot, no verdict yet |
+| `Retract(cur, attestationID)` | yes | the verifier | still pending |
+| `Withdraw(cur)` | yes, sends coins | anyone with a balance | balance above zero; zeroed before sending |
+| `Vote(cur, card, up)` | yes | anyone but the card's author | one vote each, rate limited |
+| `Accept(cur, question, card)` | yes | the asker | card linked, nothing accepted yet |
+| `SetTargetVersion(cur, version)` | yes | the admin only | version format |
+| `GetAttestation`, `AttestationIDsFor`, `Claimable`, `Reputation`, `IsProven`, `TargetVersion` | no | anyone | |
 | `GetCard`, `GetQuestion` | no | anyone | return copies |
 | `CardIDsFor/ByTag/ByAuthor`, `QuestionIDsFor/ByNorm/ByTag/ByAuthor` | no | anyone | limit clamped to 1..100, scan capped at 500 entries |
 | `CardCount`, `QuestionCount`, `Render` | no | anyone | |
+
+## The proof protocol
+
+A verifier runs a card's broken code, fixed code and test on a Gno release and
+calls `Attest(card, contentHash, gnoVersion, reproduces, passes, gasUsed)` with
+at least 1 GNOT (1,000,000 ugnot) attached. The coins are the **stake**.
+
+- The hash must equal the card's `ContentHash`, so an attestation is about the
+  exact files that were posted. The version must equal the realm's
+  `TargetVersion` (v1.8.0 until the admin moves it).
+- The card's author cannot attest. A verifier can attest a card once per
+  version, and that slot stays used even if they retract.
+- Two attestations from different verifiers that agree decide the card. Both
+  positive (`reproduces && passes`) means **proven**; both negative means
+  **disputed**. Whichever side reaches two first wins, and no more attestations
+  are taken for that version.
+- The losing side's stakes are split among the winners, with the remainder to
+  the earliest. Winners also get their own stake back. Losers get nothing.
+- Nothing sends coins during a verdict. Stakes and winnings go to a claimable
+  balance and the owner takes them with `Withdraw`, which zeroes the balance
+  before the transfer. `held` tracks every ugnot taken in and not yet paid out;
+  a test checks that pending stakes plus claimable balances always equal it.
+- `Retract` returns the stake of a still-pending attestation.
+- `Vote` (up or down, one per address, changeable) and `Accept` (the asker marks
+  a linked card as the answer) are opinions and reputation. They never change a
+  card's status.
+- `Reputation` is +1 for a confirmed attestation, +1 for a proven card's author
+  and for an accepted answer (not your own), -1 for a slashed attestation.
+- Rate limits: per address, per 100 blocks: 10 `PostCard`, 10 `Ask`, 20
+  `Attest`, 30 `Vote`.
+
+`Attest` insists on `cur.Previous().IsUserCall()`. Through another realm or a
+script run by an account, the coins attached to the transaction may not have
+reached this realm, and the stake would be a number with nothing behind it. A
+script-run attempt is refused in `gno/integration/proof_flow.txtar.head`.
 
 ## Review against the Gno security notes
 
@@ -51,7 +93,11 @@ but not that it is right.
 - **Unbounded growth.** Every string has a cap, lists have a cap, lookups scan at
   most 500 index entries. Nothing deletes, and nothing is stored per call that a
   caller can inflate beyond the caps.
-- **`chain/runtime/unsafe`** is not used.
+- **`chain/runtime/unsafe`** is used in one place, `unsafe.OriginSend()` in
+  `Attest`, behind the `IsUserCall` guard above. Identity still comes from
+  `cur.Previous()` everywhere.
+- **Pull payments.** The verdict path moves no coins, so a recipient that fails
+  cannot block a verdict. `Withdraw` zeroes the balance first.
 
 ## Measured
 
@@ -66,12 +112,36 @@ checks, which I have not been able to measure without a funded key.
   why `errText` is capped at 512 bytes.
 - A block allows 3,000M gas, so none of these comes close.
 
+## How it is tested
+
+- `gno test`: unit tests for every rule above, including the attack cases (self
+  attestation, wrong hash, stale version, replay after retracting, a late
+  attestation after a verdict, a stake below the minimum), the stake arithmetic
+  and the conservation check. I broke the code five ways (no self check, no hash
+  check, no slashing, no `held` accounting, no replay check) and each break made
+  at least one test fail.
+- `gno/integration/proof_flow.txtar.head`, run by `scripts/gno-integration.sh` on
+  an in-memory gno.land node from the pinned checkout: a real account posts a
+  card, is refused without a stake, as the author and with a wrong hash, two
+  other accounts attest and the card is proven, a script-run attempt is refused,
+  a late attestation is refused, and `Withdraw` pays the stake out once and
+  refuses the second time. Removing the `IsUserCall` guard makes it fail.
+
 ## Known limits
 
 - The class key on a question is trusted, not checked. Someone can file a
   question under a key that does not match its text. `NormHash` can't be faked,
   because the realm derives it, which is why the exact-match lookup exists.
-- No spam control yet: anyone can post cards, and the only cost is gas. Rate
-  limits and the verifier stake come on Day 5.
-- Not deployed. The deploy script (`WHAT=realm`) is written and has not been
-  run, since it needs a funded key and a namespace.
+- Collusion is not prevented. Two addresses controlled by one person can prove a
+  bad card, and the stake only makes each address cost 1 GNOT. A single honest
+  verifier who attests first and is then outvoted by two colluders is slashed.
+  The rule favours speed over care: the first two matching attestations decide.
+- The rate limits are per address, so many addresses are not slowed at all.
+- There is no check that an account is a registered name (`r/sys/users`); I did
+  not wire that in. Identity is the address.
+- The admin (the deployer) can change `TargetVersion`. Nothing else is privileged.
+- Whether a verifier really ran the code is not checked on-chain. The protocol
+  trusts two independent reports, not a proof of execution.
+- Not deployed on onyx-1: the deploy script (`WHAT=realm`) is written and has
+  not been run, since it needs a funded key and a namespace. The local node run
+  uses a test genesis, not the testnet's rules for fees or storage deposits.
