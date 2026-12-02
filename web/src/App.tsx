@@ -6,6 +6,8 @@ import { Hero } from './components/Hero'
 import { SampleCards } from './components/SampleCards'
 import { Section } from './components/Section'
 import { SECTIONS } from './content'
+import { Counters } from './signal/Counters'
+import { Tape } from './signal/Tape'
 
 export default function App() {
   const { show, finish } = useBoot()
@@ -19,6 +21,8 @@ export default function App() {
         <Header />
         <main id="main">
           <Hero />
+          <Tape />
+          <Counters />
           {SECTIONS.map((s) =>
             s.id === 'fixes' ? (
               <Section key={s.id} {...s} built>
