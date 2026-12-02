@@ -46,10 +46,10 @@ const check = (name, ok, detail = '') => {
   const after = await p.evaluate(() => document.querySelector('.sphere canvas').toDataURL());
   check('dragging changes the picture', before !== after);
 
-  await p.evaluate(() => document.querySelector('#fixes').scrollIntoView());
-  await p.waitForTimeout(400);
+  await p.evaluate(() => document.querySelector('#fixes').scrollIntoView({ behavior: 'instant' }));
+  await p.waitForTimeout(1200); // lets the counters' count-up, which also uses frames, finish
   check('scrolled away: no frames', (await frames(800)) <= 2);
-  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await p.waitForTimeout(300);
   check('scrolled back: running again', (await frames(800)) > 20);
 
