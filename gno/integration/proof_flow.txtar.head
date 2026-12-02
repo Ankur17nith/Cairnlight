@@ -1,0 +1,79 @@
+# A card goes from draft to proven by two verifiers, with real stakes, on a
+# local gno.land node. The unit tests cannot do this: inside them the caller is
+# never an account, so Attest's "called directly from an account" check and the
+# send handling only run here.
+#
+# Run it with scripts/gno-integration.sh. That script appends the realm and
+# errfp sources below as txtar files, because loadpkg reads them from $WORK.
+
+loadpkg gno.land/p/nt/avl/v0
+loadpkg gno.land/p/nt/seqid/v0
+loadpkg gno.land/p/cairnlight/errfp/v0 $WORK/errfp
+loadpkg gno.land/r/cairnlight/cairnlight/v0 $WORK/realm
+
+adduser author
+adduser va
+adduser vb
+adduser vc
+
+gnoland start
+
+## A card, posted by author.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func PostCard -args 'std moved' -args 'split' -args 'old' -args 'new' -args 'func TestX(t *testing.T) {}' -args 'gno:typecheck:1ba61c8e/crossing' -args 'std' -args 'v1.8.0' -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stdout OK!
+stdout '1 uint64'
+
+gnokey query vm/qeval --data 'gno.land/r/cairnlight/cairnlight/v0.IsProven(1)'
+stdout 'false'
+
+## Attesting without a stake is refused.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stderr 'send ugnot'
+
+## The author cannot attest their own card.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stderr 'author cannot'
+
+## A wrong hash is refused.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args 'deadbeef' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stderr 'content hash'
+
+## One honest attestation does not prove it.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stdout OK!
+gnokey query vm/qeval --data 'gno.land/r/cairnlight/cairnlight/v0.IsProven(1)'
+stdout 'false'
+
+## A second attestation from a different account proves it.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test vb
+stdout OK!
+gnokey query vm/qeval --data 'gno.land/r/cairnlight/cairnlight/v0.IsProven(1)'
+stdout 'true'
+
+## A script run by an account is not a direct call, even with coins attached.
+! gnokey maketx run -gas-fee 1000000ugnot -gas-wanted 50000000 -send 1000000ugnot -chainid=tendermint_test vc $WORK/attack/main.gno
+stderr 'directly from an account'
+
+## After the verdict, a third attestation is refused.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args false -args false -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test vc
+stderr 'already has a verdict'
+
+## The stake is claimable, and Withdraw pays it out exactly once.
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.Claimable(address(\"$va_user_addr\"))"
+stdout '1000000'
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Withdraw -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stdout OK!
+stdout '1000000 int64'
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.Claimable(address(\"$va_user_addr\"))"
+stdout '\(0 int64\)'
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Withdraw -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stderr 'nothing to withdraw'
+
+-- attack/main.gno --
+package main
+
+import cl "gno.land/r/cairnlight/cairnlight/v0"
+
+func main(cur realm) {
+	cl.Attest(cross(cur), 1, "@HASH@", "v1.8.0", true, true, 1000)
+}
