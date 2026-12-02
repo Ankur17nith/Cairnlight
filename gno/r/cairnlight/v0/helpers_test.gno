@@ -46,6 +46,7 @@ func mustPanic(t *testing.T, want string, fn func()) {
 
 // card posts a valid card as author, with the given fingerprints and tags.
 func card(author address, title, fps, tags string) uint64 {
+	testing.SkipHeights(rateWindow + 1) // a new rate window, so tests can post freely
 	return postCard(author, title, "because", "old code", "new code", goodTest, fps, tags, goodVer)
 }
 
