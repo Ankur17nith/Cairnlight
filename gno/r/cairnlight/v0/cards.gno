@@ -31,6 +31,7 @@ func postCard(author address, title, explanation, broken, fixed, test, fingerpri
 	}
 	tagList := parseList("tags", tags, maxTags, checkTag)
 	checkVersion(gnoVersion)
+	rateCheck(author, "post", 10)
 
 	id := uint64(cardSeq.Next())
 	card := &Card{

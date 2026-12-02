@@ -26,6 +26,7 @@ func ask(author address, title, body, errText, fingerprint, tags string) uint64 
 		checkFingerprint(fingerprint)
 	}
 	tagList := parseList("tags", tags, maxTags, checkTag)
+	rateCheck(author, "ask", 10)
 
 	norm := errfp.Primary(errText)
 	if norm == "" {
