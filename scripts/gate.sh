@@ -19,6 +19,8 @@ if [ -x .tools/bin/gno ]; then
     echo "== gno lint + test: $dir"
     (cd "$dir" && "$root/scripts/gno.sh" lint . && "$root/scripts/gno.sh" test .) 2>&1 | tail -n 5
   done < <(find gno -name gnomod.toml)
+  echo "== gno integration (local node)"
+  TAIL=6 bash scripts/gno-integration.sh
 fi
 
 if [ -f web/package.json ] && [ -d web/node_modules ]; then

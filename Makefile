@@ -3,13 +3,14 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain gnokey gno-deps templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
+.PHONY: help toolchain gnokey gno-deps gno-integration templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
 	@echo "corpus       regenerate the error corpus with the pinned gno"
 	@echo "gnokey       build gnokey (needed to deploy)"
 	@echo "gno-deps     fetch the realm's Gno dependencies from onyx-1"
+	@echo "gno-integration run the account-level scripts on a local gno.land node"
 	@echo "gno-port     regenerate the Gno copy of errfp and run its tests under the Gno VM"
 	@echo "templates    re-extract error templates from gno and its Go toolchain"
 	@echo "test         go test ./..."
@@ -40,6 +41,10 @@ $(TOOLS)/bin/gnokey:
 # Fetches the Gno packages the realm depends on from onyx-1 into .tools/gnohome.
 gno-deps: toolchain
 	bash scripts/gno-deps.sh
+
+# Calls made by real accounts, with coins, on an in-memory node.
+gno-integration: toolchain
+	bash scripts/gno-integration.sh
 
 # Regenerates the Gno copy of p/errfp and its parity test, then runs them.
 gno-port:
