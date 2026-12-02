@@ -1,7 +1,7 @@
 package cairnlight
 
-// Card statuses. Day 4 only creates drafts; the proof protocol that moves a
-// card to proven, stale or disputed comes with attestations.
+// Card statuses. A card starts as a draft; the verdict of its attestations moves
+// it to proven or disputed.
 const (
 	StatusDraft    = "draft"
 	StatusProven   = "proven"
@@ -42,6 +42,11 @@ type Card struct {
 	ContentHash  string // sha256 over Broken, Fixed and Test, so what was posted can be checked later
 	Status       string
 	Height       int64 // block height when it was posted
+
+	// Set by the proof protocol (attest.gno).
+	VerdictVersion string // the Gno release the last verdict (proven or disputed) was reached on
+	Up             int    // votes
+	Down           int
 }
 
 // Question is an error somebody wants a fix for.
@@ -55,5 +60,38 @@ type Question struct {
 	Fingerprint string // errfp class key supplied by the caller, or ""
 	Tags        []string
 	CardIDs     []uint64 // cards linked as answers
+	Accepted    uint64   // the card the asker accepted, 0 if none
 	Height      int64
 }
+
+// Attestation is one verifier's report that it ran a card on a Gno release.
+// The stake is the GNOT (in ugnot) sent with it; it is held until the card
+// reaches a verdict and is then either paid back or lost.
+type Attestation struct {
+	ID          uint64
+	CardID      uint64
+	Verifier    address
+	ContentHash string
+	GnoVersion  string
+	Reproduces  bool // the broken code produced the error
+	Passes      bool // the fixed code passed the test
+	GasUsed     int64
+	Stake       int64
+	Outcome     string // pending, confirmed, slashed or retracted
+	Height      int64
+}
+
+const (
+	OutcomePending   = "pending"
+	OutcomeConfirmed = "confirmed"
+	OutcomeSlashed   = "slashed"
+	OutcomeRetracted = "retracted"
+)
+
+// Protocol parameters.
+const (
+	requiredAttestations = 2           // matching attestations from different verifiers that decide a card
+	minStake             = 1_000_000   // ugnot, 1 GNOT
+	rateWindow           = 100         // blocks
+	maxGasReported       = 3_000_000_000
+)
