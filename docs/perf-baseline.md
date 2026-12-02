@@ -93,3 +93,16 @@ Sphere and input added; the intro still plays on a fresh session. Single runs.
 JS is 54.3 kB gzipped (from 52.4 kB), CSS 10.9 kB. Mobile total blocking time rose from 20 ms to 70 ms, which is the sphere's first draw of 720 dots; still well under the 200 ms that starts to matter. Layout shift is unchanged: the canvas sits in an `aspect-ratio: 1` box, so it reserves its space before it draws.
 
 The sphere is one canvas redrawn each frame (720 small rectangles, far to near). In headless Chromium it ran at 61 frames per second. It stops in four cases, each checked in `scripts/web-hero-check.cjs`: Pause, scrolled out of view, tab hidden, and reduced motion (one still frame, no loop, no Pause button). I did not measure it on a real mid-range laptop or phone, so "steady 60 fps" from the plan is only shown for headless desktop.
+
+## After FE-5 and FE-6, the tape, counters and reveals (2026-12-02)
+
+Intro playing, single runs.
+
+| | Performance | Accessibility | Best practices | SEO | CLS | LCP | TBT | Speed Index |
+|---|---|---|---|---|---|---|---|---|
+| Mobile | 100 | 100 | 100 | 100 | 0.015 | 0.8 s | 90 ms | 2.2 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.015 | 0.2 s | 0 ms | 1.0 s |
+
+JS is 55.6 kB gzipped (from 54.3 kB), CSS 11.2 kB. The first desktop run scored 98 with a CLS of 0.083, from a shift of the hero block; I ran it three more times and got CLS 0.015, 0.015 and 0.003, and I don't know what caused the first, so treat 0.015 as typical and the one bad run as unexplained.
+
+Scrolling the whole page adds no layout shift: reveals change only opacity and transform, and the counters are laid out at their final width and draw fewer dots while counting, so the box never resizes. `scripts/web-reveal-check.cjs` checks this, that every section reveals once and stays revealed, that a counter really climbs (19, 46, 61 dots as it counts), that the anchor link lands the section under the 56 px header, and that reduced motion and a page with scripting off hide nothing.
