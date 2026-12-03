@@ -38,7 +38,7 @@ func cardView(c Card) string {
 	out += "## Test\n\n" + fence("go", c.Test) + "\n"
 
 	out += "## Proof\n\n"
-	out += "Content hash `" + c.ContentHash + "`. An attestation counts only if it carries this hash.\n\n"
+	out += "Content hash `" + c.ContentHash + "`. An attestation counts only if it carries this hash. Stakes are in ugnot.\n\n"
 	out += proofTable(c.ID)
 
 	out += "\n## Filed under\n\n"
@@ -58,7 +58,7 @@ func proofTable(cardID uint64) string {
 	if len(ids) == 0 {
 		return "No one has run this card yet.\n"
 	}
-	out := "| Verifier | Release | Error reproduced | Test passed | Gas | Stake (ugnot) | Outcome |\n|---|---|---|---|---|---|---|\n"
+	out := "| Verifier | Gno | Reproduced | Passed | Gas | Stake | Result |\n|---|---|---|---|---|---|---|\n"
 	for _, id := range ids {
 		a, ok := GetAttestation(id)
 		if !ok {
