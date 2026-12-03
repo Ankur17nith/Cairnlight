@@ -39,6 +39,32 @@ but not that it is right.
 | `CardIDsFor/ByTag/ByAuthor`, `QuestionIDsFor/ByNorm/ByTag/ByAuthor` | no | anyone | limit clamped to 1..100, scan capped at 500 entries |
 | `CardCount`, `QuestionCount`, `Render` | no | anyone | |
 
+## Pages
+
+`Render` serves these in gnoweb (path inside the realm):
+
+| Path | Shows |
+|---|---|
+| (home) | a search form, counts, the five newest cards, the five newest unanswered questions |
+| `card/<id>` | one card: status, the error it fixes, explanation, broken and fixed code, the test, the attestation table, the keys it is filed under |
+| `err/<fingerprint>` | cards and questions filed under an errfp key (a class key also lists its subjects), paged by 10 |
+| `search?q=` | a fingerprint (`gno:...`), a tag, or a pasted error |
+| `u/<address>` | reputation, cards and questions of one account |
+| `unanswered` | questions with no linked card, paged |
+
+A pasted error is normalized on-chain exactly as `Ask` does it (paths, line
+numbers, addresses and durations removed) and looked up against the cards whose
+author called `AttachError` and against the cards linked to questions with the
+same normalized error. One match shows the whole card on the search page; several
+show a list. The search form is a `<gno-form path="search">`; gnoweb turns it into
+a POST that lands on `:search?q=...`.
+
+What is rendered from user text goes through `sanitize.InlineText` (titles,
+fingerprints, versions) or `sanitize.Block` (explanations). Code is put in a
+fenced block whose fence is longer than any run of backticks inside it. The
+search box's value is HTML-escaped by hand, since the form is built as HTML.
+Paths are parsed to numbers before use and never echoed back.
+
 ## The proof protocol
 
 A verifier runs a card's broken code, fixed code and test on a Gno release and
@@ -93,8 +119,9 @@ script-run attempt is refused in `gno/integration/proof_flow.txtar.head`.
 - **Unbounded growth.** Every string has a cap, lists have a cap, lookups scan at
   most 500 index entries. Nothing deletes, and nothing is stored per call that a
   caller can inflate beyond the caps.
-- **`chain/runtime/unsafe`** is used in one place, `unsafe.OriginSend()` in
-  `Attest`, behind the `IsUserCall` guard above. Identity still comes from
+- **`chain/runtime/unsafe`** is used in two places: `unsafe.OriginSend()` in
+  `Attest`, behind the `IsUserCall` guard above, and `unsafe.CurrentRealm()` in
+  `Render`, only to read the realm's own path for links. Identity still comes from
   `cur.Previous()` everywhere.
 - **Pull payments.** The verdict path moves no coins, so a recipient that fails
   cannot block a verdict. `Withdraw` zeroes the balance first.
@@ -129,6 +156,13 @@ checks, which I have not been able to measure without a funded key.
 
 ## Known limits
 
+- Pasting an error finds a card only when its normalized text is identical. The
+  normalizer keeps identifiers, so `declared and not used: total` and
+  `declared and not used: count` are different errors on-chain. Matching the
+  whole class needs the template table, which is off-chain; the CLI and site
+  will do that (Day 7 and later) and search by the class key.
+- `AttachError` is a claim by the card's author, and the error text is not
+  inside the content hash, so attestations do not cover it.
 - The class key on a question is trusted, not checked. Someone can file a
   question under a key that does not match its text. `NormHash` can't be faked,
   because the realm derives it, which is why the exact-match lookup exists.
