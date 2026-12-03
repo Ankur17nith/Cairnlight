@@ -106,3 +106,14 @@ Intro playing, single runs.
 JS is 55.6 kB gzipped (from 54.3 kB), CSS 11.2 kB. The first desktop run scored 98 with a CLS of 0.083, from a shift of the hero block; I ran it three more times and got CLS 0.015, 0.015 and 0.003, and I don't know what caused the first, so treat 0.015 as typical and the one bad run as unexplained.
 
 Scrolling the whole page adds no layout shift: reveals change only opacity and transform, and the counters are laid out at their final width and draw fewer dots while counting, so the box never resizes. `scripts/web-reveal-check.cjs` checks this, that every section reveals once and stays revealed, that a counter really climbs (19, 46, 61 dots as it counts), that the anchor link lands the section under the 56 px header, and that reduced motion and a page with scripting off hide nothing.
+
+## After FE-7, the categories grid (2026-12-03)
+
+Intro playing, single runs.
+
+| | Performance | Accessibility | Best practices | SEO | CLS | LCP | TBT | Speed Index |
+|---|---|---|---|---|---|---|---|---|
+| Mobile | 99 | 100 | 100 | 100 | 0.015 | 0.8 s | 130 ms | 2.1 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.005 | 0.3 s | 0 ms | 1.0 s |
+
+JS is 56.8 kB gzipped (from 55.6 kB). Mobile total blocking time went from 90 ms to 130 ms, which cost one point of performance; I have not looked into what part of the page does it. The grid is below the fold and reveals on scroll, so it adds nothing to the first paint.
