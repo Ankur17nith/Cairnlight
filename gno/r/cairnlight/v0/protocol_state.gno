@@ -23,6 +23,9 @@ var (
 	// never be lower.
 	held int64
 
+	// provenCount is how many cards have ever reached a proven verdict.
+	provenCount int
+
 	targetVersion = "v1.8.0" // the Gno release attestations count for
 	admin         address    // may change targetVersion; set when the realm is deployed
 )

@@ -143,6 +143,7 @@ func settle(card *Card) {
 	}
 	if card.Status == StatusProven {
 		addRep(card.Author, 1)
+		provenCount++
 		chain.Emit("CardProven", "id", itoa(int(card.ID)), "version", targetVersion)
 	} else {
 		chain.Emit("CardDisputed", "id", itoa(int(card.ID)), "version", targetVersion)
@@ -187,6 +188,9 @@ func GetAttestation(id uint64) (Attestation, bool) {
 func AttestationIDsFor(cardID uint64, limit int) []uint64 {
 	return idsFor(attByCard, idKey(cardID), limit)
 }
+
+// ProvenCount is how many verdicts of "proven" have been reached.
+func ProvenCount() int { return provenCount }
 
 // TargetVersion is the Gno release attestations currently count for.
 func TargetVersion() string { return targetVersion }
