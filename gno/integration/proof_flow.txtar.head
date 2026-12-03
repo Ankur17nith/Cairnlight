@@ -8,6 +8,8 @@
 
 loadpkg gno.land/p/nt/avl/v0
 loadpkg gno.land/p/nt/seqid/v0
+loadpkg gno.land/p/nt/mux/v0
+loadpkg gno.land/p/nt/markdown/sanitize/v0
 loadpkg gno.land/p/cairnlight/errfp/v0 $WORK/errfp
 loadpkg gno.land/r/cairnlight/cairnlight/v0 $WORK/realm
 
@@ -53,6 +55,25 @@ stdout 'true'
 ## A script run by an account is not a direct call, even with coins attached.
 ! gnokey maketx run -gas-fee 1000000ugnot -gas-wanted 50000000 -send 1000000ugnot -chainid=tendermint_test vc $WORK/attack/main.gno
 stderr 'directly from an account'
+
+## The card page, as gnoweb would ask for it, shows the proof.
+gnokey query vm/qrender --data 'gno.land/r/cairnlight/cairnlight/v0:card/1'
+stdout 'proven on v1.8.0'
+stdout '/r/cairnlight/cairnlight/v0:err/gno:typecheck'
+stdout 'confirmed'
+
+## The author says which error the card fixes; pasting that error, from another
+## machine with other paths, finds the card.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func AttachError -args 1 -args '/home/ana/tipjar.gno:3:8: package std is not in std (/opt/gno/gnovm/stdlibs/std)' -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stdout OK!
+gnokey query vm/qrender --data 'gno.land/r/cairnlight/cairnlight/v0:search?q=C%3A%5CUsers%5Cbo%5Cx.gno%3A9%3A2%3A%20package%20std%20is%20not%20in%20std%20%28C%3A%5Cgno%5Cgnovm%5Cstdlibs%5Cstd%29'
+stdout 'One card matches'
+stdout 'proven on v1.8.0'
+
+## The home page has the search form and the recent card.
+gnokey query vm/qrender --data 'gno.land/r/cairnlight/cairnlight/v0:'
+stdout 'gno-form path="search"'
+stdout 'std moved'
 
 ## After the verdict, a third attestation is refused.
 ! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args false -args false -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test vc
