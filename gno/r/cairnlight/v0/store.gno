@@ -23,6 +23,7 @@ var (
 	cardByFingerprint = avl.NewTree()
 	cardByTag         = avl.NewTree()
 	cardByAuthor      = avl.NewTree()
+	cardByNorm        = avl.NewTree() // errfp.Hash of the error a card fixes
 
 	questionByFingerprint = avl.NewTree()
 	questionByNorm        = avl.NewTree()

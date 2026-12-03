@@ -47,6 +47,11 @@ type Card struct {
 	VerdictVersion string // the Gno release the last verdict (proven or disputed) was reached on
 	Up             int    // votes
 	Down           int
+
+	// The error the broken code prints, normalized, set once by the author with
+	// AttachError. It is not part of ContentHash, so attestations do not cover it.
+	ErrNorm string
+	ErrHash string
 }
 
 // Question is an error somebody wants a fix for.

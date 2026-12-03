@@ -108,3 +108,31 @@ func TestCardSequenceHasNoGaps(t *testing.T) {
 		t.Fatalf("ids %d then %d, want consecutive", a, b)
 	}
 }
+
+func TestAttachErrorIndexesTheCardByTheNormalizedError(t *testing.T) {
+	u := as("ae1")
+	id := card(u, "attach", goodFP, "")
+	attachError(u, id, noisyOutput)
+	c, _ := GetCard(id)
+	if c.ErrHash == "" || c.ErrNorm == "" {
+		t.Fatal("nothing was stored")
+	}
+	// The same mistake on another machine finds the same card.
+	win := "C:\\Users\\bo\\x\\tipjar.gno:9:2: package std is not in std (C:\\gno\\gnovm\\stdlibs\\std)\n"
+	q := ask(user("ae2"), "q", "", win, "", "")
+	got, _ := GetQuestion(q)
+	ids := CardIDsByNorm(got.NormHash, 10)
+	if len(ids) != 1 || ids[0] != id {
+		t.Fatalf("lookup by norm = %v, want [%d]", ids, id)
+	}
+}
+
+func TestAttachErrorRules(t *testing.T) {
+	u := user("ae3")
+	id := card(u, "rules", goodFP, "")
+	mustPanic(t, "only the card's author", func() { attachError(user("ae4"), id, noisyOutput) })
+	mustPanic(t, "no such card", func() { attachError(u, 99999, noisyOutput) })
+	mustPanic(t, "error line", func() { attachError(u, id, "FAIL\n") })
+	attachError(u, id, noisyOutput)
+	mustPanic(t, "already has", func() { attachError(u, id, noisyOutput) })
+}
