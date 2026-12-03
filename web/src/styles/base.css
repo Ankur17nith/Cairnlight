@@ -215,3 +215,30 @@ button { font: inherit; color: inherit; }
 .sec-title:hover .anchor, .anchor:focus-visible { opacity: 1; }
 @media (hover: none) { .anchor { opacity: 0.6; } }
 @media (prefers-reduced-motion: reduce) { .tape-track { animation: none; } }
+
+/* error categories */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.classes { margin-top: 24px; max-width: none; }
+.class-filter { display: flex; flex-direction: column; gap: 12px; }
+.class-filter input { font: inherit; font-size: 14px; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding: 10px 14px; max-width: 420px; }
+.class-filter input:focus-visible { outline: 1px solid var(--accent-ink); outline-offset: 2px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--font-pixel); font-size: 13px; color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 2px 10px; cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--ink); }
+.chip.on { color: var(--accent-ink); border-color: var(--accent-ink); }
+.class-count { margin: 16px 0 12px; font-size: 12px; color: var(--muted); min-height: 1.5em; }
+.class-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.tile { border: 1px solid var(--line); background: var(--card); padding: 18px; display: flex; flex-direction: column; gap: 8px; min-height: 230px; }
+.tile.has { border-color: var(--accent-ink); }
+.tile h3 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.tile p { margin: 0; font-size: 13px; color: var(--muted); }
+.tile .tile-count { margin-top: auto; font-family: var(--font-pixel); font-size: 13px; color: var(--ink); }
+.tile-classes { list-style: none; margin: 0; padding: 0; font-size: 12px; color: var(--muted); }
+.tile-classes code { overflow-wrap: anywhere; }
+.cat-icon { width: 42px; height: 42px; fill: var(--accent); }
+.cat-icon rect { animation: dotpulse 2.4s var(--ease) infinite; }
+@keyframes dotpulse { 0%, 70%, 100% { opacity: 1; } 85% { opacity: 0.25; } }
+.tile:not(.has) .cat-icon { fill: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .cat-icon rect { animation: none; } }
+.sec-body:has(.classes) { max-width: none; }
+.sec-body:has(.classes) > p { max-width: 62ch; }

@@ -1,6 +1,7 @@
 import { BootScreen } from './boot/BootScreen'
 import { useBoot } from './boot/useBoot'
 import { Footer } from './components/Footer'
+import { ClassGrid } from './errors/ClassGrid'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { SampleCards } from './components/SampleCards'
@@ -27,6 +28,10 @@ export default function App() {
             s.id === 'fixes' ? (
               <Section key={s.id} {...s} built>
                 <SampleCards />
+              </Section>
+            ) : s.id === 'errors' ? (
+              <Section key={s.id} {...s} built>
+                <ClassGrid />
               </Section>
             ) : (
               <Section key={s.id} {...s} />
