@@ -3,6 +3,7 @@
 # Safe to run again: packages already in the cache are skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+export GNO_SKIP_DEPS=1 # this script is what fills the cache; scripts/gno.sh must not call it again
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 find gno -name gnomod.toml | while IFS= read -r mod; do
   dir="$(dirname "$mod")"
