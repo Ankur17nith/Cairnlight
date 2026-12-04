@@ -37,6 +37,7 @@ but not that it is right.
 | `GetAttestation`, `AttestationIDsFor`, `Claimable`, `Reputation`, `IsProven`, `TargetVersion` | no | anyone | |
 | `GetCard`, `GetQuestion` | no | anyone | return copies |
 | `CardIDsFor/ByTag/ByAuthor`, `QuestionIDsFor/ByNorm/ByTag/ByAuthor` | no | anyone | limit clamped to 1..100, scan capped at 500 entries |
+| `CardJSON(id)`, `LookupJSON(errText)`, `KeyJSON(key)` | no | anyone | JSON for the command line ([`cli.md`](cli.md)); hand-built with full escaping, lists capped at 20 |
 | `CardCount`, `QuestionCount`, `Render` | no | anyone | |
 
 ## Pages
