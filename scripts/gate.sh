@@ -21,6 +21,8 @@ if [ -x .tools/bin/gno ]; then
   done < <(find gno -name gnomod.toml)
   echo "== gno integration (local node)"
   TAIL=6 bash scripts/gno-integration.sh
+  echo "== cli integration (gnodev)"
+  bash scripts/cli-integration.sh 2>&1 | tail -n 4
 fi
 
 if [ -f web/package.json ] && [ -d web/node_modules ]; then

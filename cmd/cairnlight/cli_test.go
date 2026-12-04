@@ -36,9 +36,9 @@ func fakeNode(t *testing.T, answers map[string]string) *httptest.Server {
 		if !ok {
 			t.Errorf("unexpected query %q", expr)
 		}
-		body, _ := json.Marshal(map[string]any{"result": map[string]any{"response": map[string]any{
+		body, _ := json.Marshal(map[string]any{"result": map[string]any{"response": map[string]any{"ResponseBase": map[string]any{
 			"Error": nil, "Data": base64.StdEncoding.EncodeToString([]byte(ans)),
-		}}})
+		}}}})
 		w.Write(body)
 	}))
 }

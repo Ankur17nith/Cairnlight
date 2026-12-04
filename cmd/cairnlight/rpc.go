@@ -37,9 +37,11 @@ type rpcReply struct {
 	Error  *struct{ Message, Data string } `json:"error"`
 	Result struct {
 		Response struct {
-			Error json.RawMessage `json:"Error"`
-			Data  []byte          `json:"Data"`
-			Log   string          `json:"Log"`
+			Base struct {
+				Error json.RawMessage `json:"Error"`
+				Data  []byte          `json:"Data"`
+				Log   string          `json:"Log"`
+			} `json:"ResponseBase"`
 		} `json:"response"`
 	} `json:"result"`
 }
@@ -66,10 +68,10 @@ func (c *client) query(path, data string) ([]byte, error) {
 	if r.Error != nil {
 		return nil, fmt.Errorf("node error: %s %s", r.Error.Message, r.Error.Data)
 	}
-	if len(r.Result.Response.Error) > 0 && string(r.Result.Response.Error) != "null" {
-		return nil, fmt.Errorf("query failed: %s", firstLine(r.Result.Response.Log))
+	if len(r.Result.Response.Base.Error) > 0 && string(r.Result.Response.Base.Error) != "null" {
+		return nil, fmt.Errorf("query failed: %s", firstLine(r.Result.Response.Base.Log))
 	}
-	return r.Result.Response.Data, nil
+	return r.Result.Response.Base.Data, nil
 }
 
 func firstLine(s string) string {

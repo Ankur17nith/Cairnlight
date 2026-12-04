@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
@@ -39,6 +40,8 @@ func contentHash(broken, fixed, test string) string {
 type txFlags struct {
 	key, gnokey, home, gasFee, gasWanted string
 	dry, pwStdin                         bool
+	pw                                   string // the password line, read once and reused for each call
+	pwRead                               bool
 }
 
 func addTx(fs interface {
@@ -85,7 +88,11 @@ func sign(o *common, t *txFlags, fn, send string, args []string, stdin io.Reader
 	var out bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &out, &out
 	if t.pwStdin {
-		cmd.Stdin = stdin
+		if !t.pwRead {
+			line, _ := bufio.NewReader(stdin).ReadString('\n')
+			t.pw, t.pwRead = strings.TrimRight(line, "\r\n"), true
+		}
+		cmd.Stdin = strings.NewReader(t.pw + "\n")
 	} else {
 		cmd.Stdin = os.Stdin
 	}
@@ -97,7 +104,7 @@ func sign(o *common, t *txFlags, fn, send string, args []string, stdin io.Reader
 	return s, nil
 }
 
-var dataUint = regexp.MustCompile(`DATA:\s*\((\d+) uint64\)`)
+var dataUint = regexp.MustCompile(`\((\d+) uint64\)`)
 
 func readFile(path string, max int, what string) (string, error) {
 	b, err := os.ReadFile(path)
