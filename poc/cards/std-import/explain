@@ -1,0 +1,1 @@
+std was split into chain, chain/runtime, chain/runtime/unsafe and chain/banker. The caller comes from the realm value passed to a crossing function: cur.Previous().Address(). The original caller is unsafe.OriginCaller().

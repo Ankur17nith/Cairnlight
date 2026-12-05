@@ -1,0 +1,4 @@
+main.gno:6:2: undefined: crossing (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
