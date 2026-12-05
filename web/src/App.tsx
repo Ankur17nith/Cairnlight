@@ -4,6 +4,8 @@ import { Footer } from './components/Footer'
 import { ClassGrid } from './errors/ClassGrid'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Scrubber } from './drift/Scrubber'
+import { Timeline } from './proof/Timeline'
 import { SampleCards } from './components/SampleCards'
 import { Section } from './components/Section'
 import { SECTIONS } from './content'
@@ -32,6 +34,14 @@ export default function App() {
             ) : s.id === 'errors' ? (
               <Section key={s.id} {...s} built>
                 <ClassGrid />
+              </Section>
+            ) : s.id === 'proof' ? (
+              <Section key={s.id} {...s} built>
+                <Timeline />
+              </Section>
+            ) : s.id === 'drift' ? (
+              <Section key={s.id} {...s} built>
+                <Scrubber />
               </Section>
             ) : (
               <Section key={s.id} {...s} />
