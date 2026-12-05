@@ -37,13 +37,28 @@ Measured on a local node, one sample card with an attached error: `PostCard` use
 
 Fetches the card, recomputes the content hash from the code it got back and refuses to sign if that is not the hash the realm reports. Then it calls `Attest` with the hash, your release, what you saw (`-reproduces`, `-passes`), the gas the test used and a stake (`-stake`, default and minimum 1,000,000 ugnot). The CLI does not run the test for you; that is `cairnlight verify`, planned for Day 8. Until then `attest` records what you tell it.
 
+## verify
+
+`cairnlight verify <id>` fetches the card, recomputes the content hash and refuses to run if the realm's hash does not match the text. Then it runs the card twice, each time in a fresh temporary module (`gnomod.toml`, `main.gno` from the card's code, `main_test.gno` from its test):
+
+1. **broken** must fail, and the first error it prints must be one the card is filed under (same errfp key, or the card was filed under the bare class). If the card has an attached error, the normalized error must equal it too. If the broken code passes its test, that is reported as "does not show the error".
+2. **fixed** must pass the test, and the gas `gno test` reports must be at or under `-gas-cap` (default 50M).
+
+It prints both results and the gas, and exits 0 only if both hold. With `-attest` it then sends `Attest` with what it measured (so the flags `-reproduces` and `-passes` of the plain `attest` command are not needed). Use `-dry-run` to see the gnokey command first.
+
+What the "sandbox" is, and is not: each run gets its own temp directory (removed afterwards), a scrubbed environment (only `PATH`, a temp `HOME`, `GNOROOT` and `GNOHOME`; keys and tokens from your shell are not passed on), its own process group that is killed on timeout (`-timeout`, default 60 s), and captured output capped at 256 KB. It is not a container. Gno code runs in the VM, which has no file or network access, but the `gno` binary itself runs with your user's rights, so only verify cards on a machine you are willing to run `gno test` on. `gno` may fetch missing dependency packages: point `-gnohome` at a cache filled from a test network (`scripts/gno-deps.sh` does this for this repo), because gno's default remote is mainnet. `verify` prints a warning when `GNOHOME` is unset.
+
+Measured locally on 2026-12-05 with the three proof-of-concept cards in `poc/cards/` (v1.8.0): all three reproduce their error and pass; the fixed versions used 364,134, 356,042 and 355,905 gas; `gno test` reported 1 to 2 seconds per run.
+
 ## How it is tested
 
 - `go test ./cmd/cairnlight`: a fake node answering `abci_query`, ranking, exit codes, dry-run and the size limits.
-- `scripts/cli-integration.sh` (also `make cli-integration`, and part of the gate): starts `gnodev`, creates three keys in a temp keyring, posts three cards with `cairnlight post`, has two other keys attest one with `cairnlight attest`, then pipes errors with different paths and line numbers through `cairnlight why` and checks the right card comes back, that the attested one reads as proven, and that an unknown error exits 1. It runs chain id `dev` on a throwaway node; nothing leaves the machine.
+- `verify_test.go` runs `verify` against a stand-in `gno` script: a good card, a wrong fingerprint, a broken version that passes, a failing fix, the gas cap, a hung process (killed, with its child; the first version of this test caught that killing only the parent left the output pipe open for 30 s), no secrets in the child's environment, no leftover temp files, and refusal on a hash mismatch.
+- `scripts/cli-integration.sh` (also `make cli-integration`, and part of the gate): starts `gnodev`, creates three keys in a temp keyring, posts three cards with `cairnlight post`, has two other keys attest one with `cairnlight attest`, then posts the three real `poc/cards`, has two keys each run `cairnlight verify -attest` with the real `gno`, and checks that all three read as proven (and that a card whose fix does not compile reports `false` and exits 1). It also pipes errors with different paths and line numbers through `cairnlight why` and checks the right card comes back, that the attested one reads as proven, and that an unknown error exits 1. It runs chain id `dev` on a throwaway node; nothing leaves the machine.
 
 ## Known limits
 
-- No `verify` yet, so `attest` trusts the flags you pass.
+- `attest` trusts the flags you pass; only `verify -attest` measures them. Nothing stops a verifier from calling `attest` with made-up flags, which is what the stake and the second verifier are for.
+- `verify` uses a single `main.gno`, so a card is one package file plus one test file. Multi-file cards are not supported.
 - `why` matches on the first error in the input. A run with three different errors gets the card for the first one only (`errfp.Analyze` can list them all; the CLI does not use it yet).
 - The realm functions behind it (`CardJSON`, `LookupJSON`, `KeyJSON` in `api.gno`) build JSON by hand and cap lists at 20.
