@@ -22,6 +22,7 @@ usage:
   cairnlight why     [flags]            read an error on stdin, print the best card
   cairnlight post    [flags]            post a card (broken, fixed, test files)
   cairnlight attest  <card id> [flags]  record that you ran a card
+  cairnlight verify  <card id> [flags]  run a card yourself; -attest sends the result
 
 common flags (also read from the environment):
   -remote   node RPC, default 127.0.0.1:26657        (CAIRNLIGHT_REMOTE)
@@ -89,6 +90,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return cmdPost(args[1:], stdin, stdout, stderr)
 	case "attest":
 		return cmdAttest(args[1:], stdin, stdout, stderr)
+	case "verify":
+		return cmdVerify(args[1:], stdin, stdout, stderr)
 	case "help", "-h", "--help", "-help":
 		fmt.Fprint(stdout, usage)
 		return 0
