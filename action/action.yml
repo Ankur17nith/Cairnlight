@@ -1,0 +1,57 @@
+name: cairnlight verify
+description: Run Cairnlight fix cards on a Gno release and report whether each still reproduces and passes.
+
+inputs:
+  cards:
+    description: Space-separated card ids to verify.
+    required: true
+  remote:
+    description: RPC address of the node holding the cards.
+    required: true
+  realm:
+    description: Realm path, e.g. gno.land/r/<namespace>/cairnlight/v0.
+    required: true
+  gno-ref:
+    description: Gno release tag to build and run the cards on.
+    default: v1.8.0
+  cairnlight-ref:
+    description: Cairnlight tag or commit to build the CLI from.
+    default: main
+  gas-cap:
+    description: A fixed version that uses more gas than this fails.
+    default: '50000000'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version: '1.24'
+    - name: Build the CLI
+      shell: bash
+      run: |
+        git clone --quiet https://github.com/Ankur17nith/cairnlight "$RUNNER_TEMP/cairnlight"
+        git -C "$RUNNER_TEMP/cairnlight" checkout --quiet "${{ inputs.cairnlight-ref }}"
+        (cd "$RUNNER_TEMP/cairnlight" && go build -o "$RUNNER_TEMP/bin/cairnlight" ./cmd/cairnlight)
+    - name: Build gno
+      shell: bash
+      run: |
+        git clone --quiet --depth 1 --branch "${{ inputs.gno-ref }}" https://github.com/gnolang/gno "$RUNNER_TEMP/gno"
+        (cd "$RUNNER_TEMP/gno" && go build -o "$RUNNER_TEMP/bin/gno" ./gnovm/cmd/gno)
+    - name: Verify the cards
+      shell: bash
+      env:
+        GNOROOT: ${{ runner.temp }}/gno
+        GNOHOME: ${{ runner.temp }}/gnohome
+      run: |
+        mkdir -p "$GNOHOME"
+        status=0
+        for id in ${{ inputs.cards }}; do
+          # No -attest here: the action only reports. Attesting needs a key, and
+          # a key does not belong in a shared workflow.
+          "$RUNNER_TEMP/bin/cairnlight" verify "$id" \
+            -remote "${{ inputs.remote }}" -realm "${{ inputs.realm }}" \
+            -gno-bin "$RUNNER_TEMP/bin/gno" -gnoroot "$GNOROOT" -gnohome "$GNOHOME" \
+            -gno "${{ inputs.gno-ref }}" -gas-cap "${{ inputs.gas-cap }}" || status=1
+        done
+        exit $status
