@@ -93,4 +93,30 @@ check "an unknown error exits 1" "$rc" "1"
 rc=0; cl attest 99 "${txf[@]}" -key va -reproduces -passes </dev/null >/dev/null 2>&1 || rc=$?
 check "attest on a missing card fails" "$rc" "2"
 
+# The three proof-of-concept cards are real code: post them, then let two other
+# accounts run them with `cairnlight verify -attest`, which executes gno itself.
+vopts=(-gno-bin "$ROOT/.tools/bin/gno" -gnoroot "$ROOT/.tools/gno" -gnohome "$ROOT/.tools/gnohome")
+n=3
+for d in std-import crossing origincaller; do
+  n=$((n+1))
+  P="$ROOT/poc/cards/$d"
+  printf '%s\n' "$PW" | cl post "${txf[@]}" -key author -title "$(cat "$P/title")" -explain "$P/explain" \
+      -broken "$P/broken.gno" -fixed "$P/fixed.gno" -test "$P/test.gno" -error "$P/err.txt" -tags poc >/dev/null
+  for k in va vb; do
+    out="$(printf '%s\n' "$PW" | cl verify "$n" "${txf[@]}" "${vopts[@]}" -key "$k" -attest 2>&1)" || { echo "$out"; fail=1; }
+  done
+  echo "$out" | sed -n '2,3p;$p'
+done
+# A card whose "fix" does not compile must report passes=false and exit 1.
+mkdir -p "$T/bad"; cp "$ROOT/poc/cards/crossing/broken.gno" "$T/bad/broken.gno"; cp "$ROOT/poc/cards/crossing/test.gno" "$T/bad/test.gno"
+printf 'package tipjar\n\nvar total int\n\nfunc Tip(cur realm) {\n\tnope()\n}\n' >"$T/bad/fixed.gno"
+printf '%s\n' "$PW" | cl post "${txf[@]}" -key author -title "bad fix" -broken "$T/bad/broken.gno" -fixed "$T/bad/fixed.gno" -test "$T/bad/test.gno" -error "$ROOT/poc/cards/crossing/err.txt" >/dev/null
+rc=0; out="$(cl verify 7 "${vopts[@]}" 2>&1)" || rc=$?
+check "a card whose fix fails exits 1" "$rc" "1"
+case "$out" in *"fixed passes the test:       false"*) echo "ok   and says the fix did not pass";; *) echo "FAIL bad fix output: $out"; fail=1;; esac
+for n in 4 5 6; do
+  got="$(cat "$ROOT/poc/cards/$(case $n in 4) echo std-import;; 5) echo crossing;; 6) echo origincaller;; esac)/err.txt" | cl why 2>&1 | sed -n 2p)"
+  case "$got" in proven\ on\ v1.8.0*) echo "ok   card $n is proven after two verify -attest runs";; *) echo "FAIL card $n: $got"; fail=1;; esac
+done
+
 [ "$fail" = 0 ] && echo "cli integration passed" || { echo "cli integration FAILED"; exit 1; }
