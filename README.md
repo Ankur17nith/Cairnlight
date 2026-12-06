@@ -12,16 +12,17 @@ Cairnlight is a registry of error-to-fix cards on Gno.land where each fix has to
 
 ## Status
 
-Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Days 1 to 8 of a 15-day plan are done, except that nothing is deployed. What exists:
+Early. I'm building this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18). Days 1 to 9 of a 15-day plan are done, except that nothing is deployed. What exists:
 
 - **Error fingerprinting** (`p/errfp`, Go): raw `gno` output goes in, a stable ID comes out. It strips paths, line numbers, addresses, timings and stack traces, then finds the message template the error came from and derives the ID from it, so the same kind of mistake gets the same ID on any machine. `undefined: crossing` and `undefined: foo` share a class and differ in their subject. It is written to compile as a Gno package too, which is Day 3.
 - **Templates** (`data/templates.json`): 2,367 error-message formats extracted with `go/ast` from gno v1.8.0 and from Go's type-checker, which Gno reuses. The type-checker messages (`undefined: x`, `declared and not used`) are Go's, not Gno's, so both trees are walked.
 - **How well it works**, measured, with the caveats: on the 41 real errors it was tuned on, 39 match a template and 2 are caught by built-in rules. On 17 fresh ones written after it was frozen, 15 matched on first contact and 16 after I fixed two gaps in the extractor that the review turned up. The sample is small and mostly compile errors; the full account is in [`docs/fingerprint-coverage.md`](docs/fingerprint-coverage.md).
 - **The error corpus and its generator** ([`scripts/corpus`](scripts/corpus)): deliberately broken realms run through a pinned `gno` build, so the outputs are real. Cases that turned out to be valid code, or that got the process killed for lack of memory, are dropped instead of stored as if they were error messages.
-- **The site** in [`web/`](web/): Vite, React and TypeScript, night and day themes, a chain client that reads the live onyx-1 node (the block number in the header is real), a cards list that runs on clearly labelled sample data until something is deployed (open a card for the side-by-side diff, a copy button and the proof strip), a proof timeline and a keyboard-operable drift scrubber between v1.7.1 and v1.8.0 that runs on example data and says so, a grid of the error categories with a filter, a scrolling tape and counters drawn as dots, sections that fade in once, a hero with a draggable dot sphere and a paste-an-error box (it matches by words against the samples; the real fingerprint lookup is not in the browser yet), and a first-visit intro: a grid of real error text and fingerprints that resolves into the logo. It plays once per session, can be skipped, never plays under reduced motion, and a CSS-only failsafe removes it after 8 seconds even if the script dies. Lighthouse scores 99 to 100 ([`docs/perf-baseline.md`](docs/perf-baseline.md)), re-measured after the data layer; that run also caught a layout-shift regression, which is written up there.
+- **The site** in [`web/`](web/): Vite, React and TypeScript, night and day themes, a chain client that reads the live onyx-1 node (the block number in the header is real), a searchable, paged cards list (loaded as its own chunk, with a loading state) built from the twenty starter cards and labelled as not on the chain (open a card for the side-by-side diff, a copy button and the proof strip), a proof timeline and a keyboard-operable drift scrubber between v1.7.1 and v1.8.0 that runs on example data and says so, a grid of the error categories with a filter, a scrolling tape and counters drawn as dots, sections that fade in once, a hero with a draggable dot sphere and a paste-an-error box (it matches by words against the samples; the real fingerprint lookup is not in the browser yet), and a first-visit intro: a grid of real error text and fingerprints that resolves into the logo. It plays once per session, can be skipped, never plays under reduced motion, and a CSS-only failsafe removes it after 8 seconds even if the script dies. Lighthouse scores 99 to 100 ([`docs/perf-baseline.md`](docs/perf-baseline.md)), re-measured after the data layer; that run also caught a layout-shift regression, which is written up there.
 - **The normalizer inside Gno** (`gno/p/errfp/v0`): the Go source copied byte for byte and run under the Gno VM, checked against the Go version on 80 inputs, with filetests and gas measurements ([`docs/gno-port.md`](docs/gno-port.md)). A typical call costs about 12M gas, roughly 0.4% of a block. It is not deployed yet.
 - **The realm** (`gno/r/cairnlight/v0`): post a card (broken code, fixed code, a test, fingerprints), ask about an error (the realm normalizes it itself), link a card to a question. It takes the poster from the caller, not from an argument. A card is proven when two other accounts each attest, with a 1 GNOT stake, that they ran it; a wrong attestation loses its stake to the verifiers who were right. It also renders its own pages in gnoweb: a home page with a search box, card pages with the proof table, error and user pages; paste an error and, if a card is attached to the same normalized error, you land on it. 53 unit tests, five filetests and a local-node script with real accounts and coins pass. Notes and a review against the security guidance: [`docs/realm.md`](docs/realm.md).
 - **The command line** (`cmd/cairnlight`): `gno test . 2>&1 | cairnlight why` prints the best card for the first error in the output, `post` and `attest` sign through `gnokey` so the program never touches a key. It is tested against a real `gnodev` node: three cards posted, two verifiers attest one, and errors with different paths find the right card. `cairnlight verify <id>` runs a card itself (broken must reproduce its error, fixed must pass under a gas cap) and can attest the result; the three proof-of-concept cards in [`poc/cards/`](poc/cards) verify and become proven on a local node. [`action/`](action) has a GitHub Action template that runs verify on a list of cards. Details and limits in [`docs/cli.md`](docs/cli.md).
+- **Twenty starter cards** in [`cards/`](cards): each a directory with a `card.toml`, the broken and fixed code, a test and the error the broken code prints, captured from a real run. `cairnlight seed` proves all of them on the pinned gno (broken reproduces its error, fixed passes), part of `make gate`, and `seed -post` loads the ones that are not on the chain yet. The site's card list is built from them and says they have not been attested. [`docs/cards.md`](docs/cards.md) has the format, how to add one, and the measured gas for each.
 - **A proof of concept** in [`poc/`](poc/): three versions of one tiny realm. The broken ones fail with the error above; the fixed one passes `gno test` in about a second.
 - **The logo** and its generator ([`docs/brand.md`](docs/brand.md)).
 
@@ -42,11 +43,12 @@ The full design, with the parts I'm unsure about called out, is in [`docs/spec.m
 ```
 p/errfp/        error normalizer, matcher and fingerprints (Go)
 gno/            the Gno copy of the normalizer, its parity test and filetests
-internal/       the template extractor
+internal/       the template extractor, the card.toml reader
 cmd/            cairnlight (the command line, including verify), gen-templates (extracts templates), errfp-report (coverage report)
 data/           the extracted templates
 testdata/       the error corpus and the held-out set
-poc/            the proof of concept, the three starter cards (poc/cards) and the extracted error templates
+poc/            the proof of concept and the extracted error templates
+cards/          the starter cards, one directory each
 action/         GitHub Action template for verifying cards
 web/            the site
 docs/           spec, plan, frontend and brand notes, early research
@@ -64,6 +66,7 @@ make gnokey      # builds gnokey, needed to deploy
 make gno-deps    # fetches the realm's Gno dependencies from onyx-1 (the gno default is mainnet)
 make gno-integration  # runs the account-level flow on a local gno.land node
 make cli-integration  # the command line against a throwaway gnodev node
+make cards-check # proves every card under cards/ on the pinned gno
 make gno-port    # regenerates the Gno copy of errfp and runs it under the Gno VM
 make gate        # vet, tests, the Gno tests, and the site's typecheck, tests and build
 ```
