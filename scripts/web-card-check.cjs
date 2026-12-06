@@ -30,8 +30,8 @@ const seed = () => sessionStorage.setItem('cl-intro', '1');
   check('removed lines are marked on the left', (await p.locator('.diff-row pre.del').count()) > 0);
   check('added lines are marked on the right', (await p.locator('.diff-row pre.add').count()) > 0);
 
-  check('a sample card says nobody has run it', /Nobody has run this card/.test(await p.locator('.proof').innerText()));
-  check('no proof dot is filled for a sample', (await p.locator('.proof-dots i.on').count()) === 0);
+  check('a locally run card says it is not on the chain', /Not on the chain yet/.test(await p.locator('.proof').innerText()));
+  check('no proof dot is filled without an attestation', (await p.locator('.proof-dots i.on').count()) === 0);
 
   await p.locator('.copy').click();
   const clip = await p.evaluate(() => navigator.clipboard.readText());

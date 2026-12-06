@@ -6,7 +6,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Scrubber } from './drift/Scrubber'
 import { Timeline } from './proof/Timeline'
-import { SampleCards } from './components/SampleCards'
+import { CardFeed } from './components/CardFeed'
 import { Section } from './components/Section'
 import { SECTIONS } from './content'
 import { Counters } from './signal/Counters'
@@ -29,7 +29,7 @@ export default function App() {
           {SECTIONS.map((s) =>
             s.id === 'fixes' ? (
               <Section key={s.id} {...s} built>
-                <SampleCards />
+                <CardFeed />
               </Section>
             ) : s.id === 'errors' ? (
               <Section key={s.id} {...s} built>

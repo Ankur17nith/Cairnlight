@@ -151,6 +151,29 @@ button { font: inherit; color: inherit; }
 @keyframes scan { to { transform: translateY(calc(var(--scan-h, 400px) + 100%)); } }
 @media (prefers-reduced-motion: reduce) { .diff[data-scan]::after { animation: none; display: none; } }
 
+/* card feed */
+.status-local { border-color: var(--accent-ink); color: var(--accent-ink); }
+.feed-search { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.feed-search label { font-family: var(--font-pixel); font-size: 13px; color: var(--muted); }
+.feed-search input { flex: 1 1 220px; max-width: 360px; font: inherit; padding: 6px 10px; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+.feed-search input:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.feed-count { font-size: 13px; color: var(--muted); }
+.pager { display: flex; align-items: center; gap: 14px; margin-top: 14px; font-size: 13px; }
+.pager button { font: inherit; padding: 4px 12px; background: none; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.pager button:disabled { opacity: 0.4; cursor: default; }
+.pager button:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.card-item.arrive { animation: arrive 0.45s var(--ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.card-item.skel { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; }
+.skel-bar { display: block; height: 12px; background: var(--line); animation: skelpulse 1.2s ease-in-out infinite; }
+.skel-bar.a { width: 55%; }
+.skel-bar.b { width: 30%; height: 10px; }
+@keyframes skelpulse { 50% { opacity: 0.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .card-item.arrive { animation: none; }
+  .skel-bar { animation: none; }
+}
+
 /* proof timeline */
 .timeline { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--card); }
 .timeline li { padding: 16px; display: flex; flex-direction: column; gap: 8px; opacity: 0.45; transition: opacity 0.4s var(--ease); }

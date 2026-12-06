@@ -12,7 +12,8 @@ export interface TypedValue {
   type: string
 }
 
-export type CardStatus = 'sample' | 'draft' | 'proven' | 'stale'
+/** 'local' means run by `cairnlight seed` on a development machine, not on the chain. */
+export type CardStatus = 'sample' | 'local' | 'draft' | 'proven' | 'stale'
 
 /** One error-to-fix card. */
 export interface FixCard {
@@ -28,6 +29,9 @@ export interface FixCard {
   status: CardStatus
   gnoVersion: string
   verifiedBy: number
+  tags?: string[]
+  /** Gas the fixed code's test used, when it was measured. */
+  gas?: number
 }
 
 /** Where a piece of data came from, so the UI never presents a fixture as live. */

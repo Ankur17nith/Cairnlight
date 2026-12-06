@@ -29,6 +29,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
 /** One dot per verifier slot, filled for each attestation so far. */
 function ProofStrip({ card }: { card: FixCard }) {
   const sample = card.status === 'sample'
+  const local = card.status === 'local'
   const done = Math.min(card.verifiedBy, NEEDED)
   return (
     <div className="proof" aria-label="proof status">
@@ -40,7 +41,9 @@ function ProofStrip({ card }: { card: FixCard }) {
       <span>
         {sample
           ? 'Sample data. Nobody has run this card; it was written from the local proof of concept.'
-          : card.status === 'proven'
+          : local
+            ? `Run on ${card.gnoVersion} on a development machine: the broken code reproduces the error and the fixed code passes${card.gas ? ` (${card.gas.toLocaleString('en-US')} gas)` : ''}. Not on the chain yet, so no verifier has attested it.`
+            : card.status === 'proven'
             ? `Run by ${card.verifiedBy} verifiers on ${card.gnoVersion}.`
             : `${done} of ${NEEDED} verifiers so far.`}
       </span>

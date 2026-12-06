@@ -43,7 +43,7 @@ export const SECTIONS: SectionContent[] = [
     code: 'FIX',
     title: 'Fixes that were',
     accent: 'run',
-    body: ['The live list of cards on the Gno test network, with who verified each one and on which release.'],
+    body: ['The cards, with who verified each one and on which release. Until the realm is deployed this is the starter set, run on a development machine.'],
   },
   {
     id: 'verifiers',
