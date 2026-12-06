@@ -177,28 +177,45 @@ func cmdPost(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 			return fail(fmt.Errorf("no error line in %s", *errF))
 		}
 	}
-	callArgs := []string{*title, explanation, broken, fixed, test, key, *tags, *ver}
-	if t.dry {
-		fmt.Fprintf(stdout, "%s %s\n", t.gnokey, strings.Join(gnokeyArgs(o, t, "PostCard", "", redact(callArgs)), " "))
-		return 0
-	}
-	out, err := sign(o, t, "PostCard", "", callArgs, stdin, stderr)
+	id, err := submitCard(o, t, cardPost{*title, explanation, broken, fixed, test, errText, key, *tags, *ver}, stdin, stdout, stderr)
 	if err != nil {
 		return fail(err)
 	}
+	if id != "" {
+		fmt.Fprintf(stdout, "filed under %s\ncontent hash %s\n", key, contentHash(broken, fixed, test))
+	}
+	return 0
+}
+
+// cardPost is everything PostCard takes, plus the error text for AttachError.
+type cardPost struct {
+	title, explanation, broken, fixed, test, errText, key, tags, ver string
+}
+
+// submitCard posts a card and, when there is error text, attaches it. With
+// -dry-run it prints the gnokey command and returns an empty id.
+func submitCard(o *common, t *txFlags, p cardPost, stdin io.Reader, stdout, stderr io.Writer) (string, error) {
+	callArgs := []string{p.title, p.explanation, p.broken, p.fixed, p.test, p.key, p.tags, p.ver}
+	if t.dry {
+		fmt.Fprintf(stdout, "%s %s\n", t.gnokey, strings.Join(gnokeyArgs(o, t, "PostCard", "", redact(callArgs)), " "))
+		return "", nil
+	}
+	out, err := sign(o, t, "PostCard", "", callArgs, stdin, stderr)
+	if err != nil {
+		return "", err
+	}
 	m := dataUint.FindStringSubmatch(out)
 	if m == nil {
-		return fail(fmt.Errorf("posted, but could not read the card id from:\n%s", out))
+		return "", fmt.Errorf("posted, but could not read the card id from:\n%s", out)
 	}
 	fmt.Fprintf(stdout, "posted card %s\n", m[1])
-	if errText != "" {
-		if _, err := sign(o, t, "AttachError", "", []string{m[1], errText}, stdin, stderr); err != nil {
-			return fail(fmt.Errorf("card %s is posted but attaching the error failed: %w", m[1], err))
+	if p.errText != "" {
+		if _, err := sign(o, t, "AttachError", "", []string{m[1], p.errText}, stdin, stderr); err != nil {
+			return m[1], fmt.Errorf("card %s is posted but attaching the error failed: %w", m[1], err)
 		}
 		fmt.Fprintf(stdout, "attached the error to card %s\n", m[1])
 	}
-	fmt.Fprintf(stdout, "filed under %s\ncontent hash %s\n", key, contentHash(broken, fixed, test))
-	return 0
+	return m[1], nil
 }
 
 // redact shortens long arguments for the dry-run print.

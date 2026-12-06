@@ -106,7 +106,8 @@ func Load(dir string) (Card, error) {
 	if c.Test, _, err = read("test", true); err != nil {
 		return c, err
 	}
-	if c.ErrText, c.ErrFile, err = read("error", false); err != nil {
+	// The error file may not exist yet: `cairnlight seed -capture` writes it.
+	if c.ErrText, c.ErrFile, err = read("error", false); err != nil && !os.IsNotExist(err) {
 		return c, err
 	}
 	return c, c.Validate()

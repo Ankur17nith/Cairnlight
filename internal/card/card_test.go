@@ -113,3 +113,14 @@ func TestLoadAllOrdersByName(t *testing.T) {
 		t.Fatalf("%v %v", cs, err)
 	}
 }
+
+func TestMissingErrorFileIsAllowedUntilCaptured(t *testing.T) {
+	d := goodDir(t)
+	if err := os.Remove(filepath.Join(d, "err.txt")); err != nil {
+		t.Fatal(err)
+	}
+	c, err := Load(d)
+	if err != nil || c.ErrText != "" {
+		t.Fatalf("%+v %v", c, err)
+	}
+}

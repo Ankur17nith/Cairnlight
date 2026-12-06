@@ -53,6 +53,16 @@ func (r Runner) cleanEnv(tmp string) []string {
 
 // run puts one version of the card in its own module and runs the test.
 func (r Runner) run(code, test string) (output string, ok bool, err error) {
+	// The child runs in another directory, so relative paths must be made absolute first.
+	if strings.ContainsRune(r.Gno, filepath.Separator) {
+		r.Gno, _ = filepath.Abs(r.Gno)
+	}
+	if r.Root != "" {
+		r.Root, _ = filepath.Abs(r.Root)
+	}
+	if r.Home != "" {
+		r.Home, _ = filepath.Abs(r.Home)
+	}
 	dir, err := os.MkdirTemp("", "cairnlight-verify-")
 	if err != nil {
 		return "", false, err
