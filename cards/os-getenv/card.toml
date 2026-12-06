@@ -1,0 +1,10 @@
+title = "undefined: os.Getenv"
+gno = "v1.8.0"
+tags = ["stdlib"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Realms cannot read the environment or the file system, so os.Getenv (and the rest of that API) does not exist in the Gno standard library. Take the value from an argument or from realm state instead.
+"""

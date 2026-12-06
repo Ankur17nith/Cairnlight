@@ -1,0 +1,10 @@
+title = "undefined: time.Sleep"
+gno = "v1.8.0"
+tags = ["stdlib"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A transaction cannot wait, and time.Sleep does not exist in Gno's time package. Remove it; if something has to happen later, store a block height or timestamp and check it in a later call.
+"""

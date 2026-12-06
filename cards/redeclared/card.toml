@@ -1,0 +1,10 @@
+title = "function redeclared in this block"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Two functions with the same name in one package. Rename one or merge them.
+"""

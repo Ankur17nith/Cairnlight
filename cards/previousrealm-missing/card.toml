@@ -1,0 +1,10 @@
+title = "undefined: runtime.PreviousRealm"
+gno = "v1.8.0"
+tags = ["crossing", "migration"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+runtime.PreviousRealm was removed. In a crossing function (one that takes cur realm as its first parameter) the caller is cur.Previous(), and its address is cur.Previous().Address(). The function now has to be crossing, so it gains the cur parameter and callers pass cross(cur).
+"""

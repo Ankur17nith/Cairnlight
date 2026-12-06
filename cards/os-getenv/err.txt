@@ -1,0 +1,5 @@
+main.gno:5:32: undefined: os.Getenv (code=gnoTypeCheckError)
+FAIL    . 	0.14s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

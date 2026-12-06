@@ -1,0 +1,10 @@
+title = "realm parameter must be named cur"
+gno = "v1.8.0"
+tags = ["crossing"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+The realm parameter of a crossing function has to be named cur. Any other name is rejected, even though the type is right.
+"""

@@ -1,0 +1,5 @@
+main.gno:5:36: undefined: runtime.PreviousRealm (code=gnoTypeCheckError)
+FAIL    . 	1.01s
+FAIL
+FAIL: 0 build errors, 1 test errors
+
