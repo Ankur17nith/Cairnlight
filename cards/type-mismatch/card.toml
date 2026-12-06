@@ -1,0 +1,10 @@
+title = "cannot use an untyped number as a string"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A string variable cannot be initialised from a number. Use a string value, or convert with strconv.Itoa if the number is what you meant.
+"""

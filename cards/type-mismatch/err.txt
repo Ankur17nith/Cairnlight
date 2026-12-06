@@ -1,0 +1,5 @@
+main.gno:3:19: cannot use 1 (untyped int constant) as string value in variable declaration (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

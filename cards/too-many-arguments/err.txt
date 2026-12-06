@@ -1,0 +1,7 @@
+main.gno:5:33: too many arguments in call to one
+	have (number, number)
+	want (int) (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
+
