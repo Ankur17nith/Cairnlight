@@ -1,0 +1,10 @@
+title = "division by zero"
+gno = "v1.8.0"
+tags = ["runtime", "panic"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Integer division by zero panics. Check the divisor first and decide what the caller should get back.
+"""

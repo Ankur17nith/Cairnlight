@@ -1,0 +1,7 @@
+main.gno:6:50: not enough arguments in call to banker.NewBanker
+	have (banker.BankerType)
+	want (banker.BankerType, banker.realm) (code=gnoTypeCheckError)
+FAIL    . 	0.92s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

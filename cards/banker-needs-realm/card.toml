@@ -1,0 +1,10 @@
+title = "not enough arguments in call to banker.NewBanker"
+gno = "v1.8.0"
+tags = ["banker", "migration"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+banker.NewBanker now takes the current realm as a second argument, so the function that creates the banker must itself be crossing: add cur realm as its first parameter and pass cur through.
+"""

@@ -1,0 +1,10 @@
+title = "declared and not used"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A local variable that is assigned and never read is a compile error. Use it, or assign to the blank identifier.
+"""

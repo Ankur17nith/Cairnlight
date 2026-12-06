@@ -1,0 +1,10 @@
+title = "avl.Tree takes string keys"
+gno = "v1.8.0"
+tags = ["avl"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+The avl.Tree methods (Get, Set, Has, Remove) take a string key. Passing an int is a type error; format the number into a string with a fixed width if you need numeric ordering (seqid does this).
+"""

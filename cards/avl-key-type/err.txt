@@ -1,0 +1,5 @@
+main.gno:7:15: cannot use 1 (untyped int constant) as string value in argument to t.Has (code=gnoTypeCheckError)
+FAIL    . 	0.02s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

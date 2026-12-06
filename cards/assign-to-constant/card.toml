@@ -1,0 +1,10 @@
+title = "cannot assign to a constant"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A const cannot be assigned. If the value has to change it is a var.
+"""
