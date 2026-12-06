@@ -23,6 +23,8 @@ if [ -x .tools/bin/gno ]; then
   TAIL=6 bash scripts/gno-integration.sh
   echo "== cli integration (gnodev)"
   bash scripts/cli-integration.sh 2>&1 | tail -n 4
+  echo "== every card under cards/ proves on the pinned gno"
+  go run ./cmd/cairnlight seed -dir cards -gno-bin .tools/bin/gno -gnoroot .tools/gno -gnohome .tools/gnohome | tail -n 3
 fi
 
 if [ -f web/package.json ] && [ -d web/node_modules ]; then

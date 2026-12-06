@@ -3,7 +3,7 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain gnokey gno-deps gno-integration cli-integration templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
+.PHONY: help toolchain gnokey gno-deps gno-integration cli-integration cards-check templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
@@ -45,6 +45,10 @@ gno-deps: toolchain
 # Calls made by real accounts, with coins, on an in-memory node.
 gno-integration: toolchain
 	bash scripts/gno-integration.sh
+
+# Runs every card under cards/ on the pinned gno: broken must reproduce, fixed must pass.
+cards-check: toolchain
+	go run ./cmd/cairnlight seed -dir cards -gno-bin .tools/bin/gno -gnoroot .tools/gno -gnohome .tools/gnohome
 
 # The command line against a throwaway gnodev node: post, attest, why.
 cli-integration: toolchain
