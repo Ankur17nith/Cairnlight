@@ -1,0 +1,10 @@
+title = "undefined: crossing"
+gno = "v1.8.0"
+tags = ["crossing", "migration"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+crossing() was removed. A function that crosses realms takes the realm as its first parameter, named cur.
+"""

@@ -1,4 +1,5 @@
 main.gno:6:17: undefined: runtime.OriginCaller (code=gnoTypeCheckError)
-FAIL    . 	0.91s
+FAIL    . 	0.94s
 FAIL
 FAIL: 0 build errors, 1 test errors
+

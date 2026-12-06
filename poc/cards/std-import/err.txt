@@ -1,6 +1,0 @@
-/tmp/x/m/main.gno:3:8: package std is not in std (/gnoroot-parent/.tools/gno/gnovm/stdlibs/std)
-FAIL    . 	[setup failed]
-/gnoroot-parent/.tools/gno/gnovm/stdlibs/std: open /gnoroot-parent/.tools/gno/gnovm/stdlibs/std: no such file or directory (type: *fs.PathError)
-FAIL    ./../../../gnoroot-parent/.tools/gno/gnovm/stdlibs/std 	[setup failed]
-FAIL
-FAIL: 2 build errors, 0 test errors

@@ -1,0 +1,10 @@
+title = "undefined: runtime.OriginCaller"
+gno = "v1.8.0"
+tags = ["std", "migration"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+chain/runtime has no OriginCaller. It lives in chain/runtime/unsafe, which is named that way on purpose.
+"""

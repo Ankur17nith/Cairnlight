@@ -1,0 +1,7 @@
+main.gno:3:8: package std is not in std ($GNOROOT/gnovm/stdlibs/std)
+FAIL    . 	[setup failed]
+$GNOROOT/gnovm/stdlibs/std: open $GNOROOT/gnovm/stdlibs/std: no such file or directory (type: *fs.PathError)
+FAIL    .$GNOROOT/gnovm/stdlibs/std 	[setup failed]
+FAIL
+FAIL: 2 build errors, 0 test errors
+
