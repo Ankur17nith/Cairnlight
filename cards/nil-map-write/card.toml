@@ -1,0 +1,10 @@
+title = "assignment to entry in nil map"
+gno = "v1.8.0"
+tags = ["runtime", "panic"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A map declared with var is nil, and writing to it panics. Create it with make (or a literal) before the first write.
+"""

@@ -1,0 +1,10 @@
+title = "missing return"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A function with a result has to return on every path. An empty body is not enough.
+"""

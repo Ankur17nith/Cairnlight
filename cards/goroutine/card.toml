@@ -1,0 +1,10 @@
+title = "goroutines are not permitted"
+gno = "v1.8.0"
+tags = ["language"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Gno does not allow the go statement. Call the function directly: a realm call runs to completion inside one transaction.
+"""

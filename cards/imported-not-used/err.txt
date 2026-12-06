@@ -1,0 +1,5 @@
+main.gno:3:8: "strings" imported and not used (code=gnoTypeCheckError)
+FAIL    . 	0.48s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

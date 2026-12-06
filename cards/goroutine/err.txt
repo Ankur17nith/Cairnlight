@@ -1,0 +1,5 @@
+main.gno:main.gno:8:2: goroutines are not permitted (code=gnoUnknownError)
+FAIL    . 	1.23s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

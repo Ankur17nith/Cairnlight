@@ -1,0 +1,16 @@
+panic: runtime error: uninitialized map index
+Stacktrace:
+Add<VPBlock(4,0)>()
+    gno.land/r/verify/card/main.gno:5
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/verify/card/main_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
+RunTest(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:341
+
+--- FAIL: TestAdd (0.00s)
+--- GAS:  564630
+failed: "TestAdd"
+FAIL    . 	1.12s
+FAIL

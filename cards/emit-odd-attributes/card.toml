@@ -1,0 +1,10 @@
+title = "chain.Emit needs key/value pairs"
+gno = "v1.8.0"
+tags = ["events"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+chain.Emit takes the event type followed by attribute keys and values in pairs. An odd number of attribute arguments panics. Give every key a value.
+"""

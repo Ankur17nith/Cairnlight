@@ -1,0 +1,12 @@
+panic: cannot pair attributes due to odd count
+Stacktrace:
+emit<VPBlock(3,20)>(typ<VPBlock(1,0)>,attrs<VPBlock(1,1)>)
+    gonative:chain/emit_event.gno
+ref(chain).Emit(Fired,only-a-key)
+    chain/emit_event.gno:18
+Fire<VPBlock(3,0)>()
+    gno.land/r/verify/card/main.gno:5
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/verify/card/main_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
