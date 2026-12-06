@@ -1,0 +1,329 @@
+[
+  {
+    "id": "assign-to-constant",
+    "fingerprint": "gno:typecheck:36a74435/Max",
+    "category": "typecheck",
+    "title": "cannot assign to a constant",
+    "explanation": "A const cannot be assigned. If the value has to change it is a var.",
+    "broken": "package limit\n\nconst Max = 1\n\nfunc Raise() { Max = 2 }\n",
+    "fixed": "package limit\n\nvar Max = 1\n\nfunc Raise() { Max = 2 }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351419
+  },
+  {
+    "id": "avl-key-type",
+    "fingerprint": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has",
+    "category": "typecheck",
+    "title": "avl.Tree takes string keys",
+    "explanation": "The avl.Tree methods (Get, Set, Has, Remove) take a string key. Passing an int is a type error; format the number into a string with a fixed width if you need numeric ordering (seqid does this).",
+    "broken": "package idx\n\nimport \"gno.land/p/nt/avl/v0\"\n\nfunc Has() bool {\n\tvar t avl.Tree\n\treturn t.Has(1)\n}\n",
+    "fixed": "package idx\n\nimport \"gno.land/p/nt/avl/v0\"\n\nfunc Has() bool {\n\tvar t avl.Tree\n\treturn t.Has(\"1\")\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "avl"
+    ],
+    "gas": 355379
+  },
+  {
+    "id": "banker-needs-realm",
+    "fingerprint": "gno:tool:e9d2f36b/not enough | banker.NewBanker",
+    "category": "tool",
+    "title": "not enough arguments in call to banker.NewBanker",
+    "explanation": "banker.NewBanker now takes the current realm as a second argument, so the function that creates the banker must itself be crossing: add cur realm as its first parameter and pass cur through.",
+    "broken": "package vault\n\nimport \"chain/banker\"\n\nfunc Send() {\n\tb := banker.NewBanker(banker.BankerTypeRealmSend)\n\t_ = b\n}\n",
+    "fixed": "package vault\n\nimport \"chain/banker\"\n\nfunc Send(cur realm) {\n\tb := banker.NewBanker(banker.BankerTypeRealmSend, cur)\n\t_ = b\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "banker",
+      "migration"
+    ],
+    "gas": 373603
+  },
+  {
+    "id": "crossing",
+    "fingerprint": "gno:typecheck:1ba61c8e/crossing",
+    "category": "typecheck",
+    "title": "undefined: crossing",
+    "explanation": "crossing() was removed. A function that crosses realms takes the realm as its first parameter, named cur.",
+    "broken": "package tipjar\n\nvar total int\n\nfunc Tip() {\n\tcrossing()\n\ttotal++\n}\n",
+    "fixed": "package tipjar\n\nvar total int\n\nfunc Tip(cur realm) {\n\ttotal++\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "crossing",
+      "migration"
+    ],
+    "gas": 356042
+  },
+  {
+    "id": "declared-not-used",
+    "fingerprint": "gno:typecheck:8603f54c/sum",
+    "category": "typecheck",
+    "title": "declared and not used",
+    "explanation": "A local variable that is assigned and never read is a compile error. Use it, or assign to the blank identifier.",
+    "broken": "package calc\n\nfunc Add(a, b int) int {\n\tsum := a + b\n\treturn a\n}\n",
+    "fixed": "package calc\n\nfunc Add(a, b int) int {\n\treturn a + b\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351318
+  },
+  {
+    "id": "divide-by-zero",
+    "fingerprint": "gno:panic:3f099de7",
+    "category": "panic",
+    "title": "division by zero",
+    "explanation": "Integer division by zero panics. Check the divisor first and decide what the caller should get back.",
+    "broken": "package mathx\n\nfunc Div(a, b int) int { return a / b }\n",
+    "fixed": "package mathx\n\nfunc Div(a, b int) int {\n\tif b == 0 {\n\t\treturn 0\n\t}\n\treturn a / b\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "runtime",
+      "panic"
+    ],
+    "gas": 354920
+  },
+  {
+    "id": "emit-odd-attributes",
+    "fingerprint": "gno:panic:090fc758",
+    "category": "panic",
+    "title": "chain.Emit needs key/value pairs",
+    "explanation": "chain.Emit takes the event type followed by attribute keys and values in pairs. An odd number of attribute arguments panics. Give every key a value.",
+    "broken": "package ev\n\nimport \"chain\"\n\nfunc Fire() { chain.Emit(\"Fired\", \"only-a-key\") }\n",
+    "fixed": "package ev\n\nimport \"chain\"\n\nfunc Fire() { chain.Emit(\"Fired\", \"key\", \"value\") }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "events"
+    ],
+    "gas": 354140
+  },
+  {
+    "id": "goroutine",
+    "fingerprint": "gno:unknown:a0109473",
+    "category": "unknown",
+    "title": "goroutines are not permitted",
+    "explanation": "Gno does not allow the go statement. Call the function directly: a realm call runs to completion inside one transaction.",
+    "broken": "package jobs\n\nvar done bool\n\nfunc work() { done = true }\n\nfunc Start() {\n\tgo work()\n}\n",
+    "fixed": "package jobs\n\nvar done bool\n\nfunc work() { done = true }\n\nfunc Start() {\n\twork()\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "language"
+    ],
+    "gas": 352262
+  },
+  {
+    "id": "imported-not-used",
+    "fingerprint": "gno:typecheck:c802055e",
+    "category": "typecheck",
+    "title": "imported and not used",
+    "explanation": "An import that nothing uses is a compile error. Delete the import.",
+    "broken": "package greet\n\nimport \"strings\"\n\nfunc Hello() string { return \"hello\" }\n",
+    "fixed": "package greet\n\nfunc Hello() string { return \"hello\" }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 350848
+  },
+  {
+    "id": "missing-return",
+    "fingerprint": "gno:typecheck:7bfefcc4",
+    "category": "typecheck",
+    "title": "missing return",
+    "explanation": "A function with a result has to return on every path. An empty body is not enough.",
+    "broken": "package count\n\nfunc Value() int {}\n",
+    "fixed": "package count\n\nfunc Value() int { return 1 }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 350843
+  },
+  {
+    "id": "nil-map-write",
+    "fingerprint": "gno:panic:1d43a896",
+    "category": "panic",
+    "title": "assignment to entry in nil map",
+    "explanation": "A map declared with var is nil, and writing to it panics. Create it with make (or a literal) before the first write.",
+    "broken": "package reg\n\nfunc Add() int {\n\tvar m map[string]int\n\tm[\"a\"] = 1\n\treturn len(m)\n}\n",
+    "fixed": "package reg\n\nfunc Add() int {\n\tm := make(map[string]int)\n\tm[\"a\"] = 1\n\treturn len(m)\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "runtime",
+      "panic"
+    ],
+    "gas": 357849
+  },
+  {
+    "id": "origincaller",
+    "fingerprint": "gno:typecheck:1ba61c8e/runtime.OriginCaller",
+    "category": "typecheck",
+    "title": "undefined: runtime.OriginCaller",
+    "explanation": "chain/runtime has no OriginCaller. It lives in chain/runtime/unsafe, which is named that way on purpose.",
+    "broken": "package who\n\nimport \"chain/runtime\"\n\nfunc Who() string {\n\treturn runtime.OriginCaller().String()\n}\n",
+    "fixed": "package who\n\nimport \"chain/runtime/unsafe\"\n\nfunc Who() string {\n\treturn unsafe.OriginCaller().String()\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "std",
+      "migration"
+    ],
+    "gas": 355905
+  },
+  {
+    "id": "os-getenv",
+    "fingerprint": "gno:typecheck:1ba61c8e/os.Getenv",
+    "category": "typecheck",
+    "title": "undefined: os.Getenv",
+    "explanation": "Realms cannot read the environment or the file system, so os.Getenv (and the rest of that API) does not exist in the Gno standard library. Take the value from an argument or from realm state instead.",
+    "broken": "package env\n\nimport \"os\"\n\nfunc Home() string { return os.Getenv(\"HOME\") }\n",
+    "fixed": "package env\n\nfunc Home(home string) string { return home }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "stdlib"
+    ],
+    "gas": 350960
+  },
+  {
+    "id": "previousrealm-missing",
+    "fingerprint": "gno:typecheck:1ba61c8e/runtime.PreviousRealm",
+    "category": "typecheck",
+    "title": "undefined: runtime.PreviousRealm",
+    "explanation": "runtime.PreviousRealm was removed. In a crossing function (one that takes cur realm as its first parameter) the caller is cur.Previous(), and its address is cur.Previous().Address(). The function now has to be crossing, so it gains the cur parameter and callers pass cross(cur).",
+    "broken": "package who\n\nimport \"chain/runtime\"\n\nfunc Who() string { return runtime.PreviousRealm().Address().String() }\n",
+    "fixed": "package who\n\nfunc Who(cur realm) string { return cur.Previous().Address().String() }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "crossing",
+      "migration"
+    ],
+    "gas": 366306
+  },
+  {
+    "id": "realm-param-name",
+    "fingerprint": "gno:preprocess:d386067e",
+    "category": "preprocess",
+    "title": "realm parameter must be named cur",
+    "explanation": "The realm parameter of a crossing function has to be named cur. Any other name is rejected, even though the type is right.",
+    "broken": "package tipjar\n\nvar total int\n\nfunc Tip(c realm) {\n\ttotal++\n}\n",
+    "fixed": "package tipjar\n\nvar total int\n\nfunc Tip(cur realm) {\n\ttotal++\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "crossing"
+    ],
+    "gas": 356042
+  },
+  {
+    "id": "redeclared",
+    "fingerprint": "gno:tool:84d526e0/F",
+    "category": "tool",
+    "title": "function redeclared in this block",
+    "explanation": "Two functions with the same name in one package. Rename one or merge them.",
+    "broken": "package dup\n\nfunc F() int { return 1 }\nfunc F() int { return 2 }\n",
+    "fixed": "package dup\n\nfunc F() int { return 1 }\nfunc G() int { return 2 }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 350747
+  },
+  {
+    "id": "std-import",
+    "fingerprint": "gno:tool:a01b1091/std | \u003cstdlibs\u003e/std",
+    "category": "tool",
+    "title": "package std is not in std",
+    "explanation": "std was split into chain, chain/runtime, chain/runtime/unsafe and chain/banker. The caller comes from the realm value passed to a crossing function: cur.Previous().Address(). The original caller is unsafe.OriginCaller().",
+    "broken": "package tipjar\n\nimport \"std\"\n\nvar owner std.Address\nvar total int\n\nfunc init() { owner = std.GetOrigCaller() }\n\nfunc Tip() {\n\tcrossing()\n\tcaller := std.PrevRealm().Addr()\n\t_ = caller\n\ttotal++\n}\n\nfunc Render(_ string) string { return \"tips\" }\n",
+    "fixed": "package tipjar\n\nimport \"chain/runtime/unsafe\"\n\nvar owner address\nvar total int\n\nfunc init() { owner = unsafe.OriginCaller() }\n\nfunc Tip(cur realm) {\n\tcaller := cur.Previous().Address()\n\t_ = caller\n\ttotal++\n}\n\nfunc Render(_ string) string { return \"tips\" }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "std",
+      "migration"
+    ],
+    "gas": 364134
+  },
+  {
+    "id": "time-sleep",
+    "fingerprint": "gno:typecheck:1ba61c8e/time.Sleep",
+    "category": "typecheck",
+    "title": "undefined: time.Sleep",
+    "explanation": "A transaction cannot wait, and time.Sleep does not exist in Gno's time package. Remove it; if something has to happen later, store a block height or timestamp and check it in a later call.",
+    "broken": "package nap\n\nimport \"time\"\n\nfunc Nap() { time.Sleep(time.Second) }\n",
+    "fixed": "package nap\n\nvar naps int\n\nfunc Nap() { naps++ }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "stdlib"
+    ],
+    "gas": 350574
+  },
+  {
+    "id": "too-many-arguments",
+    "fingerprint": "gno:tool:e9d2f36b/too many | one",
+    "category": "tool",
+    "title": "too many arguments in call",
+    "explanation": "The call passes more arguments than the function declares. Remove the extra argument, or add a parameter if the function was meant to take it.",
+    "broken": "package args\n\nfunc one(a int) int { return a }\n\nfunc Call() int { return one(1, 2) }\n",
+    "fixed": "package args\n\nfunc one(a int) int { return a }\n\nfunc Call() int { return one(1) }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351662
+  },
+  {
+    "id": "type-mismatch",
+    "fingerprint": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | variable declaration",
+    "category": "typecheck",
+    "title": "cannot use an untyped number as a string",
+    "explanation": "A string variable cannot be initialised from a number. Use a string value, or convert with strconv.Itoa if the number is what you meant.",
+    "broken": "package label\n\nvar Name string = 1\n\nfunc Get() string { return Name }\n",
+    "fixed": "package label\n\nvar Name string = \"one\"\n\nfunc Get() string { return Name }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 350810
+  }
+]

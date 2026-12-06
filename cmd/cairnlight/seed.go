@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -74,6 +75,7 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	home := fs.String("gnohome", os.Getenv("GNOHOME"), "GNOHOME dependency cache")
 	timeout := fs.Duration("timeout", 60*time.Second, "limit for each run")
 	gasCap := fs.Int64("gas-cap", 50_000_000, "fixed code fails above this much gas")
+	export := fs.String("export", "", "after every card proves, write them as JSON to this file (the site's seed data)")
 	capture := fs.Bool("capture", false, "write each card's err.txt from a real run of its broken code, then stop")
 	wait := fs.Duration("retry-wait", 5*time.Minute, "when the realm's per-account post limit is hit, wait this long and retry (0 stops instead)")
 	retries := fs.Int("retries", 4, "how many times to wait out the post limit before giving up")
@@ -119,6 +121,7 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 
 	bad := 0
+	var exported []exportCard
 	for _, c := range cards {
 		if c.ErrText == "" {
 			fmt.Fprintf(stdout, "FAIL %-28s no err.txt: run `cairnlight seed -capture %s` first\n", c.Slug, c.Slug)
@@ -132,6 +135,9 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 			bad++
 		case res.Reproduces && res.Passes:
 			fmt.Fprintf(stdout, "ok   %-28s %-45s gas %d\n", c.Slug, res.BrokenKey, res.Gas)
+			fp := errfp.First(c.ErrText)
+			exported = append(exported, exportCard{ID: c.Slug, Fingerprint: fp.Key(), Category: fp.Category, Title: c.Title,
+				Explanation: c.Explanation, Broken: c.Broken, Fixed: c.Fixed, Status: "local", GnoVersion: c.Gno, Tags: c.Tags, Gas: res.Gas})
 		default:
 			fmt.Fprintf(stdout, "FAIL %-28s %s\n", c.Slug, strings.Join(res.Notes, "; "))
 			bad++
@@ -142,6 +148,16 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 1
 	}
 	fmt.Fprintf(stdout, "%d cards prove on this gno\n", len(cards))
+	if *export != "" {
+		b, err := json.MarshalIndent(exported, "", "  ")
+		if err != nil {
+			return fail(err)
+		}
+		if err := os.WriteFile(*export, append(b, '\n'), 0o644); err != nil {
+			return fail(err)
+		}
+		fmt.Fprintf(stdout, "wrote %s\n", *export)
+	}
 	if !*post {
 		return 0
 	}
@@ -184,4 +200,20 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	fmt.Fprintf(stdout, "posted %d, skipped %d\n", posted, skipped)
 	return 0
+}
+
+// exportCard is the shape the site reads (web/src/chain/types.ts FixCard).
+type exportCard struct {
+	ID          string   `json:"id"`
+	Fingerprint string   `json:"fingerprint"`
+	Category    string   `json:"category"`
+	Title       string   `json:"title"`
+	Explanation string   `json:"explanation"`
+	Broken      string   `json:"broken"`
+	Fixed       string   `json:"fixed"`
+	Status      string   `json:"status"`
+	GnoVersion  string   `json:"gnoVersion"`
+	VerifiedBy  int      `json:"verifiedBy"`
+	Tags        []string `json:"tags"`
+	Gas         int64    `json:"gas"`
 }
