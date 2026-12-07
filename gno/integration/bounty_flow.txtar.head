@@ -1,0 +1,95 @@
+# A bounty is locked by two accounts, and pays out by itself when a card for
+# its fingerprint is proven. The unit tests cannot do this: inside them the
+# caller is never an account, so FundBounty's direct-call check and the coin
+# handling only run here. Expiry refunds (200000 blocks) are covered by the unit
+# tests, since a local node cannot skip that far.
+#
+# Run it with scripts/gno-integration.sh. That script appends the realm and
+# errfp sources below as txtar files, because loadpkg reads them from $WORK.
+
+loadpkg gno.land/p/nt/avl/v0
+loadpkg gno.land/p/nt/seqid/v0
+loadpkg gno.land/p/nt/mux/v0
+loadpkg gno.land/p/nt/markdown/sanitize/v0
+loadpkg gno.land/p/cairnlight/errfp/v0 $WORK/errfp
+loadpkg gno.land/r/cairnlight/cairnlight/v0 $WORK/realm
+
+adduser author
+adduser va
+adduser vb
+adduser funder
+adduser late
+
+gnoland start
+
+## Money must come with the call, and only ugnot, at least the minimum.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'gno:typecheck:1ba61c8e/crossing' -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stderr 'send ugnot'
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'gno:typecheck:1ba61c8e/crossing' -send 999999ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stderr 'at least'
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'nope' -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stderr 'start with gno:'
+
+## A script run by an account is not a direct call.
+! gnokey maketx run -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test -send 1000000ugnot funder $WORK/attack/main.gno
+stderr 'directly from an account'
+
+## Two people lock money on the same fingerprint.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'gno:typecheck:1ba61c8e/crossing' -send 4000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stdout OK!
+stdout '1 uint64'
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'gno:typecheck:1ba61c8e/crossing' -send 2000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stdout OK!
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.GetBounty(\"gno:typecheck:1ba61c8e/crossing\")"
+stdout '6000000'
+gnokey query vm/qrender --data 'gno.land/r/cairnlight/cairnlight/v0:bounties'
+stdout '6'
+
+## Nobody can pull it out before a card is proven: a refund is refused.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func RefundBounty -args 1 -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stderr 'not expired'
+
+## The card is posted and proven by two verifiers. Nobody releases the bounty.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func PostCard -args 'std moved' -args 'split' -args 'old' -args 'new' -args 'func TestX(t *testing.T) {}' -args 'gno:typecheck:1ba61c8e/crossing' -args 'std' -args 'v1.8.0' -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stdout OK!
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stdout OK!
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Attest -args 1 -args '@HASH@' -args 'v1.8.0' -args true -args true -args 1000 -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test vb
+stdout OK!
+gnokey query vm/qeval --data 'gno.land/r/cairnlight/cairnlight/v0.IsProven(1)'
+stdout 'true'
+
+## Half goes to the author, half is split between the verifiers, on top of their stakes.
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.Claimable(address(\"$author_user_addr\"))"
+stdout '3000000'
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.Claimable(address(\"$va_user_addr\"))"
+stdout '2500000'
+gnokey query vm/qeval --data "gno.land/r/cairnlight/cairnlight/v0.Claimable(address(\"$vb_user_addr\"))"
+stdout '2500000'
+
+## The funders cannot get it back, and nothing is left open.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func RefundBounty -args 1 -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test funder
+stderr 'was paid'
+gnokey query vm/qrender --data 'gno.land/r/cairnlight/cairnlight/v0:bounties'
+stdout 'No open bounties'
+
+## A fingerprint that is already solved takes no bounty.
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func FundBounty -args 'gno:typecheck:1ba61c8e/crossing' -send 1000000ugnot -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test late
+stderr 'already answers'
+
+## Withdrawing pays out exactly once.
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Withdraw -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stdout '3000000 int64'
+! gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Withdraw -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test author
+stderr 'nothing to withdraw'
+gnokey maketx call -pkgpath gno.land/r/cairnlight/cairnlight/v0 -func Withdraw -gas-fee 1000000ugnot -gas-wanted 50000000 -chainid=tendermint_test va
+stdout '2500000 int64'
+
+-- attack/main.gno --
+package main
+
+import cl "gno.land/r/cairnlight/cairnlight/v0"
+
+func main(cur realm) {
+	cl.FundBounty(cross(cur), "gno:typecheck:1ba61c8e/crossing")
+}
