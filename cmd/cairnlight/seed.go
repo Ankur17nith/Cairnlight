@@ -56,6 +56,10 @@ func captureError(r Runner, c card.Card) (string, error) {
 		if len(keep) == 0 && errfp.Primary(l) == "" {
 			continue
 		}
+		// A Go stack trace names the machine's own files; the error is above it.
+		if strings.HasPrefix(l, "go stacktrace:") {
+			break
+		}
 		if size+len(l)+1 > card.MaxErrText {
 			break
 		}
@@ -76,6 +80,7 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	timeout := fs.Duration("timeout", 60*time.Second, "limit for each run")
 	gasCap := fs.Int64("gas-cap", 50_000_000, "fixed code fails above this much gas")
 	export := fs.String("export", "", "after every card proves, write them as JSON to this file (the site's seed data)")
+	release := fs.String("release", "v1.8.0", "the release your gno binary is; a card with fixed-in is expected to show no error from that release on")
 	capture := fs.Bool("capture", false, "write each card's err.txt from a real run of its broken code, then stop")
 	wait := fs.Duration("retry-wait", 5*time.Minute, "when the realm's per-account post limit is hit, wait this long and retry (0 stops instead)")
 	retries := fs.Int("retries", 4, "how many times to wait out the post limit before giving up")
@@ -129,17 +134,20 @@ func cmdSeed(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 			continue
 		}
 		res, err := r.Verify(toCard(c))
+		want := expected(c, *release)
 		switch {
 		case err != nil:
 			fmt.Fprintf(stdout, "FAIL %-28s %v\n", c.Slug, err)
 			bad++
-		case res.Reproduces && res.Passes:
+		case verdictOf(res) == want && want == VerdictGone:
+			fmt.Fprintf(stdout, "ok   %-28s %-45s gas %d\n", c.Slug, "error gone on "+*release+" (fixed-in "+c.FixedIn+")", res.Gas)
+		case verdictOf(res) == want:
 			fmt.Fprintf(stdout, "ok   %-28s %-45s gas %d\n", c.Slug, res.BrokenKey, res.Gas)
 			fp := errfp.First(c.ErrText)
 			exported = append(exported, exportCard{ID: c.Slug, Fingerprint: fp.Key(), Category: fp.Category, Title: c.Title,
 				Explanation: c.Explanation, Broken: c.Broken, Fixed: c.Fixed, Status: "local", GnoVersion: c.Gno, Tags: c.Tags, Gas: res.Gas})
 		default:
-			fmt.Fprintf(stdout, "FAIL %-28s %s\n", c.Slug, strings.Join(res.Notes, "; "))
+			fmt.Fprintf(stdout, "FAIL %-28s expected %s on %s, got %s: %s\n", c.Slug, want, *release, verdictOf(res), strings.Join(res.Notes, "; "))
 			bad++
 		}
 	}

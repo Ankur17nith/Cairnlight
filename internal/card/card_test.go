@@ -124,3 +124,19 @@ func TestMissingErrorFileIsAllowedUntilCaptured(t *testing.T) {
 		t.Fatalf("%+v %v", c, err)
 	}
 }
+
+func TestFixedInAndVersions(t *testing.T) {
+	if CompareVersions("v1.7.1", "v1.8.0") != -1 || CompareVersions("v1.10.0", "v1.9.9") != 1 || CompareVersions("v1.8.0", "v1.8.0") != 0 {
+		t.Fatal("version order")
+	}
+	d := goodDir(t)
+	write(t, d, "card.toml", "title = \"d\"\ngno = \"v1.7.1\"\nfixed-in = \"v1.8.0\"\nbroken = \"broken.gno\"\nfixed = \"fixed.gno\"\ntest = \"test.gno\"\n")
+	c, err := Load(d)
+	if err != nil || c.FixedIn != "v1.8.0" {
+		t.Fatalf("%+v %v", c, err)
+	}
+	write(t, d, "card.toml", "title = \"d\"\ngno = \"v1.8.0\"\nfixed-in = \"v1.7.1\"\nbroken = \"broken.gno\"\nfixed = \"fixed.gno\"\ntest = \"test.gno\"\n")
+	if _, err := Load(d); err == nil {
+		t.Fatal("fixed-in before gno must be refused")
+	}
+}

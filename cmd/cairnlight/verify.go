@@ -19,12 +19,13 @@ import (
 
 // Result is what a verification run found.
 type Result struct {
-	Reproduces  bool   // the broken code fails and its error is one the card is filed under
-	Passes      bool   // the fixed code passes the card's test
-	Gas         int64  // gas the test reported on the fixed code
-	BrokenKey   string // errfp key of the first error the broken code printed
-	BrokenError string // that error, normalized
-	Notes       []string
+	BrokenFailed bool   // the broken code did not pass its test
+	Reproduces   bool   // the broken code fails and its error is one the card is filed under
+	Passes       bool   // the fixed code passes the card's test
+	Gas          int64  // gas the test reported on the fixed code
+	BrokenKey    string // errfp key of the first error the broken code printed
+	BrokenError  string // that error, normalized
+	Notes        []string
 }
 
 // Runner runs `gno test` in a throwaway module and reports what it printed.
@@ -132,6 +133,7 @@ func (r Runner) Verify(c Card) (Result, error) {
 	if ok {
 		res.Notes = append(res.Notes, "the broken code passed its test, so it does not show the error")
 	} else {
+		res.BrokenFailed = true
 		fp := errfp.First(out)
 		res.BrokenKey, res.BrokenError = fp.Key(), fp.Line
 		switch {

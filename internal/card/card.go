@@ -22,7 +22,7 @@ const (
 var (
 	versionRe = regexp.MustCompile(`^v\d+\.\d+\.\d+$`)
 	tagRe     = regexp.MustCompile(`^[a-z0-9][a-z0-9-]*$`)
-	known     = map[string]bool{"title": true, "gno": true, "tags": true, "explanation": true, "broken": true, "fixed": true, "test": true, "error": true}
+	known     = map[string]bool{"title": true, "gno": true, "tags": true, "explanation": true, "broken": true, "fixed": true, "test": true, "error": true, "fixed-in": true}
 )
 
 // Card is one card read from a directory.
@@ -31,6 +31,7 @@ type Card struct {
 	Slug        string // directory name
 	Title       string
 	Gno         string // the Gno release it was written and checked on
+	FixedIn     string // optional: the release where the error stopped happening, so the card is for older releases
 	Tags        []string
 	Explanation string
 	Broken      string
@@ -74,6 +75,9 @@ func Load(dir string) (Card, error) {
 		return c, err
 	}
 	if c.Gno, err = str("gno", true); err != nil {
+		return c, err
+	}
+	if c.FixedIn, err = str("fixed-in", false); err != nil {
 		return c, err
 	}
 	if c.Explanation, err = str("explanation", false); err != nil {
@@ -123,6 +127,10 @@ func (c Card) Validate() error {
 		return bad("explanation is %d bytes; the limit is %d", len(c.Explanation), MaxExplanation)
 	case !versionRe.MatchString(c.Gno):
 		return bad("gno %q is not a version like v1.8.0", c.Gno)
+	case c.FixedIn != "" && !versionRe.MatchString(c.FixedIn):
+		return bad("fixed-in %q is not a version like v1.8.0", c.FixedIn)
+	case c.FixedIn != "" && CompareVersions(c.FixedIn, c.Gno) <= 0:
+		return bad("fixed-in %s must be later than gno %s", c.FixedIn, c.Gno)
 	case c.Broken == c.Fixed:
 		return bad("broken and fixed are identical")
 	case len(c.Tags) > MaxTags:
@@ -167,4 +175,35 @@ func LoadAll(root string) ([]Card, error) {
 		out = append(out, c)
 	}
 	return out, nil
+}
+
+// CompareVersions orders two release tags like v1.7.1 and v1.8.0. It returns
+// -1, 0 or 1; a tag that does not parse sorts before one that does.
+func CompareVersions(a, b string) int {
+	pa, pb := parseVersion(a), parseVersion(b)
+	for i := range pa {
+		if pa[i] != pb[i] {
+			if pa[i] < pb[i] {
+				return -1
+			}
+			return 1
+		}
+	}
+	return 0
+}
+
+func parseVersion(v string) [3]int {
+	var out [3]int
+	parts := strings.SplitN(strings.TrimPrefix(v, "v"), ".", 3)
+	for i := 0; i < len(parts) && i < 3; i++ {
+		n := 0
+		for _, c := range parts[i] {
+			if c < '0' || c > '9' {
+				break
+			}
+			n = n*10 + int(c-'0')
+		}
+		out[i] = n
+	}
+	return out
 }

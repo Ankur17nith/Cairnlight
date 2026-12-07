@@ -3,7 +3,7 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: help toolchain gnokey gno-deps gno-integration cli-integration cards-check templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
+.PHONY: matrix toolchain-old help toolchain gnokey gno-deps gno-integration cli-integration cards-check templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
@@ -45,6 +45,21 @@ gno-deps: toolchain
 # Calls made by real accounts, with coins, on an in-memory node.
 gno-integration: toolchain
 	bash scripts/gno-integration.sh
+
+# A second, older gno for the drift matrix (v1.7.1), built next to the pinned one.
+OLD_GNO_VERSION ?= v1.7.1
+toolchain-old:
+	test -x $(TOOLS)/$(OLD_GNO_VERSION)/gno/gno || { mkdir -p $(TOOLS)/$(OLD_GNO_VERSION)/gnohome && \
+	  test -d $(TOOLS)/$(OLD_GNO_VERSION)/gno || GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch $(OLD_GNO_VERSION) \
+	    https://github.com/gnolang/gno $(TOOLS)/$(OLD_GNO_VERSION)/gno; \
+	  cd $(TOOLS)/$(OLD_GNO_VERSION)/gno && go build -o gno ./gnovm/cmd/gno; }
+
+# Runs every card on both releases and writes the result the site reads.
+matrix: toolchain toolchain-old
+	go run ./cmd/cairnlight matrix \
+	  -release $(OLD_GNO_VERSION)=$(TOOLS)/$(OLD_GNO_VERSION)/gno/gno:$(TOOLS)/$(OLD_GNO_VERSION)/gno:$(TOOLS)/$(OLD_GNO_VERSION)/gnohome \
+	  -release $(GNO_VERSION)=$(TOOLS)/bin/gno:$(TOOLS)/gno:$(TOOLS)/gnohome \
+	  -out web/src/data/matrix.json
 
 # Runs every card under cards/ on the pinned gno: broken must reproduce, fixed must pass.
 cards-check: toolchain
