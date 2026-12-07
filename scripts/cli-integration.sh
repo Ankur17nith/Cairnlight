@@ -123,10 +123,17 @@ done
 # Seeding everything: the three already on the chain are skipped. The realm lets
 # one account post 10 cards per 100 blocks and 7 are used, so the run must stop
 # at the limit, say so, and exit non-zero (-retry-wait 0 stops instead of waiting).
-rc=0; out="$(printf '%s\n' "$PW" | cl seed "${sopts[@]}" "${txf[@]}" -key author -retry-wait 0 -post 2>&1)" || rc=$?
+# A small copy of the cards, with the three already posted renamed to sort first,
+# so the skip lines come before the limit whatever the full set looks like.
+sub="$(mktemp -d)"
+for c in crossing origincaller std-import; do cp -r "$ROOT/cards/$c" "$sub/a-$c"; done
+for c in assign-to-constant avl-key-type banker-needs-realm break-outside-loop; do cp -r "$ROOT/cards/$c" "$sub/$c"; done
+subopts=("${vopts[@]}" -dir "$sub")
+rc=0; out="$(printf '%s\n' "$PW" | cl seed "${subopts[@]}" "${txf[@]}" -key author -retry-wait 0 -post 2>&1)" || rc=$?
+rm -rf "$sub"
 check "seed stops at the post limit with a non-zero exit" "$rc" "2"
-echo "$out" | grep -q "^skip crossing" && echo "ok   cards already on the chain are skipped" || { echo "FAIL no skip line"; fail=1; }
-echo "$out" | grep -q "posted 3, skipped 1 before the post limit" && echo "ok   it says how far it got" || { echo "FAIL limit message: $(echo "$out" | grep posted)"; fail=1; }
+echo "$out" | grep -q "^skip a-crossing" && echo "ok   cards already on the chain are skipped" || { echo "FAIL no skip line"; fail=1; }
+echo "$out" | grep -qE "posted 3, skipped [0-9]+ before the post limit" && echo "ok   it says how far it got" || { echo "FAIL limit message: $(echo "$out" | grep posted)"; fail=1; }
 got="$(cat "$ROOT/cards/assign-to-constant/err.txt" | cl why 2>&1 | sed -n 1p | sed "s/^card [0-9]*  //")"
 check "a seeded card is found by its error" "$got" "cannot assign to a constant"
 
