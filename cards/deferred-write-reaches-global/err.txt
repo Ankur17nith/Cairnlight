@@ -1,0 +1,8 @@
+the deferred write reached the global
+--- FAIL: TestGlobal (0.00s)
+--- GAS:  466397
+failed: "TestGlobal"
+FAIL    . 	1.02s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

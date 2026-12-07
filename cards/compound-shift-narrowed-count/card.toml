@@ -1,0 +1,11 @@
+title = "a compound shift used the wide count instead of the narrowed one"
+gno = "v1.7.1"
+fixed-in = "v1.8.0"
+tags = ["runtime", "vm-bug"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+On v1.7.1, `a <<= n` where n came from a narrowing conversion such as uint8(wide) shifted by the wide value. v1.8.0 shifts by the converted value. On v1.7.1, write the shift out as a = a << n.
+"""

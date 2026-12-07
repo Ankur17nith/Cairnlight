@@ -1,0 +1,8 @@
+the closure did not see the write
+--- FAIL: TestSeen (0.00s)
+--- GAS:  466711
+failed: "TestSeen"
+FAIL    . 	1.03s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

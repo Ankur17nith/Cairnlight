@@ -1,0 +1,11 @@
+title = "a deferred write to a named result changed the global"
+gno = "v1.7.1"
+fixed-in = "v1.8.0"
+tags = ["runtime", "vm-bug"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+On v1.7.1, returning a package variable from a function with a named result and a deferred closure that writes to the result also wrote to the package variable: the return did not copy it. v1.8.0 copies. If you must support v1.7.1, copy into a local first.
+"""

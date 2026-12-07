@@ -1,0 +1,11 @@
+title = "a pointer to a named result pointed at a discarded copy"
+gno = "v1.7.1"
+fixed-in = "v1.8.0"
+tags = ["runtime", "vm-bug"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+On v1.7.1, taking a pointer or closure over a named result and then writing `return r` left them pointing at a copy that was thrown away, so later writes through the pointer were not seen. v1.8.0 keeps the slot. A workaround for v1.7.1 is to return a separate variable.
+"""

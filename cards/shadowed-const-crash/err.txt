@@ -1,0 +1,1 @@
+panic: interface conversion: gnolang.Value is nil, not gnolang.BigintValue

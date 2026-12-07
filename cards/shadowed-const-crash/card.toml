@@ -1,0 +1,11 @@
+title = "defining a local from the constant it shadows crashed"
+gno = "v1.7.1"
+fixed-in = "v1.8.0"
+tags = ["runtime", "vm-bug"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+On v1.7.1, `limit := limit * 2` inside a function, where limit is also a package constant, panicked in the VM with an interface conversion error. v1.8.0 reads the constant. On v1.7.1, use a different name for the local.
+"""

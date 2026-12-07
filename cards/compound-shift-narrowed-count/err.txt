@@ -1,0 +1,8 @@
+wrong shift
+--- FAIL: TestShifted (0.00s)
+--- GAS:  464169
+failed: "TestShifted"
+FAIL    . 	1.02s
+FAIL
+FAIL: 0 build errors, 1 test errors
+
