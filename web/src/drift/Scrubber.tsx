@@ -1,9 +1,10 @@
 import { useId, useState } from 'react'
-import { changeOf, DRIFT_FIXTURE, summarize, type Change } from './data'
+import { changeOf, DRIFT, gasShift, summarize, type Change } from './data'
 
 const LABEL: Record<Change, string> = {
-  stopped: 'stopped working',
-  started: 'works now',
+  gone: 'bug is gone',
+  stopped: 'fix stopped working',
+  changed: 'different error',
   new: 'first run',
   same: 'unchanged',
 }
@@ -14,20 +15,21 @@ const LABEL: Record<Change, string> = {
  * card shows what changed against the older one.
  */
 export function Scrubber() {
-  const data = DRIFT_FIXTURE
+  const data = DRIFT
   const [from, to] = data.versions
   const [pos, setPos] = useState(0)
   const id = useId()
   const atNew = pos === 1
   const s = summarize(data.cards, from, to)
+  const shift = gasShift(data.cards, from, to)
 
   return (
     <div className="drift">
-      {data.source === 'fixtures' && (
-        <p className="cards-note">
-          Example data. These verdicts were not measured: the two releases have not been run against real cards yet.
-        </p>
-      )}
+      <p className="cards-note">
+        {data.source === 'matrix'
+          ? `Measured with make matrix on a development machine: ${data.cards.length} cards run on ${from} and ${to}. Not read from a chain.`
+          : 'Read from the realm.'}
+      </p>
       <div className="drift-bar">
         <label htmlFor={id} className="drift-label">
           Gno release
@@ -47,13 +49,13 @@ export function Scrubber() {
       </div>
       <p className="drift-summary" role="status" aria-live="polite">
         {atNew
-          ? `${s.stopped} stopped working, ${s.started} work now, ${s.new} first run, ${s.same} unchanged.`
+          ? `${s.gone} bugs gone, ${s.stopped} fixes stopped working, ${s.changed} now fail differently, ${s.same} unchanged.${shift === null ? '' : ` The fixed code costs ${shift >= 0 ? '+' : ''}${shift} gas on ${to}.`}`
           : `Showing each card as it ran on ${from}.`}
       </p>
       <ul className="drift-list">
         {data.cards.map((c) => {
           const change = changeOf(c, from, to)
-          const verdict = c.runs[atNew ? to : from] ?? 'untested'
+          const verdict = c.runs[atNew ? to : from]?.verdict ?? 'untested'
           return (
             <li key={c.id} className={`drift-row v-${verdict}${atNew ? ` c-${change}` : ''}`}>
               <span className="drift-title">{c.title}</span>

@@ -201,12 +201,32 @@ button { font: inherit; color: inherit; }
 .drift-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--card); }
 .drift-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px; transition: background 0.3s var(--ease); }
 .drift-row + .drift-row { border-top: 1px solid var(--line); }
-.drift-tag { font-family: var(--font-pixel); font-size: 13px; color: var(--muted); }
+.drift-tag { font-family: var(--font-pixel); font-size: 13px; color: var(--muted); white-space: nowrap; }
 .drift-row.v-proven .drift-tag { color: var(--proven); }
-.drift-row.v-broken .drift-tag { color: var(--danger); }
+.drift-row.v-stopped .drift-tag,
+.drift-row.v-changed .drift-tag,
+.drift-row.v-invalid .drift-tag { color: var(--danger); }
 .drift-row.c-stopped { background: color-mix(in srgb, var(--danger) 12%, transparent); }
-.drift-row.c-started { background: color-mix(in srgb, var(--proven) 12%, transparent); }
+.drift-row.c-gone { background: color-mix(in srgb, var(--proven) 12%, transparent); }
+.drift-row.c-changed { background: color-mix(in srgb, var(--danger) 8%, transparent); }
 @media (prefers-reduced-motion: reduce) { .drift-row { transition: none; } }
+
+/* verifier avatars and leaderboard */
+.avatar { flex: none; color: var(--ink); }
+.avatar.tone-accent { color: var(--accent); }
+.avatar.tone-proven { color: var(--proven); }
+.avatar circle { fill: currentColor; }
+.avatar .eye { transform-box: fill-box; transform-origin: center; animation: blink var(--blink-every, 5s) var(--blink-delay, 2s) infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@media (prefers-reduced-motion: reduce) { .avatar .eye { animation: none; } }
+.board-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--card); }
+.board-row { display: flex; align-items: center; gap: 16px; padding: 12px 18px; }
+.board-row + .board-row { border-top: 1px solid var(--line); }
+.board-rank { font-family: var(--font-pixel); width: 2ch; color: var(--muted); }
+.board-addr { font-size: 14px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-rep { font-family: var(--font-pixel); font-size: 15px; text-align: right; }
+.board-sub { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+@media (max-width: 520px) { .board-row { gap: 10px; padding: 10px 12px; } }
 
 /* footer */
 .footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 13px; }

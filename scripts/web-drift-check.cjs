@@ -19,18 +19,19 @@ const seed = () => sessionStorage.setItem('cl-intro', '1');
   await p.goto(url + '#drift', { waitUntil: 'networkidle' });
   await p.waitForTimeout(700);
 
-  check('the scrubber says its data is an example', /not measured/.test(await p.locator('.drift .cards-note').innerText()));
+  check('the scrubber says where its data came from', /make matrix.*Not read from a chain/.test(await p.locator('.drift .cards-note').innerText()));
   check('it starts on the older release', /v1\.7\.1/.test(await p.locator('.drift-summary').innerText()));
 
   await p.locator('.drift-bar input').focus();
   await p.keyboard.press('ArrowRight');
   check('ArrowRight moves to the newer release', (await p.locator('.drift-bar input').inputValue()) === '1');
   const sum = await p.locator('.drift-summary').innerText();
-  check('the summary counts what changed', /1 stopped working, 1 work now, 1 first run, 1 unchanged/.test(sum), sum);
-  check('a stopped card is marked', (await p.locator('.drift-row.c-stopped').count()) === 1);
+  check('the summary counts the real flips', /4 bugs gone, 0 fixes stopped working, 0 now fail differently, \d+ unchanged/.test(sum), sum);
+  check('the gas shift is stated', /\+28 gas on v1\.8\.0/.test(sum), sum);
+  check('four rows are marked gone', (await p.locator('.drift-row.c-gone').count()) === 4);
   check('the slider reads out the comparison', (await p.getAttribute('.drift-bar input', 'aria-valuetext')).includes('compared with v1.7.1'));
   await p.keyboard.press('Home');
-  check('Home goes back', (await p.locator('.drift-bar input').inputValue()) === '0' && (await p.locator('.drift-row.c-stopped').count()) === 0);
+  check('Home goes back', (await p.locator('.drift-bar input').inputValue()) === '0' && (await p.locator('.drift-row.c-gone').count()) === 0);
 
   await p.goto(url + '#proof', { waitUntil: 'networkidle' });
   await p.waitForTimeout(3200);
