@@ -45,9 +45,9 @@ cairnlight seed -post -key <name>  # post the ones that are not on the chain yet
 
 `make gate` runs `seed` over all of `cards/` on the pinned gno, so a card that stops proving fails the gate. That is the only continuous check at the moment: there is no CI job for it on GitHub, because that would need a gno build there and I have not set that up.
 
-## The twenty cards
+## The cards
 
-Run on gno v1.8.0 on 2026-12-06. Gas is what `gno test` reported for the fixed code.
+Run on gno v1.8.0 on 2026-12-06 (the first twenty; the fifteen added on 2026-12-07 are in `cards/` and in the matrix below). Gas is what `gno test` reported for the fixed code.
 
 | Card | Title | Class | Gas |
 |---|---|---|---|
@@ -74,7 +74,18 @@ Run on gno v1.8.0 on 2026-12-06. Gas is what `gno test` reported for the fixed c
 
 Eleven are type-check errors, four are classed as tool errors (the `std` import, two argument-count errors and a redeclaration), three are run-time panics, one is a preprocess error and one is the goroutine card, whose message errfp files as unknown.
 
+## Two releases: `fixed-in` and `matrix`
+
+`cairnlight matrix -release v1.7.1=<bin>:<root>:<home> -release v1.8.0=...` (`make matrix`, after `make toolchain-old`) runs every card on each release and writes `web/src/data/matrix.json`. A run's verdict is one of: `proven` (broken reproduces its error, fixed passes), `gone` (broken now passes too), `stopped` (fixed fails or goes over the gas cap), `changed` (broken fails with a different error), `invalid`.
+
+A card may say `fixed-in = "v1.8.0"`. It is then expected to be `gone` from that release on, and `seed` treats `gone` there as correct, not as a failure.
+
+Measured on 2026-12-07, v1.7.1 against v1.8.0, 35 cards (about 1m56s): 4 changed verdict, all proven to gone. The other 31 are identical. That is less than it sounds: the 31 are mostly type-checker errors, and v1.7.1 and v1.8.0 use the same Go type checker, so they could not differ. The 4 that flipped are run-time bugs in the VM that I wrote cards for on v1.7.1 and that v1.8.0 fixes (`deferred-write-reaches-global`, `named-result-pointer-stale`, `shadowed-const-crash`, `compound-shift-narrowed-count`). The fixed code costs 28 more gas on v1.8.0 for every card. The site's drift scrubber shows exactly this file. The four gone cards are not in the site's card list, since there is no bug to fix on the pinned release.
+
 ## Known limits
+
+- The matrix is run on a developer machine and the realm stores whatever the admin posts (`PostRuns`), so drift is a report from one party, not something verifiers attest. Verifiers' attestations remain the trust anchor for "proven".
+- Two releases is a thin test of drift. I have not found a pair where type-checker messages differ.
 
 - These are not "real breakages from users". I wrote each broken file to produce one specific error and checked the output; some mirror what I hit porting the proof of concept (`std`, `crossing`, `OriginCaller`, `PreviousRealm`, the banker), others are ordinary compile errors that anyone new to Gno meets. The plan's list also names MaxSend and the package-name rule; those are not in yet because I could not reproduce them as a single-file card, and I would rather leave them out than invent them.
 - A card is one package file plus one test file, run as `gno.land/r/verify/card`. Errors that depend on the module path or a second file cannot be a card yet.

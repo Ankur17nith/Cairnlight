@@ -34,6 +34,10 @@ but not that it is right.
 | `Vote(cur, card, up)` | yes | anyone but the card's author | one vote each, rate limited |
 | `Accept(cur, question, card)` | yes | the asker | card linked, nothing accepted yet |
 | `SetTargetVersion(cur, version)` | yes | the admin only | version format |
+| `FundBounty(cur, fingerprint)` | yes, takes the attached ugnot | any account, called directly | ugnot only, at least 1,000,000, valid fingerprint, no proven card on it yet, at most 50 funders, rate limited |
+| `RefundBounty(cur, bountyID)` | yes (credits, `Withdraw` sends) | a funder | expired (200,000 blocks after the first contribution), caller has money in it, not paid |
+| `PostRuns(cur, release, rows)` | yes | the admin only | release name, at most 50 `cardID:verdict:gas` rows, all checked before any is written |
+| `GetBounty`, `BountyShare`, `OpenBounties`, `GetRun`, `Releases`, `Drift` | no | anyone | return copies |
 | `GetAttestation`, `AttestationIDsFor`, `Claimable`, `Reputation`, `IsProven`, `TargetVersion` | no | anyone | |
 | `GetCard`, `GetQuestion` | no | anyone | return copies |
 | `CardIDsFor/ByTag/ByAuthor`, `QuestionIDsFor/ByNorm/ByTag/ByAuthor` | no | anyone | limit clamped to 1..100, scan capped at 500 entries |
@@ -52,6 +56,8 @@ but not that it is right.
 | `search?q=` | a fingerprint (`gno:...`), a tag, or a pasted error |
 | `u/<address>` | reputation, cards and questions of one account |
 | `unanswered` | questions with no linked card, paged |
+| `bounties` | open proof-bounties; a fingerprint's `err/` page also shows its bounty |
+| `drift/<a>..<b>` | cards whose verdict differs between two releases, with gas; names are checked before use |
 
 A pasted error is normalized on-chain exactly as `Ask` does it (paths, line
 numbers, addresses and durations removed) and looked up against the cards whose
@@ -127,6 +133,16 @@ script-run attempt is refused in `gno/integration/proof_flow.txtar.head`.
 - **Pull payments.** The verdict path moves no coins, so a recipient that fails
   cannot block a verdict. `Withdraw` zeroes the balance first.
 
+## Proof-bounties
+
+Anyone locks GNOT on an exact fingerprint with `FundBounty`; others can top it up. When a card listing that fingerprint becomes proven, `settle` calls `releaseBounties` in the same transaction: half of the pot (plus the indivisible remainder) goes to the card's author and the rest is split equally between the verifiers who proved it. Nobody triggers it and there is no admin path to the money.
+
+- Payments are pulls. Release and refund only add to `claimable`; `Withdraw` sends. `held` counts bounty money from the moment it is locked, and a test checks that pending stakes, claimable balances and open bounties always add up to `held`.
+- The bounty is marked paid before anyone is credited, so a second proof cannot pay it again, and a later bounty cannot be opened on a fingerprint that already has a proven card.
+- It expires 200,000 blocks after the first contribution. A top-up does not move the expiry, because otherwise a dust top-up could keep money locked forever. After expiry nothing is released; each funder takes back their own part with `RefundBounty`, and when the last part is out a new bounty can start.
+- Dust: contributions under 1,000,000 ugnot are refused, and a bounty has at most 50 funders so it stays cheap to refund.
+- It matches the fingerprint string exactly. A bounty on `gno:typecheck:1ba61c8e/crossing` is not released by a card filed under the class alone.
+
 ## Measured
 
 From `gno test -v` on v1.8.0, which counts VM gas. These are the VM's numbers, not
@@ -148,6 +164,7 @@ checks, which I have not been able to measure without a funded key.
   and the conservation check. I broke the code five ways (no self check, no hash
   check, no slashing, no `held` accounting, no replay check) and each break made
   at least one test fail.
+- `gno/integration/bounty_flow.txtar.head`: two accounts lock money on one fingerprint, a script-run attempt and bad amounts are refused, a refund before expiry is refused, two verifiers prove the card, the author and verifiers are credited 3,000,000 and 2,500,000 ugnot each, a paid bounty cannot be refunded, a solved fingerprint takes no new bounty and `Withdraw` pays once.
 - `gno/integration/proof_flow.txtar.head`, run by `scripts/gno-integration.sh` on
   an in-memory gno.land node from the pinned checkout: a real account posts a
   card, is refused without a stake, as the author and with a wrong hash, two
@@ -156,6 +173,10 @@ checks, which I have not been able to measure without a funded key.
   refuses the second time. Removing the `IsUserCall` guard makes it fail.
 
 ## Known limits
+
+- Bounties do not stop a funder from also writing the card and running the verifiers from other accounts, which only moves their own money around. It is not theft, but it means a bounty is only as meaningful as the verifiers are independent (see the collusion note below).
+- Expiry refunds are covered by unit tests only. The local node cannot skip 200,000 blocks, so the account-level script checks funding, release, the refusal to refund a paid bounty and `Withdraw`, not the expiry path.
+- `PostRuns` is centralized: the admin posts what `cairnlight matrix` measured. The realm cannot check it.
 
 - Pasting an error finds a card only when its normalized text is identical. The
   normalizer keeps identifiers, so `declared and not used: total` and

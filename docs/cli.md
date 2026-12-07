@@ -50,6 +50,10 @@ What the "sandbox" is, and is not: each run gets its own temp directory (removed
 
 Measured locally on 2026-12-05 with the three proof-of-concept cards in `poc/cards/` (v1.8.0): all three reproduce their error and pass; the fixed versions used 364,134, 356,042 and 355,905 gas; `gno test` reported 1 to 2 seconds per run.
 
+## matrix
+
+`cairnlight matrix -release TAG=gnobin:gnoroot:gnohome ...` (repeat the flag, at least two) runs every card under `-dir` (default `cards/`) on each release and prints the verdicts, then the cards whose verdict differs. `-out file.json` writes the data the site's scrubber reads. `-timeout` and `-gas-cap` apply to each run. `make toolchain-old` builds v1.7.1 and `make matrix` does the rest. Runs go one after another: building and testing gno uses a lot of memory.
+
 ## How it is tested
 
 - `go test ./cmd/cairnlight`: a fake node answering `abci_query`, ranking, exit codes, dry-run and the size limits.
