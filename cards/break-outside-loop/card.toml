@@ -1,0 +1,10 @@
+title = "break is not in a loop, switch, or select"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+break only works inside a for, switch or select. To leave a function early, return.
+"""

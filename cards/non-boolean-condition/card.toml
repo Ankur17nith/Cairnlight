@@ -1,0 +1,10 @@
+title = "non-boolean condition in if statement"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Go has no truthy numbers: an if condition has to be a bool. Compare explicitly.
+"""

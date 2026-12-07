@@ -1,0 +1,5 @@
+main.gno:5:3: break not in for, switch, or select statement (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

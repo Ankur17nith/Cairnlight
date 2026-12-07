@@ -1,0 +1,10 @@
+title = "unknown field in struct literal"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+The struct has no field with that name. Check the spelling against the type, or add the field.
+"""

@@ -1,0 +1,16 @@
+panic: runtime error: slice bounds out of range [0:9] with capacity 3
+Stacktrace:
+Head<VPBlock(4,0)>(9)
+    gno.land/r/verify/card/main.gno:5
+fn<VPBlock(1,1)>(t<~VPBlock(1,0)>)
+    gno.land/r/verify/card/main_test.gno:6
+tRunner<VPBlock(3,89)>(t<VPBlock(1,5)>,test<VPBlock(1,3)>.F,verbose<VPBlock(1,1)>)
+    testing/testing.gno:450
+RunTest(,true,false,(const-type testing.InternalTest)<len=3>)
+    testing/testing.gno:341
+
+--- FAIL: TestHead (0.00s)
+--- GAS:  565785
+failed: "TestHead"
+FAIL    . 	1.05s
+FAIL

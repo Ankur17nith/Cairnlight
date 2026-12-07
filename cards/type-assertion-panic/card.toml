@@ -1,0 +1,10 @@
+title = "interface conversion panic"
+gno = "v1.8.0"
+tags = ["runtime", "panic"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A type assertion without the comma-ok form panics when the dynamic type is different. Use v, ok := x.(T) and handle the false case.
+"""

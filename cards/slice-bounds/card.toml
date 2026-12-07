@@ -1,0 +1,10 @@
+title = "slice bounds out of range"
+gno = "v1.8.0"
+tags = ["runtime", "panic"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Slicing past the length panics. Clamp the upper bound to len first.
+"""
