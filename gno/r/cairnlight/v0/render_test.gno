@@ -180,3 +180,22 @@ func TestUserPage(t *testing.T) {
 	contains(t, page, "Reputation: 0")
 	contains(t, page, "by up1")
 }
+
+func TestGnotFormatting(t *testing.T) {
+	for n, want := range map[int64]string{0: "0 GNOT", 1_000_000: "1 GNOT", 1_500_000: "1.5 GNOT", 1_000_001: "1.000001 GNOT", 12_050_000: "12.05 GNOT"} {
+		if got := gnot(n); got != want {
+			t.Errorf("gnot(%d) = %q, want %q", n, got, want)
+		}
+	}
+}
+
+func TestBountiesPageAndFingerprintLine(t *testing.T) {
+	fp := bountyFP("render") + "<b>x" // a hostile subject must not reach the page raw
+	fundBounty(user("rb1"), fp, 1_500_000)
+	if got := Render("bounties"); !strings.Contains(got, "1.5 GNOT") || strings.Contains(got, "<b>x") {
+		t.Fatalf("bounties page:\n%s", got)
+	}
+	if got := errPage(fp, 1); !strings.Contains(got, "**Bounty:** 1.5 GNOT") || strings.Contains(got, "<b>x") {
+		t.Fatalf("fingerprint page:\n%s", got)
+	}
+}

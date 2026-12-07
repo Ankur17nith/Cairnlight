@@ -15,6 +15,7 @@ import (
 //	search?q=         a pasted error, an errfp key or a tag
 //	u/<address>       one account's reputation, cards and questions
 //	unanswered        questions with no linked card
+//	bounties          open proof-bounties
 //
 // The path is attacker-controlled. Nothing from it is written to the page
 // except through the sanitizers in render_util.gno, and ids are parsed to
@@ -37,6 +38,7 @@ func Render(path string) string {
 	r.HandleFunc("unanswered", func(w *mux.ResponseWriter, req *mux.Request) {
 		w.Write(unansweredPage(pageOf(req.Query.Get("page"))))
 	})
+	r.HandleFunc("bounties", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(bountiesPage()) })
 	r.SetNotFoundHandler(func(w *mux.ResponseWriter, _ *mux.Request) {
 		w.Write("# Not found\n\nNothing lives at that address. " + link("Back to the front page", "") + "\n")
 	})
@@ -190,7 +192,7 @@ func errPage(fp string, page int) string {
 	if fp == "" || len(fp) > maxFingerprintLen {
 		return "# Not found\n\n" + link("Back to the front page", "") + "\n"
 	}
-	out := "# " + inline(fp) + "\n\n"
+	out := "# " + inline(fp) + "\n\n" + bountyLine(fp)
 	ids := CardIDsFor(fp, maxListLimit)
 	out += "## Fixes\n\n"
 	if len(ids) == 0 {
