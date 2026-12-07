@@ -221,8 +221,9 @@ func TestNothingIsCreatedOrLost(t *testing.T) {
 		sum += v.(int64)
 		return false
 	})
+	sum += lockedInBounties()
 	if sum != held {
-		t.Fatalf("pending + claimable = %d, held = %d", sum, held)
+		t.Fatalf("pending + claimable + bounties = %d, held = %d", sum, held)
 	}
 }
 

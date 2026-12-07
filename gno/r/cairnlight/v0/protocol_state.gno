@@ -19,7 +19,7 @@ var (
 	rates      = avl.NewTree() // "<address>/<kind>" -> *rateState
 
 	// held is every ugnot the realm has taken in as stake and not yet sent back:
-	// pending stakes plus claimable balances. The realm's bank balance must
+	// pending stakes, bounty money and claimable balances. The realm's bank balance must
 	// never be lower.
 	held int64
 

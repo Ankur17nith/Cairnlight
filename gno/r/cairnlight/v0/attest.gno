@@ -145,6 +145,7 @@ func settle(card *Card) {
 		addRep(card.Author, 1)
 		provenCount++
 		chain.Emit("CardProven", "id", itoa(int(card.ID)), "version", targetVersion)
+		releaseBounties(card, winners)
 	} else {
 		chain.Emit("CardDisputed", "id", itoa(int(card.ID)), "version", targetVersion)
 	}
