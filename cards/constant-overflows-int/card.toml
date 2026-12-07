@@ -1,0 +1,10 @@
+title = "constant overflows int"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+An untyped constant that does not fit the type it is assigned to is a compile error. 1 << 70 does not fit an int; use a type that can hold it, or keep the value in a smaller range.
+"""

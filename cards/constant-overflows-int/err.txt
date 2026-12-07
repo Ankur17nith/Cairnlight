@@ -1,0 +1,5 @@
+main.gno:4:22: cannot use 1 << 70 (untyped int constant 1180591620717411303424) as int value in variable declaration (overflows) (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

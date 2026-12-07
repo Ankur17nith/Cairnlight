@@ -1,0 +1,10 @@
+title = "defer discards result of len"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+A deferred call to len or cap has nowhere to put its result and is refused, as in Go. Drop the defer, or wrap the call in a function literal if the call itself matters.
+"""

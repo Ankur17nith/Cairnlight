@@ -1,0 +1,5 @@
+main.gno:13:17: cannot range over each (value of type func(yield func(int) bool)): requires go1.23 or later (code=gnoTypeCheckError)
+FAIL    . 	0.00s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

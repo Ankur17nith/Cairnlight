@@ -1,0 +1,5 @@
+main.gno:7:11: t.size undefined (type avl.Tree has no field or method size, but does have method Size) (code=gnoTypeCheckError)
+FAIL    . 	0.03s
+FAIL
+FAIL: 0 build errors, 1 test errors
+

@@ -1,0 +1,10 @@
+title = "cannot range over a function: requires go1.23"
+gno = "v1.8.0"
+tags = ["language", "compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Range over a function (iterators) is a Go 1.23 feature and the Gno type checker rejects it. Call the iterator with an explicit callback instead.
+"""

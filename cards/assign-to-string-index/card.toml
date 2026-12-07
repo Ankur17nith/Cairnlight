@@ -1,0 +1,10 @@
+title = "cannot assign to a string index"
+gno = "v1.8.0"
+tags = ["compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Strings are immutable. Convert to a byte slice, change it, and convert back.
+"""

@@ -1,0 +1,10 @@
+title = "cannot refer to unexported field"
+gno = "v1.8.0"
+tags = ["avl", "compiler"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+Fields of avl.Tree are unexported, so another package cannot read them. Use the methods (Size, Get, Iterate) instead of reaching into the struct.
+"""
