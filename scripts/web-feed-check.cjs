@@ -30,30 +30,27 @@ const seed = () => sessionStorage.setItem('cl-intro', '1');
   check('after loading the skeleton is gone', (await p.locator('.skel').count()) === 0);
   check('the list says its cards are not on the chain', /not on the chain yet/.test(await p.locator('.cards > .cards-note').innerText()));
 
-  check('20 cards are counted', /20 of 20 cards/.test(await p.locator('.feed-count').innerText()));
+  check('31 cards are counted', /31 of 31 cards/.test(await p.locator('.feed-count').innerText()));
   check('six cards on the first page', (await p.locator('.card-row').count()) === 6);
   const delays = await p.$$eval('.card-item.arrive', (els) => els.map((e) => getComputedStyle(e).animationDelay));
   check('rows arrive one after another', delays.length === 6 && delays[0] === '0s' && delays[5] !== '0s', delays.join(','));
 
   await p.click('.pager button:has-text("next")');
-  check('next goes to page 2', /page 2 of 4/.test(await p.locator('.pager').innerText()));
-  await p.click('.pager button:has-text("next")');
-  await p.click('.pager button:has-text("next")');
-  check('the last page has what is left', (await p.locator('.card-row').count()) === 2 && (await p.locator('.pager button:has-text("next")').isDisabled()));
-  await p.click('.pager button:has-text("previous")');
-  await p.click('.pager button:has-text("previous")');
-  await p.click('.pager button:has-text("previous")');
+  check('next goes to page 2', /page 2 of 6/.test(await p.locator('.pager').innerText()));
+  for (let i = 0; i < 4; i++) await p.click('.pager button:has-text("next")');
+  check('the last page has what is left', (await p.locator('.card-row').count()) === 1 && (await p.locator('.pager button:has-text("next")').isDisabled()));
+  for (let i = 0; i < 5; i++) await p.click('.pager button:has-text("previous")');
   check('previous is disabled on page 1', await p.locator('.pager button:has-text("previous")').isDisabled());
 
   await p.fill('.feed-search input', 'panic');
-  check('search narrows by tag', /3 of 20 cards/.test(await p.locator('.feed-count').innerText()), await p.locator('.feed-count').innerText());
+  check('search narrows by tag', /5 of 31 cards/.test(await p.locator('.feed-count').innerText()), await p.locator('.feed-count').innerText());
   check('and drops the pager when one page is enough', (await p.locator('.pager').count()) === 0);
   await p.fill('.feed-search input', 'crossing realm');
   check('every word has to match', (await p.locator('.card-row').count()) >= 1);
   await p.fill('.feed-search input', 'zzzzqq');
   check('no match says so', (await p.locator('text=No card matches').count()) === 1);
   await p.fill('.feed-search input', '');
-  check('clearing the search brings everything back', /20 of 20/.test(await p.locator('.feed-count').innerText()));
+  check('clearing the search brings everything back', /31 of 31/.test(await p.locator('.feed-count').innerText()));
 
   await p.locator('.card-row').first().focus();
   await p.keyboard.press('Enter');
