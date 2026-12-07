@@ -16,6 +16,22 @@
     "gas": 351419
   },
   {
+    "id": "assign-to-string-index",
+    "fingerprint": "gno:typecheck:36a74435/s[\u003cn\u003e]",
+    "category": "typecheck",
+    "title": "cannot assign to a string index",
+    "explanation": "Strings are immutable. Convert to a byte slice, change it, and convert back.",
+    "broken": "package str\n\nfunc Up() string {\n\ts := \"abc\"\n\ts[0] = 'A'\n\treturn s\n}\n",
+    "fixed": "package str\n\nfunc Up() string {\n\tb := []byte(\"abc\")\n\tb[0] = 'A'\n\treturn string(b)\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 353068
+  },
+  {
     "id": "avl-key-type",
     "fingerprint": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has",
     "category": "typecheck",
@@ -49,6 +65,38 @@
     "gas": 373603
   },
   {
+    "id": "break-outside-loop",
+    "fingerprint": "gno:typecheck:61ab5c16",
+    "category": "typecheck",
+    "title": "break is not in a loop, switch, or select",
+    "explanation": "break only works inside a for, switch or select. To leave a function early, return.",
+    "broken": "package ctl\n\nfunc Stop(n int) int {\n\tif n \u003e 1 {\n\t\tbreak\n\t}\n\treturn n\n}\n",
+    "fixed": "package ctl\n\nfunc Stop(n int) int {\n\tif n \u003e 1 {\n\t\treturn 1\n\t}\n\treturn n\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351540
+  },
+  {
+    "id": "constant-overflows-int",
+    "fingerprint": "gno:typecheck:62290a8a/\u003cn\u003e \u003c\u003c \u003cn\u003e (untyped int constant \u003cn\u003e) | int | variable declaration (overflows)",
+    "category": "typecheck",
+    "title": "constant overflows int",
+    "explanation": "An untyped constant that does not fit the type it is assigned to is a compile error. 1 \u003c\u003c 70 does not fit an int; use a type that can hold it, or keep the value in a smaller range.",
+    "broken": "package big\n\nfunc Value() interface{} {\n\tvar i interface{} = 1 \u003c\u003c 70\n\treturn i\n}\n",
+    "fixed": "package big\n\nfunc Value() interface{} {\n\tvar i interface{} = 1 \u003c\u003c 60\n\treturn i\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351846
+  },
+  {
     "id": "crossing",
     "fingerprint": "gno:typecheck:1ba61c8e/crossing",
     "category": "typecheck",
@@ -80,6 +128,22 @@
       "compiler"
     ],
     "gas": 351318
+  },
+  {
+    "id": "defer-discards-result",
+    "fingerprint": "gno:typecheck:621a29d7/len(s) (value of type int)",
+    "category": "typecheck",
+    "title": "defer discards result of len",
+    "explanation": "A deferred call to len or cap has nowhere to put its result and is refused, as in Go. Drop the defer, or wrap the call in a function literal if the call itself matters.",
+    "broken": "package dfr\n\nfunc Run() int {\n\ts := []int{1, 2}\n\tdefer len(s)\n\treturn len(s)\n}\n",
+    "fixed": "package dfr\n\nfunc Run() int {\n\ts := []int{1, 2}\n\treturn len(s)\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 354744
   },
   {
     "id": "divide-by-zero",
@@ -147,6 +211,22 @@
     "gas": 350848
   },
   {
+    "id": "init-with-arguments",
+    "fingerprint": "gno:preprocess:cc41a264/init.1\u003cVPBlock(\u003cn\u003e,\u003cn\u003e)\u003e",
+    "category": "preprocess",
+    "title": "func init must have no arguments",
+    "explanation": "init takes no arguments and returns nothing. In a realm, the deployer is recorded from the call that creates the package, read inside init with cur-based or origin-based calls, not passed in.",
+    "broken": "package boot\n\nvar ready bool\n\nfunc init(x int) { ready = true }\n",
+    "fixed": "package boot\n\nvar ready bool\n\nfunc init() { ready = true }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "language"
+    ],
+    "gas": 350056
+  },
+  {
     "id": "missing-return",
     "fingerprint": "gno:typecheck:7bfefcc4",
     "category": "typecheck",
@@ -178,6 +258,22 @@
       "panic"
     ],
     "gas": 357849
+  },
+  {
+    "id": "non-boolean-condition",
+    "fingerprint": "gno:typecheck:ec1811a0",
+    "category": "typecheck",
+    "title": "non-boolean condition in if statement",
+    "explanation": "Go has no truthy numbers: an if condition has to be a bool. Compare explicitly.",
+    "broken": "package cond\n\nfunc Pick(n int) string {\n\tif n {\n\t\treturn \"yes\"\n\t}\n\treturn \"no\"\n}\n",
+    "fixed": "package cond\n\nfunc Pick(n int) string {\n\tif n != 0 {\n\t\treturn \"yes\"\n\t}\n\treturn \"no\"\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351554
   },
   {
     "id": "origincaller",
@@ -230,6 +326,23 @@
     "gas": 366306
   },
   {
+    "id": "range-over-func",
+    "fingerprint": "gno:typecheck:f4b6bfa3/each (value of type func(yield func(int) bool)) | requires go1.23 or later",
+    "category": "typecheck",
+    "title": "cannot range over a function: requires go1.23",
+    "explanation": "Range over a function (iterators) is a Go 1.23 feature and the Gno type checker rejects it. Call the iterator with an explicit callback instead.",
+    "broken": "package seq\n\nfunc each(yield func(int) bool) {\n\tfor i := 0; i \u003c 3; i++ {\n\t\tif !yield(i) {\n\t\t\treturn\n\t\t}\n\t}\n}\n\nfunc Sum() int {\n\tn := 0\n\tfor v := range each {\n\t\tn += v\n\t}\n\treturn n\n}\n",
+    "fixed": "package seq\n\nfunc each(yield func(int) bool) {\n\tfor i := 0; i \u003c 3; i++ {\n\t\tif !yield(i) {\n\t\t\treturn\n\t\t}\n\t}\n}\n\nfunc Sum() int {\n\tn := 0\n\teach(func(v int) bool {\n\t\tn += v\n\t\treturn true\n\t})\n\treturn n\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "language",
+      "compiler"
+    ],
+    "gas": 361050
+  },
+  {
     "id": "realm-param-name",
     "fingerprint": "gno:preprocess:d386067e",
     "category": "preprocess",
@@ -260,6 +373,23 @@
       "compiler"
     ],
     "gas": 350747
+  },
+  {
+    "id": "slice-bounds",
+    "fingerprint": "gno:panic:116ae55d",
+    "category": "panic",
+    "title": "slice bounds out of range",
+    "explanation": "Slicing past the length panics. Clamp the upper bound to len first.",
+    "broken": "package sl\n\nfunc Head(n int) []int {\n\ts := []int{1, 2, 3}\n\treturn s[:n]\n}\n",
+    "fixed": "package sl\n\nfunc Head(n int) []int {\n\ts := []int{1, 2, 3}\n\tif n \u003e len(s) {\n\t\tn = len(s)\n\t}\n\treturn s[:n]\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "runtime",
+      "panic"
+    ],
+    "gas": 362220
   },
   {
     "id": "std-import",
@@ -311,6 +441,23 @@
     "gas": 351662
   },
   {
+    "id": "type-assertion-panic",
+    "fingerprint": "gno:panic:3cae6fcc/int | string",
+    "category": "panic",
+    "title": "interface conversion panic",
+    "explanation": "A type assertion without the comma-ok form panics when the dynamic type is different. Use v, ok := x.(T) and handle the false case.",
+    "broken": "package asrt\n\nfunc Text() string {\n\tvar i interface{} = 1\n\treturn i.(string)\n}\n",
+    "fixed": "package asrt\n\nfunc Text() string {\n\tvar i interface{} = 1\n\ts, ok := i.(string)\n\tif !ok {\n\t\treturn \"\"\n\t}\n\treturn s\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "runtime",
+      "panic"
+    ],
+    "gas": 353001
+  },
+  {
     "id": "type-mismatch",
     "fingerprint": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | variable declaration",
     "category": "typecheck",
@@ -325,5 +472,38 @@
       "compiler"
     ],
     "gas": 350810
+  },
+  {
+    "id": "unexported-field",
+    "fingerprint": "gno:typecheck:947dd396/t | size | type avl.Tree has no field or method size, but does have method Size",
+    "category": "typecheck",
+    "title": "cannot refer to unexported field",
+    "explanation": "Fields of avl.Tree are unexported, so another package cannot read them. Use the methods (Size, Get, Iterate) instead of reaching into the struct.",
+    "broken": "package idx\n\nimport \"gno.land/p/nt/avl/v0\"\n\nfunc Count() int {\n\tvar t avl.Tree\n\treturn t.size\n}\n",
+    "fixed": "package idx\n\nimport \"gno.land/p/nt/avl/v0\"\n\nfunc Count() int {\n\tvar t avl.Tree\n\treturn t.Size()\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "avl",
+      "compiler"
+    ],
+    "gas": 355338
+  },
+  {
+    "id": "unknown-struct-field",
+    "fingerprint": "gno:typecheck:94fd15a0/Y | P",
+    "category": "typecheck",
+    "title": "unknown field in struct literal",
+    "explanation": "The struct has no field with that name. Check the spelling against the type, or add the field.",
+    "broken": "package pt\n\ntype P struct{ X int }\n\nfunc New() P { return P{Y: 1} }\n",
+    "fixed": "package pt\n\ntype P struct{ X int }\n\nfunc New() P { return P{X: 1} }\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "compiler"
+    ],
+    "gas": 351590
   }
 ]

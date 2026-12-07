@@ -1,0 +1,599 @@
+{
+  "releases": [
+    "v1.7.1",
+    "v1.8.0"
+  ],
+  "cards": [
+    {
+      "id": "assign-to-constant",
+      "title": "cannot assign to a constant",
+      "key": "gno:typecheck:36a74435/Max",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351391,
+          "brokenKey": "gno:typecheck:36a74435/Max"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351419,
+          "brokenKey": "gno:typecheck:36a74435/Max"
+        }
+      }
+    },
+    {
+      "id": "assign-to-string-index",
+      "title": "cannot assign to a string index",
+      "key": "gno:typecheck:36a74435/s[\u003cn\u003e]",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 353040,
+          "brokenKey": "gno:typecheck:36a74435/s[\u003cn\u003e]"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 353068,
+          "brokenKey": "gno:typecheck:36a74435/s[\u003cn\u003e]"
+        }
+      }
+    },
+    {
+      "id": "avl-key-type",
+      "title": "avl.Tree takes string keys",
+      "key": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 355351,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 355379,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has"
+        }
+      }
+    },
+    {
+      "id": "banker-needs-realm",
+      "title": "not enough arguments in call to banker.NewBanker",
+      "key": "gno:tool:e9d2f36b/not enough | banker.NewBanker",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 373595,
+          "brokenKey": "gno:tool:e9d2f36b/not enough | banker.NewBanker"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 373603,
+          "brokenKey": "gno:tool:e9d2f36b/not enough | banker.NewBanker"
+        }
+      }
+    },
+    {
+      "id": "break-outside-loop",
+      "title": "break is not in a loop, switch, or select",
+      "key": "gno:typecheck:61ab5c16",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351512,
+          "brokenKey": "gno:typecheck:61ab5c16"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351540,
+          "brokenKey": "gno:typecheck:61ab5c16"
+        }
+      }
+    },
+    {
+      "id": "compound-shift-narrowed-count",
+      "title": "a compound shift used the wide count instead of the narrowed one",
+      "key": "gno:tool:u95049bb",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 353530,
+          "brokenKey": "gno:tool:u95049bb"
+        },
+        "v1.8.0": {
+          "verdict": "gone",
+          "gas": 353558
+        }
+      }
+    },
+    {
+      "id": "constant-overflows-int",
+      "title": "constant overflows int",
+      "key": "gno:typecheck:62290a8a/\u003cn\u003e \u003c\u003c \u003cn\u003e (untyped int constant \u003cn\u003e) | int | variable declaration (overflows)",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351818,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e \u003c\u003c \u003cn\u003e (untyped int constant \u003cn\u003e) | int | variable declaration (overflows)"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351846,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e \u003c\u003c \u003cn\u003e (untyped int constant \u003cn\u003e) | int | variable declaration (overflows)"
+        }
+      }
+    },
+    {
+      "id": "crossing",
+      "title": "undefined: crossing",
+      "key": "gno:typecheck:1ba61c8e/crossing",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 356019,
+          "brokenKey": "gno:typecheck:1ba61c8e/crossing"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 356042,
+          "brokenKey": "gno:typecheck:1ba61c8e/crossing"
+        }
+      }
+    },
+    {
+      "id": "declared-not-used",
+      "title": "declared and not used",
+      "key": "gno:typecheck:8603f54c/sum",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351290,
+          "brokenKey": "gno:typecheck:8603f54c/sum"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351318,
+          "brokenKey": "gno:typecheck:8603f54c/sum"
+        }
+      }
+    },
+    {
+      "id": "defer-discards-result",
+      "title": "defer discards result of len",
+      "key": "gno:typecheck:621a29d7/len(s) (value of type int)",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 354716,
+          "brokenKey": "gno:typecheck:621a29d7/len(s) (value of type int)"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 354744,
+          "brokenKey": "gno:typecheck:621a29d7/len(s) (value of type int)"
+        }
+      }
+    },
+    {
+      "id": "deferred-write-reaches-global",
+      "title": "a deferred write to a named result changed the global",
+      "key": "gno:tool:u957061d",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 354983,
+          "brokenKey": "gno:tool:u957061d"
+        },
+        "v1.8.0": {
+          "verdict": "gone",
+          "gas": 355045
+        }
+      }
+    },
+    {
+      "id": "divide-by-zero",
+      "title": "division by zero",
+      "key": "gno:panic:3f099de7",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 354892,
+          "brokenKey": "gno:panic:3f099de7"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 354920,
+          "brokenKey": "gno:panic:3f099de7"
+        }
+      }
+    },
+    {
+      "id": "emit-odd-attributes",
+      "title": "chain.Emit needs key/value pairs",
+      "key": "gno:panic:090fc758",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 353300,
+          "brokenKey": "gno:panic:090fc758"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 354140,
+          "brokenKey": "gno:panic:090fc758"
+        }
+      }
+    },
+    {
+      "id": "goroutine",
+      "title": "goroutines are not permitted",
+      "key": "gno:unknown:a0109473",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 352234,
+          "brokenKey": "gno:unknown:a0109473"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 352262,
+          "brokenKey": "gno:unknown:a0109473"
+        }
+      }
+    },
+    {
+      "id": "imported-not-used",
+      "title": "imported and not used",
+      "key": "gno:typecheck:c802055e",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350820,
+          "brokenKey": "gno:typecheck:c802055e"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350848,
+          "brokenKey": "gno:typecheck:c802055e"
+        }
+      }
+    },
+    {
+      "id": "init-with-arguments",
+      "title": "func init must have no arguments",
+      "key": "gno:preprocess:cc41a264/init.1\u003cVPBlock(\u003cn\u003e,\u003cn\u003e)\u003e",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350028,
+          "brokenKey": "gno:preprocess:cc41a264/init.1\u003cVPBlock(\u003cn\u003e,\u003cn\u003e)\u003e"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350056,
+          "brokenKey": "gno:preprocess:cc41a264/init.1\u003cVPBlock(\u003cn\u003e,\u003cn\u003e)\u003e"
+        }
+      }
+    },
+    {
+      "id": "missing-return",
+      "title": "missing return",
+      "key": "gno:typecheck:7bfefcc4",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350815,
+          "brokenKey": "gno:typecheck:7bfefcc4"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350843,
+          "brokenKey": "gno:typecheck:7bfefcc4"
+        }
+      }
+    },
+    {
+      "id": "named-result-pointer-stale",
+      "title": "a pointer to a named result pointed at a discarded copy",
+      "key": "gno:tool:ucfd02ec",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 355503,
+          "brokenKey": "gno:tool:ucfd02ec"
+        },
+        "v1.8.0": {
+          "verdict": "gone",
+          "gas": 355531
+        }
+      }
+    },
+    {
+      "id": "nil-map-write",
+      "title": "assignment to entry in nil map",
+      "key": "gno:panic:1d43a896",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 357821,
+          "brokenKey": "gno:panic:1d43a896"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 357849,
+          "brokenKey": "gno:panic:1d43a896"
+        }
+      }
+    },
+    {
+      "id": "non-boolean-condition",
+      "title": "non-boolean condition in if statement",
+      "key": "gno:typecheck:ec1811a0",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351526,
+          "brokenKey": "gno:typecheck:ec1811a0"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351554,
+          "brokenKey": "gno:typecheck:ec1811a0"
+        }
+      }
+    },
+    {
+      "id": "origincaller",
+      "title": "undefined: runtime.OriginCaller",
+      "key": "gno:typecheck:1ba61c8e/runtime.OriginCaller",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 355877,
+          "brokenKey": "gno:typecheck:1ba61c8e/runtime.OriginCaller"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 355905,
+          "brokenKey": "gno:typecheck:1ba61c8e/runtime.OriginCaller"
+        }
+      }
+    },
+    {
+      "id": "os-getenv",
+      "title": "undefined: os.Getenv",
+      "key": "gno:typecheck:1ba61c8e/os.Getenv",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350932,
+          "brokenKey": "gno:typecheck:1ba61c8e/os.Getenv"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350960,
+          "brokenKey": "gno:typecheck:1ba61c8e/os.Getenv"
+        }
+      }
+    },
+    {
+      "id": "previousrealm-missing",
+      "title": "undefined: runtime.PreviousRealm",
+      "key": "gno:typecheck:1ba61c8e/runtime.PreviousRealm",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 366283,
+          "brokenKey": "gno:typecheck:1ba61c8e/runtime.PreviousRealm"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 366306,
+          "brokenKey": "gno:typecheck:1ba61c8e/runtime.PreviousRealm"
+        }
+      }
+    },
+    {
+      "id": "range-over-func",
+      "title": "cannot range over a function: requires go1.23",
+      "key": "gno:typecheck:f4b6bfa3/each (value of type func(yield func(int) bool)) | requires go1.23 or later",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 361022,
+          "brokenKey": "gno:typecheck:f4b6bfa3/each (value of type func(yield func(int) bool)) | requires go1.23 or later"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 361050,
+          "brokenKey": "gno:typecheck:f4b6bfa3/each (value of type func(yield func(int) bool)) | requires go1.23 or later"
+        }
+      }
+    },
+    {
+      "id": "realm-param-name",
+      "title": "realm parameter must be named cur",
+      "key": "gno:preprocess:d386067e",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 356019,
+          "brokenKey": "gno:preprocess:d386067e"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 356042,
+          "brokenKey": "gno:preprocess:d386067e"
+        }
+      }
+    },
+    {
+      "id": "redeclared",
+      "title": "function redeclared in this block",
+      "key": "gno:tool:84d526e0/F",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350719,
+          "brokenKey": "gno:tool:84d526e0/F"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350747,
+          "brokenKey": "gno:tool:84d526e0/F"
+        }
+      }
+    },
+    {
+      "id": "shadowed-const-crash",
+      "title": "defining a local from the constant it shadows crashed",
+      "key": "gno:panic:custom/interface conversion: gnolang.Value is nil, not gnolang.BigintValue",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351191,
+          "brokenKey": "gno:panic:custom/interface conversion: gnolang.Value is nil, not gnolang.BigintValue"
+        },
+        "v1.8.0": {
+          "verdict": "gone",
+          "gas": 351219
+        }
+      }
+    },
+    {
+      "id": "slice-bounds",
+      "title": "slice bounds out of range",
+      "key": "gno:panic:116ae55d",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 362192,
+          "brokenKey": "gno:panic:116ae55d"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 362220,
+          "brokenKey": "gno:panic:116ae55d"
+        }
+      }
+    },
+    {
+      "id": "std-import",
+      "title": "package std is not in std",
+      "key": "gno:tool:a01b1091/std | \u003cstdlibs\u003e/std",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 364111,
+          "brokenKey": "gno:tool:a01b1091/std | \u003cstdlibs\u003e/std"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 364134,
+          "brokenKey": "gno:tool:a01b1091/std | \u003cstdlibs\u003e/std"
+        }
+      }
+    },
+    {
+      "id": "time-sleep",
+      "title": "undefined: time.Sleep",
+      "key": "gno:typecheck:1ba61c8e/time.Sleep",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350546,
+          "brokenKey": "gno:typecheck:1ba61c8e/time.Sleep"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350574,
+          "brokenKey": "gno:typecheck:1ba61c8e/time.Sleep"
+        }
+      }
+    },
+    {
+      "id": "too-many-arguments",
+      "title": "too many arguments in call",
+      "key": "gno:tool:e9d2f36b/too many | one",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351634,
+          "brokenKey": "gno:tool:e9d2f36b/too many | one"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351662,
+          "brokenKey": "gno:tool:e9d2f36b/too many | one"
+        }
+      }
+    },
+    {
+      "id": "type-assertion-panic",
+      "title": "interface conversion panic",
+      "key": "gno:panic:3cae6fcc/int | string",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 352973,
+          "brokenKey": "gno:panic:3cae6fcc/int | string"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 353001,
+          "brokenKey": "gno:panic:3cae6fcc/int | string"
+        }
+      }
+    },
+    {
+      "id": "type-mismatch",
+      "title": "cannot use an untyped number as a string",
+      "key": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | variable declaration",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 350782,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | variable declaration"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 350810,
+          "brokenKey": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | variable declaration"
+        }
+      }
+    },
+    {
+      "id": "unexported-field",
+      "title": "cannot refer to unexported field",
+      "key": "gno:typecheck:947dd396/t | size | type avl.Tree has no field or method size, but does have method Size",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 355310,
+          "brokenKey": "gno:typecheck:947dd396/t | size | type avl.Tree has no field or method size, but does have method Size"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 355338,
+          "brokenKey": "gno:typecheck:947dd396/t | size | type avl.Tree has no field or method size, but does have method Size"
+        }
+      }
+    },
+    {
+      "id": "unknown-struct-field",
+      "title": "unknown field in struct literal",
+      "key": "gno:typecheck:94fd15a0/Y | P",
+      "runs": {
+        "v1.7.1": {
+          "verdict": "proven",
+          "gas": 351567,
+          "brokenKey": "gno:typecheck:94fd15a0/Y | P"
+        },
+        "v1.8.0": {
+          "verdict": "proven",
+          "gas": 351590,
+          "brokenKey": "gno:typecheck:94fd15a0/Y | P"
+        }
+      }
+    }
+  ]
+}
