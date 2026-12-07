@@ -16,6 +16,7 @@ import (
 //	u/<address>       one account's reputation, cards and questions
 //	unanswered        questions with no linked card
 //	bounties          open proof-bounties
+//	drift/<a>..<b>    cards whose verdict changed between two Gno releases
 //
 // The path is attacker-controlled. Nothing from it is written to the page
 // except through the sanitizers in render_util.gno, and ids are parsed to
@@ -38,6 +39,8 @@ func Render(path string) string {
 	r.HandleFunc("unanswered", func(w *mux.ResponseWriter, req *mux.Request) {
 		w.Write(unansweredPage(pageOf(req.Query.Get("page"))))
 	})
+	r.HandleFunc("drift", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(driftPage("")) })
+	r.HandleFunc("drift/*", func(w *mux.ResponseWriter, req *mux.Request) { w.Write(driftPage(req.GetVar("*"))) })
 	r.HandleFunc("bounties", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(bountiesPage()) })
 	r.SetNotFoundHandler(func(w *mux.ResponseWriter, _ *mux.Request) {
 		w.Write("# Not found\n\nNothing lives at that address. " + link("Back to the front page", "") + "\n")
