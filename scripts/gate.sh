@@ -25,6 +25,8 @@ if [ -x .tools/bin/gno ]; then
   bash scripts/cli-integration.sh 2>&1 | tail -n 4
   echo "== every card under cards/ proves on the pinned gno"
   go run ./cmd/cairnlight seed -dir cards -gno-bin .tools/bin/gno -gnoroot .tools/gno -gnohome .tools/gnohome | tail -n 3
+  echo "== mcp server over stdio"
+  bash scripts/mcp-smoke.sh
 fi
 
 if [ -f web/package.json ] && [ -d web/node_modules ]; then
