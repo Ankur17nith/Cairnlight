@@ -1,0 +1,10 @@
+title = "cannot use a function as a realm value in cross"
+gno = "v1.8.0"
+tags = ["crossing", "migration"]
+broken = "broken.gno"
+fixed = "fixed.gno"
+test = "test.gno"
+error = "err.txt"
+explanation = """
+The old call form cross(f)() no longer exists. cross now takes a realm value and passes it on, and a crossing function is called with it as its first argument: f(cross(cur)). The calling function has to take the realm itself, as a parameter named cur.
+"""

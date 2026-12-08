@@ -97,6 +97,23 @@
     "gas": 351846
   },
   {
+    "id": "cross-old-call-syntax",
+    "fingerprint": "gno:typecheck:d30cf1c7/Tip (value of type func(cur realm)) | realm | argument to cross | func(cur realm) does not implement",
+    "category": "typecheck",
+    "title": "cannot use a function as a realm value in cross",
+    "explanation": "The old call form cross(f)() no longer exists. cross now takes a realm value and passes it on, and a crossing function is called with it as its first argument: f(cross(cur)). The calling function has to take the realm itself, as a parameter named cur.",
+    "broken": "package demo\n\nvar total int\n\nfunc Tip(cur realm) {\n\ttotal++\n}\n\n// The old way to call a crossing function: cross(f)().\nfunc Twice() {\n\tcross(Tip)()\n}\n",
+    "fixed": "package demo\n\nvar total int\n\nfunc Tip(cur realm) {\n\ttotal++\n}\n\n// The caller passes its own realm on: Tip(cross(cur)).\nfunc Twice(cur realm) {\n\tTip(cross(cur))\n}\n",
+    "status": "local",
+    "gnoVersion": "v1.8.0",
+    "verifiedBy": 0,
+    "tags": [
+      "crossing",
+      "migration"
+    ],
+    "gas": 356042
+  },
+  {
     "id": "crossing",
     "fingerprint": "gno:typecheck:1ba61c8e/crossing",
     "category": "typecheck",
