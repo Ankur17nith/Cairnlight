@@ -1,30 +1,9 @@
-import { useState } from 'react'
+import { CopyButton } from '../components/CopyButton'
 import type { FixCard } from '../chain/types'
 import { diffLines } from './diff'
 
 /** Verifiers a card needs before it counts as proven. Same number as the realm. */
 const NEEDED = 2
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setState('copied')
-    } catch {
-      setState('failed')
-    }
-    window.setTimeout(() => setState('idle'), 1800)
-  }
-  return (
-    <button type="button" className="copy" onClick={copy}>
-      {state === 'copied' ? 'copied' : state === 'failed' ? 'copy failed' : label}
-      <span className="sr-only" role="status" aria-live="polite">
-        {state === 'copied' ? 'Copied to the clipboard' : ''}
-      </span>
-    </button>
-  )
-}
 
 /** One dot per verifier slot, filled for each attestation so far. */
 function ProofStrip({ card }: { card: FixCard }) {

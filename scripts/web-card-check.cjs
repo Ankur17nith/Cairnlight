@@ -33,10 +33,10 @@ const seed = () => sessionStorage.setItem('cl-intro', '1');
   check('a locally run card says it is not on the chain', /Not on the chain yet/.test(await p.locator('.proof').innerText()));
   check('no proof dot is filled without an attestation', (await p.locator('.proof-dots i.on').count()) === 0);
 
-  await p.locator('.copy').click();
+  await p.locator('.cardview .copy').click();
   const clip = await p.evaluate(() => navigator.clipboard.readText());
   check('copy puts the fixed code on the clipboard', clip.includes('cur realm') || clip.includes('unsafe') || clip.length > 10, clip.slice(0, 30).replace(/\n/g, '/'));
-  check('the button says it copied', (await p.locator('.copy').innerText()).startsWith('copied'));
+  check('the button says it copied', (await p.locator('.cardview .copy').innerText()).startsWith('copied'));
 
   const scan = await p.$eval('.diff', (e) => getComputedStyle(e, '::after').animationName);
   check('the scan line animates', scan === 'scan', scan);

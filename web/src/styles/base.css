@@ -211,6 +211,16 @@ button { font: inherit; color: inherit; }
 .drift-row.c-changed { background: color-mix(in srgb, var(--danger) 8%, transparent); }
 @media (prefers-reduced-motion: reduce) { .drift-row { transition: none; } }
 
+/* toolkit */
+.kit-block { margin: 0 0 16px; border: 1px solid var(--line); background: var(--card); }
+.kit-block figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; font-family: var(--font-pixel); font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.kit-block pre { margin: 0; padding: 12px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
+.kit-block pre:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: -2px; }
+.kit-tools { margin: 0 0 16px; padding-left: 18px; font-size: 14px; }
+.kit-tools code { color: var(--accent-ink); }
+.kit-download { color: var(--accent-ink); }
+.kit-download:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
 /* verifier avatars and leaderboard */
 .avatar { flex: none; color: var(--ink); }
 .avatar.tone-accent { color: var(--accent); }
