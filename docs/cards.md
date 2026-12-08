@@ -47,7 +47,7 @@ cairnlight seed -post -key <name>  # post the ones that are not on the chain yet
 
 ## The cards
 
-Run on gno v1.8.0 on 2026-12-06 (the first twenty; the fifteen added on 2026-12-07 are in `cards/` and in the matrix below). Gas is what `gno test` reported for the fixed code.
+Run on gno v1.8.0 on 2026-12-06 (the first twenty; the fifteen added on 2026-12-07 are in `cards/` and in the matrix below; `cross-old-call-syntax` was added on 2026-12-08 when the repair loop needed it, which makes 36, of which 32 are listed on the site). Gas is what `gno test` reported for the fixed code.
 
 | Card | Title | Class | Gas |
 |---|---|---|---|

@@ -54,6 +54,10 @@ Measured locally on 2026-12-05 with the three proof-of-concept cards in `poc/car
 
 `cairnlight matrix -release TAG=gnobin:gnoroot:gnohome ...` (repeat the flag, at least two) runs every card under `-dir` (default `cards/`) on each release and prints the verdicts, then the cards whose verdict differs. `-out file.json` writes the data the site's scrubber reads. `-timeout` and `-gas-cap` apply to each run. `make toolchain-old` builds v1.7.1 and `make matrix` does the rest. Runs go one after another: building and testing gno uses a lot of memory.
 
+## mcp
+
+`cairnlight mcp -cards DIR` serves diagnose, search and verify to an AI agent over stdio; see [`mcp.md`](mcp.md).
+
 ## How it is tested
 
 - `go test ./cmd/cairnlight`: a fake node answering `abci_query`, ranking, exit codes, dry-run and the size limits.
