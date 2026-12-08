@@ -24,6 +24,7 @@ usage:
   cairnlight attest  <card id> [flags]  record that you ran a card
   cairnlight verify  <card id> [flags]  run a card yourself; -attest sends the result
   cairnlight matrix  -release TAG=gno:root:home ...  run every card on several releases, list what flipped
+  cairnlight mcp     [flags]            serve diagnose, search and verify to an AI agent over MCP (stdio)
   cairnlight seed    [flags] [slug...]  prove every card under cards/ locally; -post loads them
 
 common flags (also read from the environment):
@@ -96,6 +97,8 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return cmdVerify(args[1:], stdin, stdout, stderr)
 	case "matrix":
 		return cmdMatrix(args[1:], stdin, stdout, stderr)
+	case "mcp":
+		return cmdMCP(args[1:], stdin, stdout, stderr)
 	case "seed":
 		return cmdSeed(args[1:], stdin, stdout, stderr)
 	case "help", "-h", "--help", "-help":
