@@ -5,6 +5,7 @@ import { ClassGrid } from './errors/ClassGrid'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Scrubber } from './drift/Scrubber'
+import { Bench } from './bench/Bench'
 import { Toolkit } from './toolkit/Toolkit'
 import { Leaderboard } from './verifiers/Leaderboard'
 import { Timeline } from './proof/Timeline'
@@ -48,6 +49,10 @@ export default function App() {
             ) : s.id === 'verifiers' ? (
               <Section key={s.id} {...s} built>
                 <Leaderboard />
+              </Section>
+            ) : s.id === 'bench' ? (
+              <Section key={s.id} {...s} built>
+                <Bench />
               </Section>
             ) : s.id === 'toolkit' ? (
               <Section key={s.id} {...s} built>
