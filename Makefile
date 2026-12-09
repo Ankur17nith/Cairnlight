@@ -3,7 +3,7 @@
 GNO_VERSION ?= v1.8.0
 TOOLS       := $(CURDIR)/.tools
 
-.PHONY: matrix toolchain-old help toolchain gnokey gno-deps gno-integration cli-integration cards-check templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
+.PHONY: bench-gen bench-check bench-report matrix toolchain-old help toolchain gnokey gno-deps gno-integration cli-integration cards-check templates coverage gno-port test gate corpus web-install web-dev web-build clean-tools
 
 help:
 	@echo "toolchain    build gno $(GNO_VERSION) into .tools/bin"
@@ -60,6 +60,18 @@ matrix: toolchain toolchain-old
 	  -release $(OLD_GNO_VERSION)=$(TOOLS)/$(OLD_GNO_VERSION)/gno/gno:$(TOOLS)/$(OLD_GNO_VERSION)/gno:$(TOOLS)/$(OLD_GNO_VERSION)/gnohome \
 	  -release $(GNO_VERSION)=$(TOOLS)/bin/gno:$(TOOLS)/gno:$(TOOLS)/gnohome \
 	  -out web/src/data/matrix.json
+
+# Benchmark: regenerate the tasks, check the scoring with no model (free, about 40 s),
+# fold results into what the site reads. `cairnlight bench run -run` is not here on
+# purpose: it calls a paid API.
+bench-gen:
+	go run ./cmd/cairnlight bench gen
+
+bench-check: toolchain
+	go run ./cmd/cairnlight bench check -out bench/baseline.json -gno-bin $(TOOLS)/bin/gno -gnoroot $(TOOLS)/gno -gnohome $(TOOLS)/gnohome
+
+bench-report:
+	go run ./cmd/cairnlight bench report
 
 # Runs every card under cards/ on the pinned gno: broken must reproduce, fixed must pass.
 cards-check: toolchain
