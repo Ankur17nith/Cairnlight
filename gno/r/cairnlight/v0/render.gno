@@ -16,6 +16,7 @@ import (
 //	u/<address>       one account's reputation, cards and questions
 //	unanswered        questions with no linked card
 //	bounties          open proof-bounties
+//	bench             Cairnlight-Bench results
 //	drift/<a>..<b>    cards whose verdict changed between two Gno releases
 //
 // The path is attacker-controlled. Nothing from it is written to the page
@@ -41,6 +42,7 @@ func Render(path string) string {
 	})
 	r.HandleFunc("drift", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(driftPage("")) })
 	r.HandleFunc("drift/*", func(w *mux.ResponseWriter, req *mux.Request) { w.Write(driftPage(req.GetVar("*"))) })
+	r.HandleFunc("bench", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(benchPage()) })
 	r.HandleFunc("bounties", func(w *mux.ResponseWriter, _ *mux.Request) { w.Write(bountiesPage()) })
 	r.SetNotFoundHandler(func(w *mux.ResponseWriter, _ *mux.Request) {
 		w.Write("# Not found\n\nNothing lives at that address. " + link("Back to the front page", "") + "\n")
