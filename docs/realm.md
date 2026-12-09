@@ -37,6 +37,8 @@ but not that it is right.
 | `FundBounty(cur, fingerprint)` | yes, takes the attached ugnot | any account, called directly | ugnot only, at least 1,000,000, valid fingerprint, no proven card on it yet, at most 50 funders, rate limited |
 | `RefundBounty(cur, bountyID)` | yes (credits, `Withdraw` sends) | a funder | expired (200,000 blocks after the first contribution), caller has money in it, not paid |
 | `PostRuns(cur, release, rows)` | yes | the admin only | release name, at most 50 `cardID:verdict:gas` rows, all checked before any is written |
+| `PostBench(cur, model, arm, gnoVersion, tasks, passed, logHash)` | yes | the admin only | model name charset and length, arm in without/cards/cards-heldout, 1 to 1,000 tasks, passed within range, logHash 64 hex or empty, at most 200 runs |
+| `GetBenchRun`, `BenchRuns` | no | anyone | return copies |
 | `GetBounty`, `BountyShare`, `OpenBounties`, `GetRun`, `Releases`, `Drift` | no | anyone | return copies |
 | `GetAttestation`, `AttestationIDsFor`, `Claimable`, `Reputation`, `IsProven`, `TargetVersion` | no | anyone | |
 | `GetCard`, `GetQuestion` | no | anyone | return copies |
@@ -56,6 +58,7 @@ but not that it is right.
 | `search?q=` | a fingerprint (`gno:...`), a tag, or a pasted error |
 | `u/<address>` | reputation, cards and questions of one account |
 | `unanswered` | questions with no linked card, paged |
+| `bench` | Cairnlight-Bench runs, with a note that the admin posts them |
 | `bounties` | open proof-bounties; a fingerprint's `err/` page also shows its bounty |
 | `drift/<a>..<b>` | cards whose verdict differs between two releases, with gas; names are checked before use |
 
