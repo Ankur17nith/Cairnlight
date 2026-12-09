@@ -128,6 +128,16 @@ type localSource struct {
 }
 
 func newLocalSource(dir, target string) (*localSource, error) {
+	return newLocalSourceExcluding(dir, target, nil)
+}
+
+// newLocalSourceExcluding leaves out the named cards. The benchmark uses it to
+// hold a task's own card out of the corpus.
+func newLocalSourceExcluding(dir, target string, exclude []string) (*localSource, error) {
+	skip := map[string]bool{}
+	for _, x := range exclude {
+		skip[x] = true
+	}
 	cards, err := card.LoadAll(dir)
 	if err != nil {
 		return nil, err
@@ -137,8 +147,8 @@ func newLocalSource(dir, target string) (*localSource, error) {
 	}
 	s := &localSource{dir: dir, target: target, keys: map[string]errfp.Fingerprint{}}
 	for i, c := range cards {
-		if c.ErrText == "" {
-			continue // not captured yet, so it cannot be matched
+		if c.ErrText == "" || skip[c.Slug] {
+			continue // not captured yet, so it cannot be matched; or held out
 		}
 		fp := errfp.First(c.ErrText)
 		cc := toCard(c)
@@ -491,6 +501,7 @@ func cmdMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	o := addCommon(fs)
 	dir := fs.String("cards", "", "serve the cards in this directory instead of reading a node")
 	target := fs.String("gno", "v1.8.0", "the Gno release you are on")
+	exclude := fs.String("exclude", "", "comma-separated card names to leave out (for held-out benchmark runs)")
 	noVerify := fs.Bool("no-verify", false, "do not offer cairnlight_verify (it runs gno)")
 	gnoBin := fs.String("gno-bin", env("CAIRNLIGHT_GNO", "gno"), "gno binary for verify")
 	root := fs.String("gnoroot", os.Getenv("GNOROOT"), "GNOROOT for verify")
@@ -502,7 +513,7 @@ func cmdMCP(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	var src source
 	if *dir != "" {
-		ls, err := newLocalSource(*dir, *target)
+		ls, err := newLocalSourceExcluding(*dir, *target, splitList(*exclude))
 		if err != nil {
 			fmt.Fprintln(stderr, "cairnlight mcp:", err)
 			return 2
@@ -532,3 +543,13 @@ func (nopCloser) Close() error { return nil }
 type nopWriteCloser struct{ io.Writer }
 
 func (nopWriteCloser) Close() error { return nil }
+
+func splitList(s string) []string {
+	var out []string
+	for _, p := range strings.Split(s, ",") {
+		if p = strings.TrimSpace(p); p != "" {
+			out = append(out, p)
+		}
+	}
+	return out
+}

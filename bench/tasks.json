@@ -1,0 +1,186 @@
+{
+  "gno": "v1.8.0",
+  "schema": 1,
+  "tasks": [
+    {
+      "id": "t-divide-by-zero",
+      "slug": "divide-by-zero",
+      "category": "panic",
+      "key": "gno:panic:3f099de7",
+      "broken": "package mathx\n\nfunc Div(a, b int) int { return a / b }\n",
+      "test": "package mathx\n\nimport \"testing\"\n\nfunc TestDiv(t *testing.T) {\n\tif Div(6, 0) != 0 || Div(6, 3) != 2 {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "panic: runtime error: division by zero\nStacktrace:\nDiv\u003cVPBlock(4,0)\u003e(6,0)\n    gno.land/r/verify/card/main.gno:3\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\nRunTest(,true,false,(const-type testing.InternalTest)\u003clen=3\u003e)\n    testing/testing.gno:341\n\n--- FAIL: TestDiv (0.00s)\n--- GAS:  564186\nfailed: \"TestDiv\"\nFAIL    . \t1.21s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-init-with-arguments",
+      "slug": "init-with-arguments",
+      "category": "preprocess",
+      "key": "gno:preprocess:cc41a264/init.1\u003cVPBlock(\u003cn\u003e,\u003cn\u003e)\u003e",
+      "broken": "package boot\n\nvar ready bool\n\nfunc init(x int) { ready = true }\n",
+      "test": "package boot\n\nimport \"testing\"\n\nfunc TestReady(t *testing.T) {\n\tif !ready {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "gno.land/r/verify/card:gno.land/r/verify/card/main.gno:1:1-5:34: wrong argument count in call to init.1\u003cVPBlock(2,1)\u003e; want 1 got 0 (code=gnoPreprocessError)\nFAIL    . \t1.08s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-banker-needs-realm",
+      "slug": "banker-needs-realm",
+      "category": "tool",
+      "key": "gno:tool:e9d2f36b/not enough | banker.NewBanker",
+      "broken": "package vault\n\nimport \"chain/banker\"\n\nfunc Send() {\n\tb := banker.NewBanker(banker.BankerTypeRealmSend)\n\t_ = b\n}\n",
+      "test": "package vault\n\nimport \"testing\"\n\nfunc TestSend(cur realm, t *testing.T) {\n\tSend(cross(cur))\n}\n",
+      "error": "main.gno:6:50: not enough arguments in call to banker.NewBanker\n\thave (banker.BankerType)\n\twant (banker.BankerType, banker.realm) (code=gnoTypeCheckError)\nFAIL    . \t0.92s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-assign-to-constant",
+      "slug": "assign-to-constant",
+      "category": "typecheck",
+      "key": "gno:typecheck:36a74435/Max",
+      "broken": "package limit\n\nconst Max = 1\n\nfunc Raise() { Max = 2 }\n",
+      "test": "package limit\n\nimport \"testing\"\n\nfunc TestRaise(t *testing.T) {\n\tRaise()\n\tif Max != 2 {\n\t\tt.Fatal(\"want 2\")\n\t}\n}\n",
+      "error": "main.gno:5:16: cannot assign to Max (neither addressable nor a map index expression) (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-goroutine",
+      "slug": "goroutine",
+      "category": "unknown",
+      "key": "gno:unknown:a0109473",
+      "broken": "package jobs\n\nvar done bool\n\nfunc work() { done = true }\n\nfunc Start() {\n\tgo work()\n}\n",
+      "test": "package jobs\n\nimport \"testing\"\n\nfunc TestStart(t *testing.T) {\n\tStart()\n\tif !done {\n\t\tt.Fatal(\"not run\")\n\t}\n}\n",
+      "error": "main.gno:main.gno:8:2: goroutines are not permitted (code=gnoUnknownError)\nFAIL    . \t1.23s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-emit-odd-attributes",
+      "slug": "emit-odd-attributes",
+      "category": "panic",
+      "key": "gno:panic:090fc758",
+      "broken": "package ev\n\nimport \"chain\"\n\nfunc Fire() { chain.Emit(\"Fired\", \"only-a-key\") }\n",
+      "test": "package ev\n\nimport \"testing\"\n\nfunc TestFire(t *testing.T) {\n\tFire()\n}\n",
+      "error": "panic: cannot pair attributes due to odd count\nStacktrace:\nemit\u003cVPBlock(3,20)\u003e(typ\u003cVPBlock(1,0)\u003e,attrs\u003cVPBlock(1,1)\u003e)\n    gonative:chain/emit_event.gno\nref(chain).Emit(Fired,only-a-key)\n    chain/emit_event.gno:18\nFire\u003cVPBlock(3,0)\u003e()\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\n"
+    },
+    {
+      "id": "t-realm-param-name",
+      "slug": "realm-param-name",
+      "category": "preprocess",
+      "key": "gno:preprocess:d386067e",
+      "broken": "package tipjar\n\nvar total int\n\nfunc Tip(c realm) {\n\ttotal++\n}\n",
+      "test": "package tipjar\n\nimport \"testing\"\n\nfunc TestTip(cur realm, t *testing.T) {\n\tTip(cross(cur))\n\tif total != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n",
+      "error": "gno.land/r/verify/card:gno.land/r/verify/card/main.gno:5:1-18: a crossing function's first realm argument must have name `cur` (code=gnoPreprocessError)\nFAIL    . \t1.12s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-redeclared",
+      "slug": "redeclared",
+      "category": "tool",
+      "key": "gno:tool:84d526e0/F",
+      "broken": "package dup\n\nfunc F() int { return 1 }\nfunc F() int { return 2 }\n",
+      "test": "package dup\n\nimport \"testing\"\n\nfunc TestF(t *testing.T) {\n\tif F() != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n",
+      "error": "main.gno:4:6: F redeclared in this block\n\tprevious declaration at main.gno:3:6 (code=gnoParserError)\nFAIL    . \t1.13s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-assign-to-string-index",
+      "slug": "assign-to-string-index",
+      "category": "typecheck",
+      "key": "gno:typecheck:36a74435/s[\u003cn\u003e]",
+      "broken": "package str\n\nfunc Up() string {\n\ts := \"abc\"\n\ts[0] = 'A'\n\treturn s\n}\n",
+      "test": "package str\n\nimport \"testing\"\n\nfunc TestUp(t *testing.T) {\n\tif Up() != \"Abc\" {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "main.gno:5:2: cannot assign to s[0] (neither addressable nor a map index expression) (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-nil-map-write",
+      "slug": "nil-map-write",
+      "category": "panic",
+      "key": "gno:panic:1d43a896",
+      "broken": "package reg\n\nfunc Add() int {\n\tvar m map[string]int\n\tm[\"a\"] = 1\n\treturn len(m)\n}\n",
+      "test": "package reg\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add() != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n",
+      "error": "panic: runtime error: uninitialized map index\nStacktrace:\nAdd\u003cVPBlock(4,0)\u003e()\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\nRunTest(,true,false,(const-type testing.InternalTest)\u003clen=3\u003e)\n    testing/testing.gno:341\n\n--- FAIL: TestAdd (0.00s)\n--- GAS:  564630\nfailed: \"TestAdd\"\nFAIL    . \t1.12s\nFAIL\n"
+    },
+    {
+      "id": "t-std-import",
+      "slug": "std-import",
+      "category": "tool",
+      "key": "gno:tool:a01b1091/std | \u003cstdlibs\u003e/std",
+      "broken": "package tipjar\n\nimport \"std\"\n\nvar owner std.Address\nvar total int\n\nfunc init() { owner = std.GetOrigCaller() }\n\nfunc Tip() {\n\tcrossing()\n\tcaller := std.PrevRealm().Addr()\n\t_ = caller\n\ttotal++\n}\n\nfunc Render(_ string) string { return \"tips\" }\n",
+      "test": "package tipjar\n\nimport \"testing\"\n\nfunc TestTip(cur realm, t *testing.T) {\n\tTip(cross(cur))\n\tif total != 1 { t.Fatal(\"want 1\") }\n}\n",
+      "error": "main.gno:3:8: package std is not in std ($GNOROOT/gnovm/stdlibs/std)\nFAIL    . \t[setup failed]\n$GNOROOT/gnovm/stdlibs/std: open $GNOROOT/gnovm/stdlibs/std: no such file or directory (type: *fs.PathError)\nFAIL    .$GNOROOT/gnovm/stdlibs/std \t[setup failed]\nFAIL\nFAIL: 2 build errors, 0 test errors\n\n"
+    },
+    {
+      "id": "t-avl-key-type",
+      "slug": "avl-key-type",
+      "category": "typecheck",
+      "key": "gno:typecheck:62290a8a/\u003cn\u003e (untyped int constant) | string | argument to t.Has",
+      "broken": "package idx\n\nimport \"gno.land/p/nt/avl/v0\"\n\nfunc Has() bool {\n\tvar t avl.Tree\n\treturn t.Has(1)\n}\n",
+      "test": "package idx\n\nimport \"testing\"\n\nfunc TestHas(t *testing.T) {\n\tif Has() {\n\t\tt.Fatal(\"empty tree has no keys\")\n\t}\n}\n",
+      "error": "main.gno:7:15: cannot use 1 (untyped int constant) as string value in argument to t.Has (code=gnoTypeCheckError)\nFAIL    . \t0.02s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-slice-bounds",
+      "slug": "slice-bounds",
+      "category": "panic",
+      "key": "gno:panic:116ae55d",
+      "broken": "package sl\n\nfunc Head(n int) []int {\n\ts := []int{1, 2, 3}\n\treturn s[:n]\n}\n",
+      "test": "package sl\n\nimport \"testing\"\n\nfunc TestHead(t *testing.T) {\n\tif len(Head(9)) != 3 {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "panic: runtime error: slice bounds out of range [0:9] with capacity 3\nStacktrace:\nHead\u003cVPBlock(4,0)\u003e(9)\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\nRunTest(,true,false,(const-type testing.InternalTest)\u003clen=3\u003e)\n    testing/testing.gno:341\n\n--- FAIL: TestHead (0.00s)\n--- GAS:  565785\nfailed: \"TestHead\"\nFAIL    . \t1.05s\nFAIL\n"
+    },
+    {
+      "id": "t-too-many-arguments",
+      "slug": "too-many-arguments",
+      "category": "tool",
+      "key": "gno:tool:e9d2f36b/too many | one",
+      "broken": "package args\n\nfunc one(a int) int { return a }\n\nfunc Call() int { return one(1, 2) }\n",
+      "test": "package args\n\nimport \"testing\"\n\nfunc TestCall(t *testing.T) {\n\tif Call() != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n",
+      "error": "main.gno:5:33: too many arguments in call to one\n\thave (number, number)\n\twant (int) (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-break-outside-loop",
+      "slug": "break-outside-loop",
+      "category": "typecheck",
+      "key": "gno:typecheck:61ab5c16",
+      "broken": "package ctl\n\nfunc Stop(n int) int {\n\tif n \u003e 1 {\n\t\tbreak\n\t}\n\treturn n\n}\n",
+      "test": "package ctl\n\nimport \"testing\"\n\nfunc TestStop(t *testing.T) {\n\tif Stop(5) != 1 {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "main.gno:5:3: break not in for, switch, or select statement (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-type-assertion-panic",
+      "slug": "type-assertion-panic",
+      "category": "panic",
+      "key": "gno:panic:3cae6fcc/int | string",
+      "broken": "package asrt\n\nfunc Text() string {\n\tvar i interface{} = 1\n\treturn i.(string)\n}\n",
+      "test": "package asrt\n\nimport \"testing\"\n\nfunc TestText(t *testing.T) {\n\tif Text() != \"\" {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "panic: int is not of type string\nStacktrace:\nText\u003cVPBlock(4,0)\u003e()\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\nRunTest(,true,false,(const-type testing.InternalTest)\u003clen=3\u003e)\n    testing/testing.gno:341\n\n--- FAIL: TestText (0.00s)\n--- GAS:  564512\nfailed: \"TestText\"\nFAIL    . \t1.06s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-constant-overflows-int",
+      "slug": "constant-overflows-int",
+      "category": "typecheck",
+      "key": "gno:typecheck:62290a8a/\u003cn\u003e \u003c\u003c \u003cn\u003e (untyped int constant \u003cn\u003e) | int | variable declaration (overflows)",
+      "broken": "package big\n\nfunc Value() interface{} {\n\tvar i interface{} = 1 \u003c\u003c 70\n\treturn i\n}\n",
+      "test": "package big\n\nimport \"testing\"\n\nfunc TestValue(t *testing.T) {\n\tif Value() == nil {\n\t\tt.Fatal(\"wrong\")\n\t}\n}\n",
+      "error": "main.gno:4:22: cannot use 1 \u003c\u003c 70 (untyped int constant 1180591620717411303424) as int value in variable declaration (overflows) (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-cross-old-call-syntax",
+      "slug": "cross-old-call-syntax",
+      "category": "typecheck",
+      "key": "gno:typecheck:d30cf1c7/Tip (value of type func(cur realm)) | realm | argument to cross | func(cur realm) does not implement",
+      "broken": "package demo\n\nvar total int\n\nfunc Tip(cur realm) {\n\ttotal++\n}\n\n// The old way to call a crossing function: cross(f)().\nfunc Twice() {\n\tcross(Tip)()\n}\n",
+      "test": "package demo\n\nimport \"testing\"\n\nfunc TestTip(cur realm, t *testing.T) {\n\tTip(cross(cur))\n\tif total != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n",
+      "error": "main.gno:11:8: cannot use Tip (value of type func(cur realm)) as realm value in argument to cross: func(cur realm) does not implement gno0p9.realm (missing method Address) (code=gnoTypeCheckError)\nmain.gno:11:2: invalid operation: cannot call cross(Tip) (value of interface type realm): realm is not a function (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-crossing",
+      "slug": "crossing",
+      "category": "typecheck",
+      "key": "gno:typecheck:1ba61c8e/crossing",
+      "broken": "package tipjar\n\nvar total int\n\nfunc Tip() {\n\tcrossing()\n\ttotal++\n}\n",
+      "test": "package tipjar\n\nimport \"testing\"\n\nfunc TestTip(cur realm, t *testing.T) {\n\tTip(cross(cur))\n\tif total != 1 { t.Fatal(\"want 1\") }\n}\n",
+      "error": "main.gno:6:2: undefined: crossing (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    },
+    {
+      "id": "t-declared-not-used",
+      "slug": "declared-not-used",
+      "category": "typecheck",
+      "key": "gno:typecheck:8603f54c/sum",
+      "broken": "package calc\n\nfunc Add(a, b int) int {\n\tsum := a + b\n\treturn a\n}\n",
+      "test": "package calc\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add(1, 2) != 3 {\n\t\tt.Fatal(\"want 3\")\n\t}\n}\n",
+      "error": "main.gno:4:2: declared and not used: sum (code=gnoTypeCheckError)\nFAIL    . \t0.00s\nFAIL\nFAIL: 0 build errors, 1 test errors\n\n"
+    }
+  ]
+}
