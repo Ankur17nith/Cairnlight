@@ -28,15 +28,15 @@ cd ../.. && scripts/repair-loop.sh poc/broken
 
 It copies the package to a work directory, runs the test, fails, calls the MCP server and prints the diagnosis: the fingerprint `gno:tool:a01b1091/std | <stdlibs>/std` and the `std-import` card. Voice: "The same error, fingerprinted, and the card whose fix was run." Caption: "Local cards. The MCP server does not read the chain yet."
 
-## 0:50 to 1:20 The fix passes (terminal)
+## 0:50 to 1:20 Two rounds to a passing test (terminal)
 
-Apply the card's fix in the work directory (copy `poc/fixed/tipjar.gno` over `tipjar.gno`, shown on screen), then:
+Apply the first card's fix in the work directory (copy `poc/fixed/tipjar.gno` over `tipjar.gno`, shown on screen) and run the loop again:
 
 ```bash
 scripts/repair-loop.sh poc/broken -work <the work directory it printed>
 ```
 
-It exits 0 with the tests passing. Voice: "The tests pass. Nothing was guessed." Caption: "I made the edit; the loop calls no model."
+It now fails on a different error, in the test file (`cannot use a function as a realm value in cross`), and prints a second card, `cross-old-call-syntax`. Copy `poc/fixed/tipjar_test.gno` over `tipjar_test.gno` and run it once more: it exits 0 with the tests passing. Voice: "Two different errors, two cards, and the tests pass. Nothing was guessed." Caption: "I made the edits; the loop calls no model."
 
 ## 1:20 to 1:50 Why you can trust a card (terminal, then site)
 
