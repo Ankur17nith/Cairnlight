@@ -48,7 +48,7 @@ func TestHuntPlansWithoutDrafting(t *testing.T) {
 func TestHuntRunNeedsAKeyOrDraftCmd(t *testing.T) {
 	t.Setenv("ANTHROPIC_API_KEY", "")
 	code, _, errs := runHunt(t, bountiesNode(t, rows), "-run")
-	if code != 2 || !strings.Contains(errs, "-draft-cmd, or -model with ANTHROPIC_API_KEY") {
+	if code != 2 || !strings.Contains(errs, "-draft-cmd, or -model with an API key") {
 		t.Fatalf("%d %s", code, errs)
 	}
 }

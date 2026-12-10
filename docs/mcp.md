@@ -50,7 +50,7 @@ Measured on 2026-12-08 on the proof of concept's broken tip jar (`poc/broken`), 
 2. The next error came from the old-style test file: `cannot use Tip ... as realm value in argument to cross`. Diagnose returned no card, so I wrote one (`cross-old-call-syntax`, proven by `seed`), and the next round returned it. Applying it to the test file made `gno test` pass.
 3. The result is identical to `poc/fixed`, file for file.
 
-Read that as a demonstration of the loop, not as a benchmark. The first card was written from this same tip jar, so it was always going to match. The second error had no card until I made one. It is not an independent Claude Code session working blind; that comparison, with and without cards, is the Day 12 benchmark and needs an API key.
+Read that as a demonstration of the loop, not as a benchmark. The first card was written from this same tip jar, so it was always going to match. The second error had no card until I made one. It is not an independent agent session working blind; that comparison, with and without cards, is the benchmark in [`bench.md`](bench.md).
 
 ## How it is tested
 

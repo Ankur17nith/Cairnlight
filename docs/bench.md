@@ -1,6 +1,6 @@
 # Cairnlight-Bench
 
-The question: does a model write working Gno more often when it can look the error up in a card? The harness is built and its scoring is checked. **No model has been run**, because a run calls a paid API and no key and spend cap have been supplied. This page has no results to report, and nothing on the site is estimated.
+The question: does a model write working Gno more often when it can look the error up in a card? The harness is built and its scoring is checked. **No model has been run yet.** It works with any provider (see "Running it"), including a local model that costs nothing, but nobody has pointed it at one. This page has no results to report, and nothing on the site is estimated.
 
 ## The tasks
 
@@ -24,15 +24,30 @@ The tool is the only difference. Both get the same prompt, except that the tool 
 
 ## Running it
 
+The harness speaks two API styles. `-api anthropic` (the default) is Anthropic's Messages API. `-api openai` is the chat-completions API that most other providers and local servers accept: Groq, OpenRouter, Together, Gemini's compatibility endpoint, Ollama, llama.cpp, vLLM. The loop above the API layer is the same; a translation layer maps tool calls and results both ways (tested against a fake server).
+
 ```
-cairnlight bench run -model <id> [-model <id2>]          # prints the plan: tasks x arms x models, request count. Calls nothing.
-ANTHROPIC_API_KEY=... cairnlight bench run -run -model <id> -max-tokens 2000000
-cairnlight bench report                                  # folds runs into web/public/bench/results.json
+# plan only: prints tasks x arms x models and the request count, calls nothing
+cairnlight bench run -model <id>
+
+# free and local: Ollama with a model that supports tool calls
+ollama pull qwen2.5-coder:7b
+cairnlight bench run -run -api openai -api-base http://localhost:11434/v1 -model qwen2.5-coder:7b -max-tokens 2000000
+
+# a hosted OpenAI-compatible provider (use its free tier if it has one)
+LLM_API_KEY=... cairnlight bench run -run -api openai -api-base <provider base URL> -model <id>
+
+# Anthropic
+ANTHROPIC_API_KEY=... cairnlight bench run -run -model <id>
+
+cairnlight bench report            # folds runs into web/public/bench/results.json
 ```
 
-Nothing is sent without `-run` and a key in the environment. `-max-tokens` is a hard stop on input plus output tokens across the whole run: when it is spent the run ends, writes what it has with `"stopped": "budget"`, and the site shows it as stopped early. The plan for two models over all three arms is 120 task runs and up to 480 requests (4 turns each, replies capped at 2,048 tokens). Prompts are small: the task text averages about 590 characters (424 to 819). I have not priced it, because I do not know which models you will pick or their rates.
+Nothing is sent without `-run`. A hosted server needs its key in the environment; a local one (`localhost`) does not. `-max-tokens` is a hard stop on input plus output tokens across the whole run: when it is spent the run ends, writes what it has with `"stopped": "budget"`, and the site shows it as stopped early. The plan for two models over all three arms is 120 task runs and up to 480 requests (4 turns each, replies capped at 2,048 tokens). Prompts are small: the task text averages about 590 characters (424 to 819). A local model is slow rather than costly; I have not timed one.
 
-Each run writes `bench/results/<time>/<model>-<arm>.json` and every raw transcript to `logs/`. The Done-when for Day 12 is those files committed for at least two models.
+Small local models often do not call tools reliably. If the tool arms look no different from the no-tool arm, check the transcripts in `logs/` for whether the model ever called `cairnlight_diagnose` before reading anything into the score.
+
+Each run writes `bench/results/<time>/<model>-<arm>.json` and every raw transcript to `logs/`. Commit those files for each model you report on.
 
 ## Posting to the realm
 

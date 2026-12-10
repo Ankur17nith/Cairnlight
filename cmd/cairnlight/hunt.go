@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
 	"os/exec"
 	"strings"
@@ -18,7 +17,7 @@ import (
 // The hunter reads open bounties, drafts a card for one, checks the draft with
 // the local verifier and only then submits it. It earns nothing by posting:
 // the bounty is paid when two independent verifiers prove the card. Drafting
-// calls a model, so it never runs without -run, an API key and a token budget.
+// calls a model, so it never runs without -run and a token budget; a hosted model also needs a key.
 // -draft-cmd replaces the model with a program, which is how the tests and
 // the offline check drive it.
 
@@ -141,7 +140,9 @@ func cmdHunt(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	minGnot := fs.Int64("min-ugnot", 1_000_000, "skip bounties under this many ugnot")
 	maxOut := fs.Int("max-output", 4096, "max_tokens for each reply")
 	ver := fs.String("gno", "v1.8.0", "Gno release the card is tested on")
-	base := fs.String("api-base", env("ANTHROPIC_BASE_URL", "https://api.anthropic.com"), "API base URL")
+	apiStyle := fs.String("api", env("CAIRNLIGHT_API", apiAnthropic), "API style: anthropic, or openai for any OpenAI-compatible server")
+	base := fs.String("api-base", env("CAIRNLIGHT_API_BASE", env("ANTHROPIC_BASE_URL", "")), "API base URL (required with -api openai)")
+	keyEnv := fs.String("key-env", "", "environment variable holding the API key (default ANTHROPIC_API_KEY, or LLM_API_KEY with -api openai)")
 	gnoBin := fs.String("gno-bin", env("CAIRNLIGHT_GNO", "gno"), "gno binary for local verification")
 	root := fs.String("gnoroot", os.Getenv("GNOROOT"), "GNOROOT")
 	home := fs.String("gnohome", os.Getenv("GNOHOME"), "GNOHOME")
@@ -172,16 +173,18 @@ func cmdHunt(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 0
 	}
 	if !*doRun {
-		fmt.Fprintln(stdout, "not drafting: this was a plan. Add -run to draft and submit. With a model that needs ANTHROPIC_API_KEY, and the calls cost money; -draft-cmd uses your own program instead.")
+		fmt.Fprintln(stdout, "not drafting: this was a plan. Add -run to draft and submit. A hosted model can cost money; a local server or -draft-cmd does not.")
 		return 0
 	}
 	var api apiClient
 	if *draftCmd == "" {
-		key := os.Getenv("ANTHROPIC_API_KEY")
-		if key == "" || *model == "" {
-			return fail(fmt.Errorf("-run needs -draft-cmd, or -model with ANTHROPIC_API_KEY set"))
+		if *model == "" {
+			return fail(fmt.Errorf("-run needs -draft-cmd, or -model with an API key (see -api)"))
 		}
-		api = apiClient{base: *base, key: key, http: &http.Client{Timeout: 3 * time.Minute}}
+		var err error
+		if api, err = newAPIClient(*apiStyle, *base, defaultKeyEnv(*apiStyle, *keyEnv)); err != nil {
+			return fail(err)
+		}
 	}
 	runner := Runner{Gno: *gnoBin, Root: *root, Home: *home, Timeout: 60 * time.Second, GasCap: 50_000_000}
 	left := *budget

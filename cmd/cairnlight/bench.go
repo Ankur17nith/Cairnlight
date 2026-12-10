@@ -180,11 +180,15 @@ type apiResponse struct {
 }
 
 type apiClient struct {
+	style     string // apiAnthropic (default) or apiOpenAI
 	base, key string
 	http      *http.Client
 }
 
 func (c apiClient) message(ctx context.Context, r apiRequest) (apiResponse, error) {
+	if c.style == apiOpenAI {
+		return c.messageOpenAI(ctx, r)
+	}
 	var out apiResponse
 	body, _ := json.Marshal(r)
 	req, _ := http.NewRequestWithContext(ctx, "POST", strings.TrimRight(c.base, "/")+"/v1/messages", bytes.NewReader(body))
@@ -469,7 +473,9 @@ func benchRun(args []string, stdout, stderr io.Writer) int {
 	budget := fs.Int("max-tokens", 2_000_000, "stop when input plus output tokens reach this many, across the whole run")
 	maxTurns := fs.Int("turns", 4, "most model turns per task")
 	maxOut := fs.Int("max-output", 2048, "max_tokens for each reply")
-	base := fs.String("api-base", env("ANTHROPIC_BASE_URL", "https://api.anthropic.com"), "API base URL")
+	apiStyle := fs.String("api", env("CAIRNLIGHT_API", apiAnthropic), "API style: anthropic, or openai for any OpenAI-compatible server (Groq, OpenRouter, Gemini, Ollama, llama.cpp, vLLM)")
+	base := fs.String("api-base", env("CAIRNLIGHT_API_BASE", env("ANTHROPIC_BASE_URL", "")), "API base URL (required with -api openai, e.g. http://localhost:11434/v1)")
+	keyEnv := fs.String("key-env", "", "name of the environment variable holding the API key (default ANTHROPIC_API_KEY, or LLM_API_KEY with -api openai; not needed for a local server)")
 	gnoBin := fs.String("gno-bin", env("CAIRNLIGHT_GNO", "gno"), "gno binary for scoring")
 	root := fs.String("gnoroot", os.Getenv("GNOROOT"), "GNOROOT")
 	home := fs.String("gnohome", os.Getenv("GNOHOME"), "GNOHOME")
@@ -498,17 +504,17 @@ func benchRun(args []string, stdout, stderr io.Writer) int {
 	fmt.Fprintf(stdout, "plan: %d tasks x %d arms x %d models = %d task runs, up to %d requests, token budget %d\n",
 		len(tasks), len(arms), len(models), requests, requests**maxTurns, *budget)
 	if !*doRun {
-		fmt.Fprintln(stdout, "not running: this was a plan. Add -run, with ANTHROPIC_API_KEY set, to make real API calls (they cost money).")
+		fmt.Fprintln(stdout, "not running: this was a plan. Add -run, with the API key in the environment, to make real calls. Hosted models can cost money; a local server (-api openai -api-base http://localhost:11434/v1) does not.")
 		return 0
 	}
-	key := os.Getenv("ANTHROPIC_API_KEY")
-	if key == "" {
-		fmt.Fprintln(stderr, "cairnlight bench run: ANTHROPIC_API_KEY is not set")
+	client, err := newAPIClient(*apiStyle, *base, defaultKeyEnv(*apiStyle, *keyEnv))
+	if err != nil {
+		fmt.Fprintln(stderr, "cairnlight bench run:", err)
 		return 2
 	}
 	left := *budget
 	cfg := benchCfg{
-		api:      apiClient{base: *base, key: key, http: &http.Client{Timeout: 3 * time.Minute}},
+		api:      client,
 		cardsDir: *cardsDir, target: target, maxTurns: *maxTurns, maxOut: *maxOut, budget: &left,
 		runner: Runner{Gno: *gnoBin, Root: *root, Home: *home, Timeout: 60 * time.Second, GasCap: 50_000_000},
 	}
@@ -670,4 +676,15 @@ type Baseline struct {
 	Tasks     int    `json:"tasks"`
 	Unchanged int    `json:"unchangedPass"`
 	Oracle    int    `json:"oraclePass"`
+}
+
+// defaultKeyEnv names the environment variable that holds the key.
+func defaultKeyEnv(style, override string) string {
+	if override != "" {
+		return override
+	}
+	if style == apiOpenAI {
+		return "LLM_API_KEY"
+	}
+	return "ANTHROPIC_API_KEY"
 }

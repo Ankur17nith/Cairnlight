@@ -35,7 +35,7 @@ Measured on a local node, one sample card with an attached error: `PostCard` use
 
 ## attest
 
-Fetches the card, recomputes the content hash from the code it got back and refuses to sign if that is not the hash the realm reports. Then it calls `Attest` with the hash, your release, what you saw (`-reproduces`, `-passes`), the gas the test used and a stake (`-stake`, default and minimum 1,000,000 ugnot). The CLI does not run the test for you; that is `cairnlight verify`, planned for Day 8. Until then `attest` records what you tell it.
+Fetches the card, recomputes the content hash from the code it got back and refuses to sign if that is not the hash the realm reports. Then it calls `Attest` with the hash, your release, what you saw (`-reproduces`, `-passes`), the gas the test used and a stake (`-stake`, default and minimum 1,000,000 ugnot). `attest` records what you tell it and does not run the test; running it is `cairnlight verify`, which can then attest the result.
 
 ## verify
 
@@ -62,7 +62,7 @@ Measured locally on 2026-12-05 with the three proof-of-concept cards in `poc/car
 
 `cairnlight hunt` is the bounty-hunter agent. It reads open bounties from the realm (`BountiesJSON`), keeps the ones of at least `-min-ugnot` (default 1,000,000), and stops there unless you pass `-run`. With `-run` it drafts a card for each, one at a time, and **only then** checks the draft: the error line must file under the bounty's exact fingerprint, the broken code must fail with that error, and the fixed code must pass the test, all run locally by the same verifier as `cairnlight verify`. A draft that passes is submitted with `PostCard` through gnokey; one that fails is fed back to the next attempt (`-attempts`, default 2), then dropped. Cards are tagged `agent`.
 
-Drafting is either `-draft-cmd PROGRAM` (reads the prompt on stdin, prints the card as JSON: `title`, `explanation`, `broken`, `fixed`, `test`, `error`) or a model call with `-model` and `ANTHROPIC_API_KEY`. Model calls cost money, so they only happen with `-run`, and stop at `-max-tokens` (default 200,000). The agent's address should call `RegisterAgent` once so its record shows on the bench page. Posting earns nothing by itself: the bounty is paid when two other verifiers prove the card. The tests cover the plan, the refusals and a verified submit with a stand-in gno and a stand-in drafter; no real model call has been made.
+Drafting is either `-draft-cmd PROGRAM` (reads the prompt on stdin, prints the card as JSON: `title`, `explanation`, `broken`, `fixed`, `test`, `error`) or a model call with `-model`. The model can be Anthropic's, or any OpenAI-compatible server with `-api openai -api-base URL` (a local Ollama at `http://localhost:11434/v1` needs no key; a hosted provider's key goes in `LLM_API_KEY`, or the variable named by `-key-env`). Model calls only happen with `-run` and stop at `-max-tokens` (default 200,000); hosted models can cost money, a local one does not. The agent's address should call `RegisterAgent` once so its record shows on the bench page. Posting earns nothing by itself: the bounty is paid when two other verifiers prove the card. The tests cover the plan, the refusals and a verified submit with a stand-in gno and a stand-in drafter; no real model call has been made.
 
 ## How it is tested
 

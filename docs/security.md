@@ -35,6 +35,6 @@ What can go wrong, what stops it, and what does not. Written 2026-12-10, from th
 
 ## Secrets
 
-The deploy script reads the key only from `CAIRNLIGHT_DEPLOY_MNEMONIC`. No key, mnemonic or token is in the repository or its history. The API key for the bench is read from `ANTHROPIC_API_KEY` and only used with `-run`.
+The deploy script reads the key only from `CAIRNLIGHT_DEPLOY_MNEMONIC`. No key, mnemonic or token is in the repository or its history. The benchmark's and hunter's model key is read from the environment (`ANTHROPIC_API_KEY`, or `LLM_API_KEY` for other providers) and only used with `-run`. A key is never written to the transcripts or results.
 
 Report problems as described in [`../SECURITY.md`](../SECURITY.md).
