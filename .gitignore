@@ -18,3 +18,4 @@ work/
 # pinned gno toolchain and local caches
 .tools/
 bin/
+dist-wallet/

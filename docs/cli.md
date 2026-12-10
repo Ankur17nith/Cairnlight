@@ -58,6 +58,12 @@ Measured locally on 2026-12-05 with the three proof-of-concept cards in `poc/car
 
 `cairnlight mcp -cards DIR` serves diagnose, search and verify to an AI agent over stdio; see [`mcp.md`](mcp.md).
 
+## hunt
+
+`cairnlight hunt` is the bounty-hunter agent. It reads open bounties from the realm (`BountiesJSON`), keeps the ones of at least `-min-ugnot` (default 1,000,000), and stops there unless you pass `-run`. With `-run` it drafts a card for each, one at a time, and **only then** checks the draft: the error line must file under the bounty's exact fingerprint, the broken code must fail with that error, and the fixed code must pass the test, all run locally by the same verifier as `cairnlight verify`. A draft that passes is submitted with `PostCard` through gnokey; one that fails is fed back to the next attempt (`-attempts`, default 2), then dropped. Cards are tagged `agent`.
+
+Drafting is either `-draft-cmd PROGRAM` (reads the prompt on stdin, prints the card as JSON: `title`, `explanation`, `broken`, `fixed`, `test`, `error`) or a model call with `-model` and `ANTHROPIC_API_KEY`. Model calls cost money, so they only happen with `-run`, and stop at `-max-tokens` (default 200,000). The agent's address should call `RegisterAgent` once so its record shows on the bench page. Posting earns nothing by itself: the bounty is paid when two other verifiers prove the card. The tests cover the plan, the refusals and a verified submit with a stand-in gno and a stand-in drafter; no real model call has been made.
+
 ## How it is tested
 
 - `go test ./cmd/cairnlight`: a fake node answering `abci_query`, ranking, exit codes, dry-run and the size limits.

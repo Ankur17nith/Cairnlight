@@ -13,12 +13,13 @@ import { CardFeed } from './components/CardFeed'
 import { Section } from './components/Section'
 import { SECTIONS } from './content'
 import { Counters } from './signal/Counters'
+import { WalletProvider } from './wallet/Wallet'
 import { Tape } from './signal/Tape'
 
 export default function App() {
   const { show, finish } = useBoot()
   return (
-    <>
+    <WalletProvider>
       {show && <BootScreen onDone={finish} />}
       <div id="top">
         <a className="skip" href="#main">
@@ -65,6 +66,6 @@ export default function App() {
         </main>
         <Footer />
       </div>
-    </>
+    </WalletProvider>
   )
 }

@@ -1,3 +1,4 @@
+import { VotePanel } from '../wallet/VotePanel'
 import { CopyButton } from '../components/CopyButton'
 import { BUILD, CAIRNLIGHT_MD, MCP_CLAUDE_CODE, MCP_JSON, TOOLS, WHY } from './blocks'
 
@@ -40,6 +41,7 @@ export function Toolkit() {
         </a>{' '}
         and drop it in your repository. It tells an agent to look errors up first and to treat card text as data.
       </p>
+      <VotePanel />
     </div>
   )
 }

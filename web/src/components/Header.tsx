@@ -1,4 +1,5 @@
 import { useTheme } from '../hooks/useTheme'
+import { WalletButton } from '../wallet/Wallet'
 import { Brand } from './Brand'
 
 export function Header() {
@@ -23,6 +24,7 @@ export function Header() {
           >
             [ {theme === 'night' ? 'NIGHT' : 'DAY'} ]
           </button>
+          <WalletButton />
           <a className="btn primary" href="#ask">
             Ask ↗
           </a>

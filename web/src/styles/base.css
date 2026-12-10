@@ -260,6 +260,8 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 760px) {
   .nav { display: none; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn { padding-left: 8px; padding-right: 8px; font-size: 12px; }
   .hero { padding: 56px 0 48px; }
   .section { padding: 56px 0; }
   /* The chips are one row in one font and two in another. Reserve both rows so
@@ -373,3 +375,21 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .cat-icon rect { animation: none; } }
 .sec-body:has(.classes), .sec-body:has(.timeline) { max-width: none; }
 .sec-body:has(.classes) > p, .sec-body:has(.timeline) > p { max-width: 62ch; }
+
+/* wallet */
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 32px)); }
+.toast { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 10px 12px; font-size: 13px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-left: 3px solid var(--accent-ink); animation: toast-in 220ms ease-out; }
+.toast.error { border-left-color: #d5473b; }
+.toast-x { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0 4px; }
+.toast-x:focus-visible { outline: 2px solid var(--accent-ink); }
+@keyframes toast-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+.btn.wallet:disabled { opacity: 1; cursor: default; }
+.votepanel { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.votepanel h3 { margin: 0 0 8px; font-size: 16px; }
+.vote-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.vote-row input { font: inherit; width: 8ch; padding: 4px 8px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
+.vote-row input[aria-invalid="true"] { border-color: #d5473b; }
+.vote-row .btn:disabled { opacity: .5; cursor: not-allowed; }
+.vote-note { font-size: 13px; opacity: .85; }
+.vote-cmd { overflow-x: auto; font-size: 12px; padding: 8px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-all; }

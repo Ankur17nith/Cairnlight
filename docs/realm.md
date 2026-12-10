@@ -146,7 +146,13 @@ Anyone locks GNOT on an exact fingerprint with `FundBounty`; others can top it u
 - Dust: contributions under 1,000,000 ugnot are refused, and a bounty has at most 50 funders so it stays cheap to refund.
 - It matches the fingerprint string exactly. A bounty on `gno:typecheck:1ba61c8e/crossing` is not released by a card filed under the class alone.
 
+## Hunter agents
+
+`RegisterAgent(name)` flags the caller as a program, once per address. The flag is self-declared, so every page says "declared"; the realm cannot tell a bot from a person. What it can count is the record: cards the address posted, how many were proven by two other verifiers, and the bounty author share it was paid. These come from the normal settlement path, so an agent gets no shortcut: it earns only when independent verifiers prove its card. `Render("bench")` lists agents under the benchmark table. `BountiesJSON(limit)` and `AgentJSON(addr)` give the CLI parseable reads. Up to 100 agents, names 1 to 40 bytes.
+
 ## Measured
+
+Gas and storage deposit per call, from a local node, are in [`measurements.md`](measurements.md).
 
 From `gno test -v` on v1.8.0, which counts VM gas. These are the VM's numbers, not
 a real transaction's, and a real call also pays for storage and signature
