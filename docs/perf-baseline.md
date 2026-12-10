@@ -53,12 +53,12 @@ JS is 49.6 kB gzipped (up from 47.8 kB), CSS 9.9 kB.
 
 ### A regression this caught
 
-The first re-measure after FE-2 scored **87 on mobile, with a layout shift of 0.242**, three runs in a row. The Day 1 baseline had been 99 and 0.001.
+The first re-measure after FE-2 scored **87 on mobile, with a layout shift of 0.242**, three runs in a row. The first baseline had been 99 and 0.001.
 
 I first suspected the new chip, which changes text when the chain answers. Measuring showed the headline didn't move at all between the "connecting" and "live" states, at phone or desktop width. The real cause, found by recording the browser's own layout-shift entries on a throttled load (`scripts/web-layout-shift.cjs`):
 
 - In the fallback font the three status chips wrapped onto two lines. When Pixelify Sans loaded they fit on one, so the headline, paragraph, buttons and sample box all jumped up 35 px together.
-- Day 1 passed only because its chips were short enough to fit on one line even in the fallback font. The longer "connecting to onyx-1…" text tipped it over.
+- The first baseline passed only because its chips were short enough to fit on one line even in the fallback font. The longer "connecting to onyx-1…" text tipped it over.
 
 The fix doesn't depend on which font is showing: chips can't wrap inside themselves, and on narrow screens the row reserves the height of two lines. Layout shift went from 0.242 to 0.015. The 0.015 left is one chip moving from the second row to the first when the font arrives; nothing below it moves.
 
@@ -118,7 +118,7 @@ Intro playing, single runs.
 
 JS is 56.8 kB gzipped (from 55.6 kB). Mobile total blocking time went from 90 ms to 130 ms, which cost one point of performance; I have not looked into what part of the page does it. The grid is below the fold and reveals on scroll, so it adds nothing to the first paint.
 
-## Re-measured on 2026-12-10 (Day 14, after the wallet layer, Ask form and FAQ)
+## Re-measured on 2026-12-10 (after the wallet layer, Ask form and FAQ)
 
 Production build, `vite preview`, Lighthouse 12.8.2, headless Chromium, default throttling, first-visit intro playing. Single runs, so read them as a range.
 
@@ -129,7 +129,7 @@ Production build, `vite preview`, Lighthouse 12.8.2, headless Chromium, default 
 | Mobile, run 3 | 96 | | | | 2.2 s | 90 ms | 0 |
 | Desktop | 100 | | | | 0.5 s | 0 ms | 0.015 |
 
-Mobile performance moved from 99 to 100 earlier to 94 to 96 now. TBT is what changed, and it varies a lot between runs on this machine, so I would not blame any one feature without a controlled comparison, which I have not done. JS is 68,956 bytes gzip in the main chunk plus 5,016 for the seed cards, against the 150 KB budget (it was about 65.5 KB at Day 12; the wallet layer, Ask form and FAQ are the difference).
+Mobile performance moved from 99 to 100 earlier to 94 to 96 now. TBT is what changed, and it varies a lot between runs on this machine, so I would not blame any one feature without a controlled comparison, which I have not done. JS is 68,956 bytes gzip in the main chunk plus 5,016 for the seed cards, against the 150 KB budget (it was about 65.5 KB before the wallet layer, Ask form and FAQ are the difference).
 
 Accessibility: `scripts/web-a11y-check.cjs` runs axe-core 4.10.2 (WCAG 2 A/AA, 2.1 A/AA and best-practice rules) over the full page in night and day themes at 1280 and 375 px. It found one real problem on the first run (the notes under the vote panel were faded with `opacity`, 5 nodes failing contrast in the day theme); fixed, and all four combinations now report no violations. axe finds roughly a third of accessibility problems at most. I have not tested with a screen reader.
 

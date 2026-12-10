@@ -9,7 +9,7 @@ export interface CardsResult {
 
 /**
  * The cards the site shows. Until a realm is deployed (and the chain reader is
- * written, Day 6 and 7) this is the fixtures. The shape stays the same, so the
+ * written) this is the fixtures. The shape stays the same, so the
  * components don't change when it switches.
  */
 export function useCards(): CardsResult {

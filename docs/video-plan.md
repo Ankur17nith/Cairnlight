@@ -5,7 +5,6 @@ The script with exact commands is [`demo-script.md`](demo-script.md). This page 
 ## What is blocked
 
 - **Style reference.** The plan said to get it first. Until it exists, the cut below is plain screen capture with voice-over, which is the safe default and easy to restyle.
-- **The planning tool.** The plan named `brag-slim` (`brag-plan.md`). It is not available in this environment, so the plan below is written by hand. If you have it, feed it the shot list in the script.
 - **Anything on onyx-1.** No deployment, so no gnoweb capture of a live realm. The shots use a local node and say so in their captions.
 
 ## Capture list

@@ -13,7 +13,7 @@ export const FACTS: Fact[] = [
   { value: 2367, label: 'error templates extracted from gno v1.8.0', source: 'docs/fingerprint-coverage.md' },
   { value: 58, label: 'real error outputs in the corpus', source: 'docs/fingerprint-coverage.md' },
   { value: 80, label: 'inputs checked Go against the Gno VM', source: 'docs/gno-port.md' },
-  { value: 0, label: 'cards on-chain (not deployed yet)', source: 'docs/PLAN.md' },
+  { value: 0, label: 'cards on-chain (not deployed yet)', source: 'docs/STATUS.md' },
 ]
 
 /** Lines for the scrolling tape. Plain statements of what exists. */

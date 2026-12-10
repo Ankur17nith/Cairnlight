@@ -1,6 +1,6 @@
 # How well do the templates cover real errors?
 
-Measured 2026-11-30 (Day 2). Everything below is reproducible with `make coverage`. The tables further down are generated; this part is written by hand, because how the numbers were arrived at matters as much as the numbers.
+Measured 2026-11-30. Everything below is reproducible with `make coverage`. The tables further down are generated; this part is written by hand, because how the numbers were arrived at matters as much as the numbers.
 
 ## What is being measured
 

@@ -1,10 +1,10 @@
 # Submission pack
 
-Prepared 2026-12-10. **I have not submitted anything, tagged a release or posted anywhere. The owner does those.** Submissions close 2026-12-18 01:00 UTC (06:30 IST).
+Prepared 2026-12-10, updated after the repository clean-up. **I have not submitted anything, tagged a release or posted anywhere. The owner does those.** Submissions close 2026-12-18 01:00 UTC (06:30 IST).
 
 ## Rules check, against what exists today
 
-The rules, as I recorded them in [`research/hackathon-ideas.md`](research/hackathon-ideas.md) (section 6). I could not re-read the official page from this environment, so check this list against the hackathon page before submitting.
+The rules as I understood them. I could not re-read the official page from this environment, so check this list against the hackathon page before submitting.
 
 | Rule | State | What is needed |
 |---|---|---|
@@ -22,7 +22,7 @@ The rules, as I recorded them in [`research/hackathon-ideas.md`](research/hackat
 1. Make the repo public.
 2. Deploy to onyx-1 (needs the key and namespace), record the realm path, then run `scripts/dev-seed.sh` or `cairnlight seed -post` to load the starter cards. Put the real path in the README and in `VITE_REALM`.
 3. Re-run the measurements in [`measurements.md`](measurements.md) on onyx-1 and replace the local figures. Do not leave the local ones labelled as onyx-1.
-4. Optional: run the benchmark (`docs/bench.md`) with your key and a spend cap, and only then quote a number.
+4. Optional: run the benchmark ([`bench.md`](bench.md)) on a model you can reach. A local Ollama or a free-tier hosted key costs nothing; only then quote a number.
 5. Record the video, deploy the static site ([`deploy-site.md`](deploy-site.md)), tag `v0.1.0`:
 
    ```bash

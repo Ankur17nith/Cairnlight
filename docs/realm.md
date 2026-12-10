@@ -12,7 +12,7 @@ script rewrites that, and the `errfp` import, to the deployer's namespace.
 A **card** is broken code, fixed code, a test, one or more errfp fingerprints, tags
 and the Gno version the author wrote it against. Its `ContentHash` is the
 SHA-256 of the three files, each length-prefixed, so moving a character from one
-file to the next changes the hash. Day 5 attestations will sign that hash.
+file to the next changes the hash. Attestations sign that hash.
 
 A **question** is an error somebody hit with no fix yet. The realm runs the raw
 output through `errfp.Primary` and stores the normalized line and its hash, so
@@ -125,7 +125,7 @@ script-run attempt is refused in `gno/integration/proof_flow.txtar.head`.
   call the real entry points and check the error text.
 - **Rendering.** `Render` prints two counts and fixed text. It writes nothing a
   caller typed, so there is nothing to inject. The pages that show card text
-  (Day 6) will go through the sanitizer.
+  go through the sanitizer.
 - **Unbounded growth.** Every string has a cap, lists have a cap, lookups scan at
   most 500 index entries. Nothing deletes, and nothing is stored per call that a
   caller can inflate beyond the caps.
@@ -191,7 +191,7 @@ checks, which I have not been able to measure without a funded key.
   normalizer keeps identifiers, so `declared and not used: total` and
   `declared and not used: count` are different errors on-chain. Matching the
   whole class needs the template table, which is off-chain; the CLI and site
-  will do that (Day 7 and later) and search by the class key.
+  will do that and search by the class key.
 - `AttachError` is a claim by the card's author, and the error text is not
   inside the content hash, so attestations do not cover it.
 - The class key on a question is trusted, not checked. Someone can file a

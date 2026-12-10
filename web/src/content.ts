@@ -9,7 +9,6 @@ export interface SectionContent {
 
 export const REPO_URL = 'https://github.com/Ankur17nith/cairnlight'
 
-// Page order mirrors docs/frontend-reference.md.
 export const SECTIONS: SectionContent[] = [
   {
     id: 'errors',

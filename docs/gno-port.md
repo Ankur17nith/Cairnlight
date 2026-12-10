@@ -1,6 +1,6 @@
 # errfp inside Gno
 
-Done 2026-11-30 (Day 3). The normalizer runs inside the Gno VM, checked against the Go version on 80 inputs. It is **not deployed yet**: that needs a funded key and a namespace from the owner (see `docs/deploy-onyx.md`).
+Done 2026-11-30. The normalizer runs inside the Gno VM, checked against the Go version on 80 inputs. It is **not deployed yet**: that needs a funded key and a namespace from the owner (see `docs/deploy-onyx.md`).
 
 ## What runs on-chain, and what doesn't
 
