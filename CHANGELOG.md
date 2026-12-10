@@ -1,37 +1,30 @@
 # Changelog
 
-No release has been tagged. This is the build history by plan day, newest first. Dates are when the work was done.
+All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). There is no tagged release yet, so everything is under Unreleased.
 
-## Day 15, 2026-12-10 (prepared; owner steps remain)
+## [Unreleased]
 
-- Submission pack, video plan, site deploy notes, a social preview image and link-preview tags. No video, tag, deploy or submission: see [`docs/submission.md`](docs/submission.md).
+### Added
 
-## Day 14, 2026-12-10
+- **Error fingerprinting** (`p/errfp`): normalizes `gno` output and derives stable IDs of the form `gno:<category>:<hash>/<subject>` from 2,367 message templates extracted from Gno v1.8.0 and Go's type checker. A byte-for-byte copy runs inside the Gno VM (`gno/p/errfp/v0`), checked against the Go version on 80 inputs. Coverage is measured in `docs/fingerprint-coverage.md`.
+- **The realm** (`gno/r/cairnlight/v0`): cards, questions and links; the proof protocol (two matching attestations from non-authors, a 1 GNOT stake, slashing, pull payments); votes, accepted answers and reputation; per-address rate limits; proof-bounties that pay out when a card is proven; per-release drift runs; benchmark results; declared hunter agents with posted, proven and earned counts; gnoweb pages for all of it; JSON read functions for the CLI.
+- **The CLI** (`cmd/cairnlight`): `why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`. Reads go over JSON-RPC; writes go through `gnokey`, so the program never holds a key. `verify` runs a card in a throwaway module with a scrubbed environment, a timeout and a gas cap.
+- **36 starter cards** (`cards/`), each proven on Gno v1.8.0; four are bugs in v1.7.1 that v1.8.0 fixed. `make matrix` compares two releases.
+- **MCP server** (`cairnlight mcp`) with `cairnlight_diagnose`, `cairnlight_search` and `cairnlight_verify`: a proven-only filter, trust labels, and card text returned only as data.
+- **Cairnlight-Bench**: 20 tasks, three arms, scoring by `gno test`, a token budget, a realm function and page. The harness talks to Anthropic's Messages API or to any OpenAI-compatible server, including a local one, so no particular provider is needed. No model has been run yet.
+- **Hunter agent** (`cairnlight hunt`): reads open bounties, drafts a card, verifies it locally against the bounty's exact fingerprint, then submits.
+- **The site** (`web/`): lookup, cards with side-by-side diffs, proof timeline, drift slider, verifier avatars, benchmark section, toolkit, wallet layer (Adena or a copyable `gnokey` command), Ask form, FAQ. Lighthouse 94 to 96 mobile and 100 desktop; axe-core reports no violations in both themes at desktop and phone width.
+- Measured gas and storage deposit per call on a local node (`docs/measurements.md`).
+- Project files: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `NOTICE.md`, issue and pull-request templates, CODEOWNERS, Dependabot, CI, CodeQL and a secret-scan workflow.
 
-- Site: Ask form, FAQ, footer links.
-- axe-core accessibility check in four configurations, one real contrast failure fixed; Lighthouse re-measured.
-- Docs: architecture, threat model, benchmark method, contributing, security policy, demo script; README rewritten.
+### Changed
 
-## Day 13, 2026-12-10
+- The benchmark and hunter accept `-api openai -api-base URL` for any OpenAI-compatible provider; the key comes from `LLM_API_KEY` (or `-key-env`) and is not needed for a local server.
 
-- Realm: `RegisterAgent` (self-declared agents), per-agent posted, proven and earned counts, `BountiesJSON`, `AgentJSON`, a "Hunter agents" table on `Render("bench")`.
-- CLI: `cairnlight hunt`, which reads open bounties, drafts a card, verifies it locally against the exact fingerprint and only then submits. Plan-only without `-run`.
-- Measured gas and storage deposit per call on a local node: [`docs/measurements.md`](docs/measurements.md).
-- Stress and error-path tests in the realm.
-- Site: wallet layer with Adena detection, toasts and a `gnokey` fallback; a vote panel. Tested against a mock wallet only.
+### Removed
 
-## Day 12, 2026-12-09
+- Internal planning notes, competitor research and a study of another site's design, which did not belong in a project repository.
 
-- Cairnlight-Bench: 20 tasks, three arms, scoring by `gno test`, a token budget, a realm function and page, a site section. No model has been run.
+### Known limits
 
-## Day 11, 2026-12-08
-
-- `cairnlight mcp`: an MCP server with diagnose, search and verify; a proven-only filter; trust labels; card text as data. A repair-loop script. Toolkit section on the site. The 36th card.
-
-## Day 10, 2026-12-07
-
-- Proof-bounties, drift runs and a drift page, 15 more cards, verifier avatars and a sample leaderboard.
-
-## Days 1 to 9
-
-- Error fingerprinting and its template table (Days 1 to 2), the normalizer inside Gno (3), the realm with the proof protocol (4 to 5), gnoweb pages (6), the command line with `why`, `post`, `attest`, `verify` (7 to 8), the starter cards and their proof (9), and the site shell with the lookup, card view and reveal animations throughout. See [`docs/PLAN.md`](docs/PLAN.md) for each day's account, including what was blocked.
+See the README. Nothing is deployed on a public chain, the site and the MCP server read local cards rather than the realm, and the proof protocol does not resist colluding verifiers.
