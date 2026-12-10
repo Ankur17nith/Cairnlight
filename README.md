@@ -135,9 +135,9 @@ The full walkthrough, with the storage layout and the call order of a settlement
 | Layer | Choice |
 |---|---|
 | Realm and normalizer | Gno v1.8.0 (pinned in `.tools/`), tested also on v1.7.1 |
-| CLI, MCP server, bench | Go 1.25, one dependency (the MCP Go SDK v1.4.1) |
+| CLI, MCP server, bench | Go 1.25, one dependency (the MCP Go SDK v1.9.0) |
 | Site | Vite, React 18, TypeScript, vitest |
-| Browser checks | Playwright scripts in `scripts/web-*-check.cjs`, axe-core 4.10.2 |
+| Browser checks | Playwright scripts in `scripts/web-*-check.cjs`, axe-core 4.14.1 |
 | CI | GitHub Actions: build and test, CodeQL, gitleaks, dependabot |
 | Licenses of everything above | [`NOTICE.md`](NOTICE.md) |
 
