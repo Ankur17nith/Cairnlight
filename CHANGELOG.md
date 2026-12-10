@@ -2,6 +2,10 @@
 
 No release has been tagged. This is the build history by plan day, newest first. Dates are when the work was done.
 
+## Day 15, 2026-12-10 (prepared; owner steps remain)
+
+- Submission pack, video plan, site deploy notes, a social preview image and link-preview tags. No video, tag, deploy or submission: see [`docs/submission.md`](docs/submission.md).
+
 ## Day 14, 2026-12-10
 
 - Site: Ask form, FAQ, footer links.

@@ -82,7 +82,7 @@ scripts/        gate, integration scripts, browser checks, corpus and logo gener
 
 ## Contributing and security
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). The day-by-day plan, with what was blocked each day, is [`docs/PLAN.md`](docs/PLAN.md).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). The day-by-day plan, with what was blocked each day, is [`docs/PLAN.md`](docs/PLAN.md). What is left before this can be submitted, and who has to do it: [`docs/submission.md`](docs/submission.md).
 
 ## License
 
