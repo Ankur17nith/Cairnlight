@@ -22,7 +22,6 @@ As of 2026-12-10. Everything works on a local node and in tests. Nothing is depl
 | Benchmark results for any model | A model to run: a local Ollama needs nothing; a hosted provider needs its free-tier key. See [`bench.md`](bench.md). |
 | A real-wallet transaction from the site | The deployment above and an Adena wallet |
 | The demo video | A recording; see [`video-plan.md`](video-plan.md) |
-| Public repository | The owner switching the repository's visibility |
 
 ## Next
 

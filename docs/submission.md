@@ -9,7 +9,7 @@ The rules as I understood them. I could not re-read the official page from this 
 | Rule | State | What is needed |
 |---|---|---|
 | Deployed on onyx-1, with the link | **Not met.** Nothing is deployed. | A funded onyx-1 key and a namespace. Then `docs/deploy-onyx.md`: deploy `p/errfp`, then the realm, with `CAIRNLIGHT_DEPLOY_MNEMONIC` set on your machine. |
-| Public repo | **Not met: the repository is private** (checked through the GitHub API on 2026-12-10). | Switch `Ankur17nith/Cairnlight` to public in its settings. |
+| Public repo | Met: the repository is public (checked through the GitHub API on 2026-12-10). CodeQL passes on it. | None. |
 | A real Gno realm or package, with tests | Met locally: realm and package, 84 realm unit tests, filetests and two local-node scripts. | |
 | README | Met. | |
 | Demo video | **Not made.** The script is [`demo-script.md`](demo-script.md). | The video style reference, then a recording; see [`video-plan.md`](video-plan.md). |
