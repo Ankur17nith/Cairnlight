@@ -8,7 +8,7 @@
 [![CodeQL](https://github.com/Ankur17nith/Cairnlight/actions/workflows/codeql.yml/badge.svg)](https://github.com/Ankur17nith/Cairnlight/actions/workflows/codeql.yml)
 [![Secret scan](https://github.com/Ankur17nith/Cairnlight/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/Ankur17nith/Cairnlight/actions/workflows/gitleaks.yml)
 ![License MIT](https://img.shields.io/badge/license-MIT-blue)
-![Go 1.24](https://img.shields.io/badge/go-1.24-00ADD8)
+![Go 1.25](https://img.shields.io/badge/go-1.25-00ADD8)
 ![Gno v1.8.0](https://img.shields.io/badge/gno-v1.8.0-5a4fcf)
 ![Status](https://img.shields.io/badge/status-pre--alpha%2C%20testnet%20only-orange)
 
@@ -58,7 +58,7 @@ I built this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-
 
 ## Try it in two minutes
 
-You need Go 1.24+ (use the latest patch release; CI builds with 1.26) and Python 3. No Gno toolchain is needed for this. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
+You need Go 1.25+ (use the latest patch release; CI builds with 1.26) and Python 3. No Gno toolchain is needed for this. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
 
 ```bash
 git clone https://github.com/Ankur17nith/Cairnlight && cd Cairnlight
@@ -135,7 +135,7 @@ The full walkthrough, with the storage layout and the call order of a settlement
 | Layer | Choice |
 |---|---|
 | Realm and normalizer | Gno v1.8.0 (pinned in `.tools/`), tested also on v1.7.1 |
-| CLI, MCP server, bench | Go 1.24, one dependency (the MCP Go SDK v1.4.0) |
+| CLI, MCP server, bench | Go 1.25, one dependency (the MCP Go SDK v1.4.1) |
 | Site | Vite, React 18, TypeScript, vitest |
 | Browser checks | Playwright scripts in `scripts/web-*-check.cjs`, axe-core 4.10.2 |
 | CI | GitHub Actions: build and test, CodeQL, gitleaks, dependabot |

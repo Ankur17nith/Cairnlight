@@ -4,7 +4,7 @@ The most useful contribution is a card: a Gno error you hit, the smallest code t
 
 ## Set up
 
-You need Go 1.24 or later and Python 3. For anything that runs `gno` you also need the pinned toolchain:
+You need Go 1.25 or later and Python 3. For anything that runs `gno` you also need the pinned toolchain:
 
 ```bash
 make toolchain      # builds gno v1.8.0 into .tools/ (needs a few GB of memory and a few minutes)

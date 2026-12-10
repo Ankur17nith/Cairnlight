@@ -25,7 +25,7 @@ What can go wrong, what stops it, and what does not. Written 2026-12-10, from th
 | The admin posts false drift or bench results | Pages say the realm cannot check them and show the hash of the results file. | The admin is trusted for `PostRuns`, `PostBench` and `TargetVersion`. Nothing else is privileged. |
 | An agent poses as a person, or the reverse | Nothing: `RegisterAgent` is self-declared and pages say "declared". | |
 | Wallet phishing through the site | The site only builds the same `Vote` and `Ask` calls shown as a `gnokey` command beside it; the wallet shows the call before signing. | The wallet code has only been tested against a mock. |
-| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities on 2026-12-10. The Go side has one dependency, the MCP SDK v1.4.0 (1.1.0 had a published advisory, GO-2026-5771; fixed 2026-12-10). | `npm audit` shows 6 in dev tooling (vitest, esbuild, the dev server); not shipped. |
+| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities on 2026-12-10. The Go side has one dependency, the MCP SDK v1.4.1 (1.1.0 had a published advisory, GO-2026-5771 and GO-2026-4773; fixed 2026-12-10). | `npm audit` shows 6 in dev tooling (vitest, esbuild, the dev server); not shipped. |
 
 ## Things I decided not to build
 

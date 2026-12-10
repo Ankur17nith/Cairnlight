@@ -1,6 +1,6 @@
 # The MCP server
 
-`cairnlight mcp` is a Model Context Protocol server over stdio, built on the official Go SDK (`modelcontextprotocol/go-sdk` v1.4.0). It lets an AI coding agent look an error up in Cairnlight and get a fix that was run, instead of guessing from training data.
+`cairnlight mcp` is a Model Context Protocol server over stdio, built on the official Go SDK (`modelcontextprotocol/go-sdk` v1.4.1). It lets an AI coding agent look an error up in Cairnlight and get a fix that was run, instead of guessing from training data.
 
 ```
 cairnlight mcp -cards /path/to/cairnlight/cards      # serve the cards in a folder
