@@ -167,6 +167,7 @@ func releaseBounties(card *Card, winners []*Attestation) {
 		share := pot / int64(len(winners))
 		rest := pot - share*int64(len(winners))
 		credit(card.Author, authorPart+rest) // the indivisible remainder goes to the author
+		agentEarned(card.Author, authorPart+rest)
 		for _, w := range winners {
 			credit(w.Verifier, share)
 		}

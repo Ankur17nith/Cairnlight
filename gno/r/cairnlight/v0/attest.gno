@@ -143,6 +143,7 @@ func settle(card *Card) {
 	}
 	if card.Status == StatusProven {
 		addRep(card.Author, 1)
+		agentProven(card.Author)
 		provenCount++
 		chain.Emit("CardProven", "id", itoa(int(card.ID)), "version", targetVersion)
 		releaseBounties(card, winners)

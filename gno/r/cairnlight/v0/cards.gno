@@ -57,6 +57,7 @@ func postCard(author address, title, explanation, broken, fixed, test, fingerpri
 		addIndex(cardByTag, t, id)
 	}
 	addIndex(cardByAuthor, author.String(), id)
+	agentPosted(author)
 
 	chain.Emit("CardPosted",
 		"id", itoa(int(id)),

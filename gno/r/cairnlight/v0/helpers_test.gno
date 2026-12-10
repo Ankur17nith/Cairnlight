@@ -54,3 +54,5 @@ const noisyOutput = "gno: downloading gno.land/p/nt/avl/v0\n" +
 	"/home/ana/proj/tipjar.gno:3:8: package std is not in std (/home/ana/go/gnovm/stdlibs/std)\n" +
 	"FAIL    . \t1.18s\n" +
 	"FAIL\n"
+
+func testingSkip() { testing.SkipHeights(rateWindow + 1) }

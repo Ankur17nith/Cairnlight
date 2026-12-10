@@ -115,7 +115,7 @@ func benchPage() string {
 		"These numbers are posted by the realm's admin from `cairnlight bench run`; the realm cannot check them. The hash is of the committed results file.\n\n"
 	runs := BenchRuns(maxListLimit)
 	if len(runs) == 0 {
-		return out + "No runs posted yet.\n\n" + link("Back to the front page", "") + "\n"
+		return out + "No runs posted yet.\n\n" + agentsSection() + link("Back to the front page", "") + "\n"
 	}
 	out += "| Model | Arm | Passed | Rate | Gno | Results hash |\n|---|---|---|---|---|---|\n"
 	for _, r := range runs {
@@ -126,5 +126,5 @@ func benchPage() string {
 		out += "| " + inline(r.Model) + " | " + r.Arm + " | " + itoa(r.Passed) + " of " + itoa(r.Tasks) +
 			" | " + itoa(r.Passed*100/r.Tasks) + "% | " + inline(r.GnoVersion) + " | " + h + " |\n"
 	}
-	return out + "\n" + link("Back to the front page", "") + "\n"
+	return out + "\n" + agentsSection() + link("Back to the front page", "") + "\n"
 }

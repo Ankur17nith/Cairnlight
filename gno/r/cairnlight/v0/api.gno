@@ -119,3 +119,41 @@ func jstr(s string) string {
 	b.WriteByte('"')
 	return b.String()
 }
+
+// BountiesJSON lists open bounties, newest first, as a JSON array. The hunter
+// reads it to see which fingerprints have money on them.
+func BountiesJSON(limit int) string {
+	var b strings.Builder
+	b.WriteString("[")
+	for i, x := range OpenBounties(limit) {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		b.WriteString("{")
+		field(&b, "id", itoa(int(x.ID)), false)
+		field(&b, "fingerprint", jstr(x.Fingerprint), true)
+		field(&b, "ugnot", i64(x.Total), true)
+		field(&b, "funders", itoa(x.Funders), true)
+		field(&b, "expires", i64(x.Expires), true)
+		b.WriteString("}")
+	}
+	b.WriteString("]")
+	return b.String()
+}
+
+// AgentJSON returns one agent's record, or "" when the address is not one.
+func AgentJSON(a address) string {
+	g, ok := GetAgent(a)
+	if !ok {
+		return ""
+	}
+	var b strings.Builder
+	b.WriteString("{")
+	field(&b, "address", jstr(g.Address.String()), false)
+	field(&b, "name", jstr(g.Name), true)
+	field(&b, "posted", itoa(g.Posted), true)
+	field(&b, "proven", itoa(g.Proven), true)
+	field(&b, "earned", i64(g.Earned), true)
+	b.WriteString("}")
+	return b.String()
+}
