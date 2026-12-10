@@ -2,6 +2,12 @@
 
 No release has been tagged. This is the build history by plan day, newest first. Dates are when the work was done.
 
+## Day 14, 2026-12-10
+
+- Site: Ask form, FAQ, footer links.
+- axe-core accessibility check in four configurations, one real contrast failure fixed; Lighthouse re-measured.
+- Docs: architecture, threat model, benchmark method, contributing, security policy, demo script; README rewritten.
+
 ## Day 13, 2026-12-10
 
 - Realm: `RegisterAgent` (self-declared agents), per-agent posted, proven and earned counts, `BountiesJSON`, `AgentJSON`, a "Hunter agents" table on `Render("bench")`.
@@ -9,12 +15,6 @@ No release has been tagged. This is the build history by plan day, newest first.
 - Measured gas and storage deposit per call on a local node: [`docs/measurements.md`](docs/measurements.md).
 - Stress and error-path tests in the realm.
 - Site: wallet layer with Adena detection, toasts and a `gnokey` fallback; a vote panel. Tested against a mock wallet only.
-
-## Day 14, 2026-12-10
-
-- Site: Ask form, FAQ, footer links.
-- axe-core accessibility check in four configurations, one real contrast failure fixed; Lighthouse re-measured.
-- Docs: architecture, threat model, benchmark method, contributing, security policy, demo script; README rewritten.
 
 ## Day 12, 2026-12-09
 
