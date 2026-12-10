@@ -58,7 +58,7 @@ I built this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-
 
 ## Try it in two minutes
 
-You need Go 1.24+ and Python 3. No Gno toolchain is needed for this. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
+You need Go 1.24+ (use the latest patch release; CI builds with 1.26) and Python 3. No Gno toolchain is needed for this. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
 
 ```bash
 git clone https://github.com/Ankur17nith/Cairnlight && cd Cairnlight
