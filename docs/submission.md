@@ -1,0 +1,59 @@
+# Submission pack
+
+Prepared 2026-12-10. **I have not submitted anything, tagged a release or posted anywhere. The owner does those.** Submissions close 2026-12-18 01:00 UTC (06:30 IST).
+
+## Rules check, against what exists today
+
+The rules, as I recorded them in [`research/hackathon-ideas.md`](research/hackathon-ideas.md) (section 6). I could not re-read the official page from this environment, so check this list against the hackathon page before submitting.
+
+| Rule | State | What is needed |
+|---|---|---|
+| Deployed on onyx-1, with the link | **Not met.** Nothing is deployed. | A funded onyx-1 key and a namespace. Then `docs/deploy-onyx.md`: deploy `p/errfp`, then the realm, with `CAIRNLIGHT_DEPLOY_MNEMONIC` set on your machine. |
+| Public repo | **Not met: the repository is private** (checked through the GitHub API on 2026-12-10). | Switch `Ankur17nith/Cairnlight` to public in its settings. |
+| A real Gno realm or package, with tests | Met locally: realm and package, 84 realm unit tests, filetests and two local-node scripts. | |
+| README | Met. | |
+| Demo video | **Not made.** The script is [`demo-script.md`](demo-script.md). | The video style reference, then a recording; see [`video-plan.md`](video-plan.md). |
+| No "Gno" at the start of the name | Met: Cairnlight. | |
+| No faked usage | Met so far: there is no usage. The site labels samples as samples, and the bench shows an empty state. | Do not fund your own cards or verifiers to make numbers appear; the rules treat that as disqualifying. |
+| Testnet only | Met. Nothing touches mainnet. | |
+
+## Order of operations for the owner
+
+1. Make the repo public.
+2. Deploy to onyx-1 (needs the key and namespace), record the realm path, then run `scripts/dev-seed.sh` or `cairnlight seed -post` to load the starter cards. Put the real path in the README and in `VITE_REALM`.
+3. Re-run the measurements in [`measurements.md`](measurements.md) on onyx-1 and replace the local figures. Do not leave the local ones labelled as onyx-1.
+4. Optional: run the benchmark (`docs/bench.md`) with your key and a spend cap, and only then quote a number.
+5. Record the video, deploy the static site ([`deploy-site.md`](deploy-site.md)), tag `v0.1.0`:
+
+   ```bash
+   git tag -a v0.1.0 -m "first submission"
+   git push origin v0.1.0
+   ```
+
+6. Paste the text below into DoraHacks, and submit.
+
+## Text for the submission form
+
+**Name:** Cairnlight
+
+**One line:** Gno error-to-fix cards where a fix only counts once independent verifiers have run it on a specific Gno release.
+
+**The problem.** Gno changes quickly, and the advice for it goes stale within a release or two. When code written for an older release fails, Gno prints something like `package std is not in std` and does not say that `std` was split into `chain`, `chain/runtime` and `chain/banker`. Tutorials, forum answers and AI assistants still give the old answer.
+
+**What it is.** A registry of cards on Gno.land. A card holds broken code, fixed code and a test. Anyone can post one. Verifiers run both on a specific release and attest on-chain with a 1 GNOT stake; two matching attestations from accounts other than the author make the card proven, and the side that was wrong loses its stake to the side that was right. Errors are fingerprinted (paths, line numbers and addresses removed, then matched to one of 2,367 message templates), so the same mistake gets the same ID anywhere. When a release ships, every card is run again and the ones that changed are listed as drift. Anyone can lock GNOT on an error; it is paid out by the realm, with no one in the middle, when a card for it is proven. An MCP server hands proven cards to an AI coding agent as data, and a benchmark is built to measure whether that helps.
+
+**What works today.** 36 starter cards, each proven on Gno v1.8.0 (four are bugs in v1.7.1 that v1.8.0 fixed). The realm with its protocol, bounties, drift and agent registry, with 84 unit tests plus account-level tests on a local node. A command line (`why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`). A site with a lookup, a drift slider and a wallet layer. Measured gas and deposits per call on a local node.
+
+**What does not, yet.** It is not deployed on onyx-1, so there is nothing live to try; the site and the MCP server read local cards, not the chain. The benchmark has not been run on any model, so I make no claim about whether it helps an assistant. The wallet code has only met a mock. The proof protocol does not resist colluding verifiers. These are in the README's known limits.
+
+**Try it.** `git clone`, `go build ./cmd/cairnlight`, and the two-minute lookup in the README. `make gate` runs everything.
+
+**Built with.** Gno (realm and `p/` package), Go (CLI, MCP server on the official SDK, verifier), TypeScript and React (site), Playwright and axe-core for browser and accessibility checks.
+
+**Links.** Repository: https://github.com/Ankur17nith/Cairnlight (after it is public). Realm: (onyx-1 path, once deployed). Video: (link, once recorded).
+
+## Share copy (drafts, not posted)
+
+> Gno says `package std is not in std` and stops there. Cairnlight is a registry of error-to-fix cards where each fix was actually run: two other accounts stake GNOT to say so. Pre-alpha, testnet only, built for the Gnome Tavern hackathon. Repo and demo: (links)
+
+> Every Gno release breaks something. Cairnlight re-runs 36 fixes on both v1.7.1 and v1.8.0 and shows the four that stopped mattering. (screenshot: `docs/screenshots/drift.png`)
