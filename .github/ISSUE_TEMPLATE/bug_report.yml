@@ -1,0 +1,20 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command you ran, what you expected, and the output.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: "`cairnlight` commit, Gno release (for example v1.8.0), OS"
+    validations: { required: true }
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest way to reproduce it

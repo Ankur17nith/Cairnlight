@@ -1,0 +1,21 @@
+name: Card request
+description: A Gno error that has no card yet
+labels: [card]
+body:
+  - type: textarea
+    id: error
+    attributes:
+      label: The error, as printed
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: code
+    attributes:
+      label: Smallest code that prints it
+      render: go
+  - type: input
+    id: version
+    attributes:
+      label: Gno release
+      placeholder: v1.8.0
+    validations: { required: true }

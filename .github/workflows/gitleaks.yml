@@ -1,0 +1,31 @@
+name: secret scan
+
+# gitleaks over the whole git history on every push and pull request, with its
+# default rules. The repository holds no keys; the deploy script reads its key
+# from CAIRNLIGHT_DEPLOY_MNEMONIC and the benchmark reads its API key from the
+# environment. Anything that looks like a secret fails the job.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: install gitleaks
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar -xz -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" version
+      - name: scan the git history
+        run: '"$RUNNER_TEMP/gitleaks" git . --redact --verbose'
