@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { explainError, gnokeyVote, shortAddr, validCardId, voteMessage } from './tx'
+import { askMessage, gnokeyAsk, validAskError, explainError, gnokeyVote, shortAddr, validCardId, voteMessage } from './tx'
 
 describe('wallet tx helpers', () => {
   it('accepts only plain positive card ids', () => {
@@ -30,5 +30,16 @@ describe('wallet tx helpers', () => {
     expect(explainError({ type: 'TRANSACTION_FAILED', message: 'no such card' })).toMatch(/no such card/)
     expect(explainError({ type: 'WEIRD' })).toMatch(/WEIRD/)
     expect(explainError(new Error('boom'))).toMatch(/boom/)
+  })
+  it('builds an Ask call and checks the error text', () => {
+    expect(validAskError('')).toBe(false)
+    expect(validAskError('x'.repeat(513))).toBe(false)
+    expect(validAskError('main.gno:1:1: undefined: x')).toBe(true)
+    const m = askMessage('g1', 'r', ' t ', ' err ', ' b ')
+    expect(m.value.func).toBe('Ask')
+    expect(m.value.args).toEqual(['t', 'b', 'err', '', ''])
+    const c = gnokeyAsk('r', "it's", 'e', '', 'https://rpc')
+    expect(c).toContain("-args 'it'\\''s'")
+    expect(c).toContain("-args '' -args ''")
   })
 })

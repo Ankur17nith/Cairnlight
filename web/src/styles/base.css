@@ -393,3 +393,21 @@ button { font: inherit; color: inherit; }
 .vote-row .btn:disabled { opacity: .5; cursor: not-allowed; }
 .vote-note { font-size: 13px; opacity: .85; }
 .vote-cmd { overflow-x: auto; font-size: 12px; padding: 8px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-all; }
+
+/* ask form, faq, footer links */
+.askform { display: grid; gap: 14px; max-width: 640px; }
+.ask-field { display: grid; gap: 4px; }
+.ask-field label { font-size: 13px; color: var(--muted); }
+.ask-field input, .ask-field textarea { font: inherit; padding: 6px 8px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
+.ask-field input:focus-visible, .ask-field textarea:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 1px; }
+.ask-field textarea[aria-invalid="true"] { border-color: #d5473b; }
+.ask-field small { color: var(--muted); font-size: 12px; }
+.askform .btn { justify-self: start; }
+.askform .btn:disabled { opacity: .5; cursor: not-allowed; }
+.faq { max-width: 720px; display: grid; gap: 0; }
+.faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 500; }
+.faq summary:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+.faq p { margin: 8px 0 0; }
+.footer-links { display: flex; gap: 16px; flex-wrap: wrap; }

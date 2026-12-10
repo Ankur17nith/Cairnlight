@@ -75,6 +75,45 @@ export const SECTIONS: SectionContent[] = [
     code: 'ASK',
     title: 'Ask about an',
     accent: 'error',
-    body: ['Post an error nobody has covered yet, and put GNOT on it if you want it fixed sooner.'],
+    body: ['Post an error nobody has covered yet. Posting is off in this build because nothing is deployed on onyx-1; the form still gives you the exact command.'],
+  },
+  {
+    id: 'faq',
+    index: '09',
+    code: 'FAQ',
+    title: 'Questions',
+    accent: 'people ask',
+    body: [],
+  },
+]
+
+export const FAQ: { q: string; a: string }[] = [
+  {
+    q: 'Is anything live on the chain?',
+    a: 'No. The realm is written and tested on a local node, but it is not deployed on onyx-1: that needs a funded key and a namespace. The cards on this site are the starter set, run on a development machine, and each one says so.',
+  },
+  {
+    q: 'What does "proven" mean?',
+    a: 'Two accounts other than the author each ran the card on a specific Gno release and attested that the broken code reproduces the error and the fixed code passes. It does not mean the fix is the best one, only that it was run.',
+  },
+  {
+    q: 'Could two accounts of mine prove my own card?',
+    a: 'Yes. The realm only requires that the verifiers differ from the author, and a stake of 1 GNOT is a small cost. That is a known limit, not a solved problem. Anyone can re-run a card, and a wrong attestation loses its stake to verifiers who ran it honestly.',
+  },
+  {
+    q: 'Why does it need a stake?',
+    a: 'Without one, attesting costs nothing and a false attestation costs nothing. With one, being wrong loses 1 GNOT to the people who were right.',
+  },
+  {
+    q: 'What happens when a new Gno release comes out?',
+    a: 'Every card is run again on the new release. The ones whose verdict changed are listed as drift. Between v1.7.1 and v1.8.0 four of the 35 cards compared flipped, all from proven to gone, because v1.8.0 fixed the bug.',
+  },
+  {
+    q: 'Does it help an AI assistant write Gno?',
+    a: 'The MCP server gives an agent proven cards as data. I built a benchmark to measure whether it helps, but I have not run it on any model, so I have no number to show. The site says so rather than inventing one.',
+  },
+  {
+    q: 'What does it cost to use?',
+    a: 'Reading and the command line are free. On a local node a card costs about 0.97 GNOT of storage deposit and 12.5 million gas to post, and the attestation that settles it about 2 GNOT. These are not measured on onyx-1.',
   },
 ]

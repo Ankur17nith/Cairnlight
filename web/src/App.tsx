@@ -14,6 +14,8 @@ import { Section } from './components/Section'
 import { SECTIONS } from './content'
 import { Counters } from './signal/Counters'
 import { WalletProvider } from './wallet/Wallet'
+import { AskPanel } from './wallet/AskPanel'
+import { Faq } from './components/Faq'
 import { Tape } from './signal/Tape'
 
 export default function App() {
@@ -58,6 +60,14 @@ export default function App() {
             ) : s.id === 'toolkit' ? (
               <Section key={s.id} {...s} built>
                 <Toolkit />
+              </Section>
+            ) : s.id === 'ask' ? (
+              <Section key={s.id} {...s} built>
+                <AskPanel />
+              </Section>
+            ) : s.id === 'faq' ? (
+              <Section key={s.id} {...s} built>
+                <Faq />
               </Section>
             ) : (
               <Section key={s.id} {...s} />

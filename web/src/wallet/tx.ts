@@ -37,6 +37,34 @@ export function gnokeyVote(realm: string, cardId: string, up: boolean, rpcUrl: s
   ].join(' ')
 }
 
+export function validAskError(s: string): boolean {
+  // The realm needs an error line and caps the text at 512 bytes.
+  const t = s.trim()
+  return t.length > 0 && new TextEncoder().encode(t).length <= 512
+}
+
+export function askMessage(caller: string, realm: string, title: string, errText: string, body: string): MCall {
+  return {
+    type: '/vm.m_call',
+    value: { caller, send: '', pkg_path: realm, func: 'Ask', args: [title.trim(), body.trim(), errText.trim(), '', ''] },
+  }
+}
+
+export function gnokeyAsk(realm: string, title: string, errText: string, body: string, rpcUrl: string, chainId = 'onyx-1'): string {
+  const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`
+  return [
+    'gnokey maketx call',
+    `-pkgpath ${q(realm)}`,
+    '-func Ask',
+    `-args ${q(title.trim())} -args ${q(body.trim())} -args ${q(errText.trim())} -args '' -args ''`,
+    '-gas-fee 1000000ugnot -gas-wanted 50000000',
+    `-chainid ${q(chainId)}`,
+    `-remote ${q(rpcUrl)}`,
+    '-broadcast',
+    'YOUR_KEY_NAME',
+  ].join(' ')
+}
+
 export function shortAddr(a: string): string {
   return a.length > 14 ? `${a.slice(0, 7)}…${a.slice(-4)}` : a
 }
