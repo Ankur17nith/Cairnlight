@@ -19,3 +19,9 @@ work/
 .tools/
 bin/
 dist-wallet/
+!.env.example
+
+# build outputs
+/cairnlight
+/cmd/cairnlight/cairnlight
+/cmd/cairnlight/bench/
