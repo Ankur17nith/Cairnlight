@@ -117,3 +117,20 @@ Intro playing, single runs.
 | Desktop | 100 | 100 | 100 | 100 | 0.005 | 0.3 s | 0 ms | 1.0 s |
 
 JS is 56.8 kB gzipped (from 55.6 kB). Mobile total blocking time went from 90 ms to 130 ms, which cost one point of performance; I have not looked into what part of the page does it. The grid is below the fold and reveals on scroll, so it adds nothing to the first paint.
+
+## Re-measured on 2026-12-10 (Day 14, after the wallet layer, Ask form and FAQ)
+
+Production build, `vite preview`, Lighthouse 12.8.2, headless Chromium, default throttling, first-visit intro playing. Single runs, so read them as a range.
+
+| | Performance | Accessibility | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Mobile, run 1 | 94 | 100 | 100 | 100 | 1.6 s | 270 ms | 0.017 |
+| Mobile, run 2 | 96 | | | | 2.1 s | 140 ms | 0.017 |
+| Mobile, run 3 | 96 | | | | 2.2 s | 90 ms | 0 |
+| Desktop | 100 | | | | 0.5 s | 0 ms | 0.015 |
+
+Mobile performance moved from 99 to 100 earlier to 94 to 96 now. TBT is what changed, and it varies a lot between runs on this machine, so I would not blame any one feature without a controlled comparison, which I have not done. JS is 68,956 bytes gzip in the main chunk plus 5,016 for the seed cards, against the 150 KB budget (it was about 65.5 KB at Day 12; the wallet layer, Ask form and FAQ are the difference).
+
+Accessibility: `scripts/web-a11y-check.cjs` runs axe-core 4.10.2 (WCAG 2 A/AA, 2.1 A/AA and best-practice rules) over the full page in night and day themes at 1280 and 375 px. It found one real problem on the first run (the notes under the vote panel were faded with `opacity`, 5 nodes failing contrast in the day theme); fixed, and all four combinations now report no violations. axe finds roughly a third of accessibility problems at most. I have not tested with a screen reader.
+
+Dependencies: `npm audit --omit=dev` reports 0 vulnerabilities. `npm audit` reports 6 in the dev tooling (vitest, esbuild and the dev server), none shipped to the browser. I have not upgraded them because the fixes are breaking-version bumps of the test runner.

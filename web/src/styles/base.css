@@ -391,7 +391,7 @@ button { font: inherit; color: inherit; }
 .vote-row input { font: inherit; width: 8ch; padding: 4px 8px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
 .vote-row input[aria-invalid="true"] { border-color: #d5473b; }
 .vote-row .btn:disabled { opacity: .5; cursor: not-allowed; }
-.vote-note { font-size: 13px; opacity: .85; }
+.vote-note { font-size: 13px; color: var(--muted); }
 .vote-cmd { overflow-x: auto; font-size: 12px; padding: 8px; border: 1px solid var(--line); white-space: pre-wrap; word-break: break-all; }
 
 /* ask form, faq, footer links */
