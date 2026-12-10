@@ -6,6 +6,11 @@ updates:
   - package-ecosystem: npm
     directory: /web
     schedule: { interval: weekly }
+    # vite, vitest, react and typescript majors have to move together;
+    # do those by hand in one change.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
