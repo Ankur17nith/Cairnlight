@@ -1,0 +1,34 @@
+# Status
+
+As of 2026-12-10. Everything works on a local node and in tests. Nothing is deployed on a public chain.
+
+## Done
+
+- Error fingerprinting in Go and inside the Gno VM, with a measured coverage report.
+- The realm: cards, questions, the proof protocol with stakes and slashing, bounties, drift runs, benchmark results, declared agents, gnoweb pages. 84 unit tests, filetests and two scripts with real accounts on a local node.
+- The CLI: `why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`.
+- 36 cards, each proven on Gno v1.8.0; a v1.7.1 against v1.8.0 comparison.
+- The MCP server with a proven-only filter and card text kept as data.
+- The benchmark harness, with scoring checked without a model (0 of 20 unchanged, 20 of 20 with each card's fix). It talks to Anthropic or to any OpenAI-compatible server, including a local one.
+- The site, with a wallet layer tested against a mock wallet. Lighthouse 94 to 96 on mobile, 100 on desktop; axe reports no violations.
+- Measured gas and storage deposit per call on a local node.
+
+## Blocked, and on what
+
+| Item | Needs |
+|---|---|
+| The realm on onyx-1, and a live link | A funded onyx-1 key (set as `CAIRNLIGHT_DEPLOY_MNEMONIC`) and a registered namespace |
+| Gas and deposits on onyx-1 | The deployment above |
+| Benchmark results for any model | A model to run: a local Ollama needs nothing; a hosted provider needs its free-tier key. See [`bench.md`](bench.md). |
+| A real-wallet transaction from the site | The deployment above and an Adena wallet |
+| The demo video | A recording; see [`video-plan.md`](video-plan.md) |
+| Public repository | The owner switching the repository's visibility |
+
+## Next
+
+1. Deploy to onyx-1 and measure there.
+2. Make the site and the MCP server read the realm, not local files.
+3. Run the benchmark on at least two models, with several samples per task.
+4. An outside review of the realm.
+
+The build history is in [`../CHANGELOG.md`](../CHANGELOG.md).
