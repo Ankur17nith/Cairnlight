@@ -1,71 +1,239 @@
+<div align="center">
+
 # Cairnlight
 
-This is what Gno prints when you run code written for an older release:
+**A registry of Gno error-to-fix cards where a fix has to be run before it counts.**
+
+[![CI](https://github.com/Ankur17nith/Cairnlight/actions/workflows/ci.yml/badge.svg)](https://github.com/Ankur17nith/Cairnlight/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Ankur17nith/Cairnlight/actions/workflows/codeql.yml/badge.svg)](https://github.com/Ankur17nith/Cairnlight/actions/workflows/codeql.yml)
+[![Secret scan](https://github.com/Ankur17nith/Cairnlight/actions/workflows/gitleaks.yml/badge.svg)](https://github.com/Ankur17nith/Cairnlight/actions/workflows/gitleaks.yml)
+![License MIT](https://img.shields.io/badge/license-MIT-blue)
+![Go 1.24](https://img.shields.io/badge/go-1.24-00ADD8)
+![Gno v1.8.0](https://img.shields.io/badge/gno-v1.8.0-5a4fcf)
+![Status](https://img.shields.io/badge/status-pre--alpha%2C%20testnet%20only-orange)
+
+</div>
+
+![The site's front page](docs/screenshots/hero.png)
+
+## Contents
+
+- [Cairnlight in 60 seconds](#cairnlight-in-60-seconds)
+- [Try it in two minutes](#try-it-in-two-minutes)
+- [What works, and what does not](#what-works-and-what-does-not)
+- [How it works](#how-it-works)
+- [Architecture](#architecture)
+- [Tech used](#tech-used)
+- [Trust model](#trust-model)
+- [Evidence in numbers](#evidence-in-numbers)
+- [Run the benchmark without Anthropic](#run-the-benchmark-without-anthropic)
+- [Known limits](#known-limits)
+- [Repository](#repository)
+- [Development](#development)
+- [Contributing, security, license](#contributing-security-license)
+
+## Cairnlight in 60 seconds
+
+Running code written for an older Gno release gives you this:
 
 ```
 tipjar.gno:3:8: package std is not in std (…/gnovm/stdlibs/std)
 ```
 
-It doesn't say that `std` was split into `chain`, `chain/runtime` and `chain/banker`. Old tutorials, forum answers and most AI assistants still say `std.PrevRealm()`. Gno moves fast enough that every source of advice goes stale within a release or two.
+It does not say that `std` was split into `chain`, `chain/runtime` and `chain/banker`. Old tutorials, forum answers and most AI assistants still say `std.PrevRealm()`. Gno moves fast enough that advice goes stale within a release or two.
 
-Cairnlight is a registry of error-to-fix cards for Gno.land where a fix has to be **run** before it counts. A card holds broken code, fixed code and a test. Verifiers run both on a specific Gno release and record the result on-chain, with GNOT staked on being right. A cairn is the stack of stones a hiker leaves to say "this way is safe"; a proven card is that, for a compiler error.
+| | |
+|---|---|
+| **Problem** | Advice about Gno errors goes stale between releases, and nothing marks which fix still works. |
+| **What it does** | Stores error-to-fix cards. A card is broken code, fixed code and a test. Verifiers run both on a named Gno release and record the result on-chain, with GNOT staked on being right. |
+| **Who uses it** | Developers who hit an error and want a fix that was run; AI coding agents that call it over MCP; people who run verifiers or post bounties for cards they need. |
+| **Name** | A cairn is the stack of stones a hiker leaves to say "this way is safe". A proven card is that, for a compiler error. |
+| **Security** | Pull payments only, entry points that cannot panic across a crossing call, card text always handled as data. See [Trust model](#trust-model) and [`docs/security.md`](docs/security.md). |
+| **Where it runs** | Tested on a local Gno node. **Not deployed on any public chain.** Target is the onyx-1 test network. Testnet only. |
+| **Trade-off** | Two accounts agreeing is not proof of honesty. The protocol does not resist one person running both accounts (see [Known limits](#known-limits)). |
+| **What is proven** | 36 cards each reproduce their error and pass when fixed, on Gno v1.8.0. The realm passes its tests. The benchmark's scoring is checked without a model. |
+| **What is not done** | No deployment, no benchmark run on any model, no signature from a real wallet. |
 
-![The site's front page](docs/screenshots/hero.png)
-
-**Status, 2026-12-10: built and tested locally, not deployed.** I built this for the Gnome Tavern hackathon (submissions close 2026-12-18). The realm has never run on onyx-1 because that needs a funded key and a namespace I do not have. Everything below that says "tested" was tested on a local node or against a stand-in.
+I built this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18 01:00 UTC).
 
 ## Try it in two minutes
 
-You need Go 1.24+ and Python 3. No Gno toolchain needed for this one. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
+You need Go 1.24+ and Python 3. No Gno toolchain is needed for this. It builds the tool and asks its MCP server about the error above, against the 36 starter cards:
 
 ```bash
-git clone https://github.com/Ankur17nith/cairnlight && cd cairnlight
+git clone https://github.com/Ankur17nith/Cairnlight && cd Cairnlight
 go build -o cairnlight ./cmd/cairnlight
 python3 scripts/mcp-call.py cairnlight_diagnose \
   '{"error":"tipjar.gno:3:8: package std is not in std (/opt/gno/gnovm/stdlibs/std)"}' \
-  -- ./cairnlight mcp -cards cards -no-verify | python3 -c 'import json,sys; [print(c["ref"], "-", c["explanation"]) for c in json.load(sys.stdin)["cards"]]'
+  -- ./cairnlight mcp -cards cards -no-verify
 ```
 
-That prints the `std-import` card and its explanation (about a second on a fresh clone, checked on 2026-12-10). The card's fix is the code under [`poc/fixed/`](poc/fixed). To see the site, `cd web && npm ci && npm run dev`.
+The output is the `std-import` card with its explanation (about a second on a fresh clone, checked 2026-12-10). The fix is the code under [`poc/fixed/`](poc/fixed).
 
-With the pinned toolchain (`make toolchain`, a few minutes and a few GB of memory) you can also prove every card yourself:
+To see the site:
+
+```bash
+cd web && npm ci && npm run dev
+```
+
+With the pinned toolchain (`make toolchain`: a few minutes and a few GB of memory) you can prove every card yourself:
 
 ```bash
 make cards-check     # 36 cards: broken reproduces its error, fixed passes
 make gate            # everything a commit has to pass
 ```
 
-## What is built
+| Drift between two releases | Cards and what each is worth |
+|---|---|
+| ![The drift slider](docs/screenshots/drift.png) | Between Gno v1.7.1 and v1.8.0, 4 of 35 cards flipped from proven to gone. |
 
-| Part | What it does | Where |
+## What works, and what does not
+
+| Part | Status | Where |
 |---|---|---|
-| Fingerprinting | Turns raw `gno` output into a stable ID such as `gno:typecheck:1ba61c8e/crossing`: strips paths, line numbers and addresses, then finds the message template (2,367 extracted from Gno v1.8.0 and Go's type checker). On 17 errors written after it was frozen, 15 matched on first contact. | `p/errfp`, [`docs/fingerprint-coverage.md`](docs/fingerprint-coverage.md) |
-| The normalizer in Gno | The same code compiled as a Gno package, checked against the Go one on 80 inputs. About 12M gas a call. | `gno/p/errfp/v0`, [`docs/gno-port.md`](docs/gno-port.md) |
-| The realm | Cards, questions, the proof protocol (two other accounts attest with a 1 GNOT stake; the wrong side loses it), proof-bounties, drift runs, bench results, declared agents, gnoweb pages. | `gno/r/cairnlight/v0`, [`docs/realm.md`](docs/realm.md) |
-| The command line | `why` (stdin to best card), `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`. Writes go through `gnokey`; it never holds a key. | `cmd/cairnlight`, [`docs/cli.md`](docs/cli.md) |
-| 36 starter cards | Each proven on the pinned gno. Four are bugs in v1.7.1 that v1.8.0 fixed. | `cards/`, [`docs/cards.md`](docs/cards.md) |
-| Drift | `cairnlight matrix` runs every card on two releases. Between v1.7.1 and v1.8.0, 4 of 35 cards flipped, all from proven to gone. | [`docs/cli.md`](docs/cli.md) |
-| MCP server | `cairnlight_diagnose`, `_search` and `_verify` for an AI agent, proven-only by default, with card text returned as data. Serves local cards, not the chain. | [`docs/mcp.md`](docs/mcp.md) |
-| Cairnlight-Bench | 20 tasks, three arms, scored by `gno test`. The scoring is checked (unchanged code 0 of 20, each card's fix 20 of 20). | [`docs/bench.md`](docs/bench.md), [`docs/bench-method.md`](docs/bench-method.md) |
-| Hunter agent | `cairnlight hunt` reads open bounties, drafts a card, verifies it locally and then submits. | [`docs/cli.md`](docs/cli.md) |
-| The site | Vite, React and TypeScript. Lookup, cards, proof timeline, drift slider, bench, toolkit, wallet layer, Ask form, FAQ. Lighthouse 94 to 96 on mobile, 100 on desktop, axe finds nothing; 69 KB of JS gzip. | `web/`, [`docs/perf-baseline.md`](docs/perf-baseline.md) |
+| Error fingerprinting (Go) | Works. 2,367 message templates extracted from Gno v1.8.0 and Go's type checker. | `p/errfp`, [`docs/fingerprint-coverage.md`](docs/fingerprint-coverage.md) |
+| The normalizer inside the Gno VM | Works. Checked against the Go version on 80 inputs. | `gno/p/errfp/v0`, [`docs/gno-port.md`](docs/gno-port.md) |
+| The realm | Works on a local node: cards, questions, proof protocol, bounties, drift runs, bench results, declared agents, gnoweb pages. | `gno/r/cairnlight/v0`, [`docs/realm.md`](docs/realm.md) |
+| Command line | Works: `why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`. Writes go through `gnokey`; it never holds a key. | `cmd/cairnlight`, [`docs/cli.md`](docs/cli.md) |
+| 36 starter cards | Works. Each proven on the pinned Gno. Four are v1.7.1 bugs fixed in v1.8.0. | `cards/`, [`docs/cards.md`](docs/cards.md) |
+| MCP server | Works. `cairnlight_diagnose`, `_search`, `_verify`; proven-only by default. Serves local cards, not the chain. | [`docs/mcp.md`](docs/mcp.md) |
+| Cairnlight-Bench | Harness works, scoring checked. **No model has been run.** | [`docs/bench.md`](docs/bench.md), [`docs/bench-method.md`](docs/bench-method.md) |
+| Hunter agent | Works against a stand-in drafter. No model call has been made. | [`docs/cli.md`](docs/cli.md) |
+| The site | Works. Wallet layer tested against a mock wallet only. | `web/`, [`docs/perf-baseline.md`](docs/perf-baseline.md) |
+| Deployment on onyx-1 | **Not done.** Needs a funded key and a namespace. | [`docs/deploy-onyx.md`](docs/deploy-onyx.md) |
+| Site and MCP reading the realm | **Not done.** They read local files. | [`docs/STATUS.md`](docs/STATUS.md) |
+| Outside review of the realm | **Not done.** | |
+| Mainnet | **Not planned.** Testnet only. | |
 
-Per-call gas and storage deposits, measured on a local node: [`docs/measurements.md`](docs/measurements.md). How the pieces fit: [`docs/architecture.md`](docs/architecture.md). Threat model: [`docs/security.md`](docs/security.md). Build history: [`CHANGELOG.md`](CHANGELOG.md).
+What is left and who has to do it: [`docs/STATUS.md`](docs/STATUS.md) and [`docs/submission.md`](docs/submission.md).
 
-![The drift slider](docs/screenshots/drift.png)
+## How it works
+
+1. **Fingerprint.** `p/errfp` strips paths, line numbers and addresses from raw `gno` output, finds the message template and produces a stable ID such as `gno:typecheck:1ba61c8e/crossing`.
+2. **Post.** Someone posts a card under that ID: broken code, fixed code and a test, with the Gno release it targets.
+3. **Prove.** Two accounts other than the author run the card and attest with a 1 GNOT stake each. If both say it holds, the card is proven. If they disagree, the majority takes the loser's stake.
+4. **Pay.** A bounty on a fingerprint is released to the author of the first proven card. Payouts are credited and pulled with `Withdraw`; nothing is pushed.
+5. **Drift.** `cairnlight matrix` runs every card on two releases. A card that stops reproducing is shown as gone, not silently kept.
+6. **Use.** `cairnlight why` takes an error on stdin and prints the best card. The MCP server gives the same lookup to an AI agent, proven cards only by default.
+
+## Architecture
+
+```
+ raw gno error ─▶ p/errfp (fingerprint) ─▶ card lookup ─▶ fix
+                                              ▲
+ cards/ ─▶ cairnlight verify ─▶ gno test      │
+              │                                │
+              └─▶ gnokey ─▶ realm (cards, attestations, bounties, drift) ─▶ gnoweb
+                                              │
+ AI agent ─▶ cairnlight mcp (local cards) ────┘     site (web/) reads the same cards
+```
+
+The full walkthrough, with the storage layout and the call order of a settlement, is in [`docs/architecture.md`](docs/architecture.md).
+
+## Tech used
+
+| Layer | Choice |
+|---|---|
+| Realm and normalizer | Gno v1.8.0 (pinned in `.tools/`), tested also on v1.7.1 |
+| CLI, MCP server, bench | Go 1.24, one dependency (the MCP Go SDK v1.1.0) |
+| Site | Vite, React 18, TypeScript, vitest |
+| Browser checks | Playwright scripts in `scripts/web-*-check.cjs`, axe-core 4.10.2 |
+| CI | GitHub Actions: build and test, CodeQL, gitleaks, dependabot |
+| Licenses of everything above | [`NOTICE.md`](NOTICE.md) |
+
+## Trust model
+
+- **What the chain checks.** Who called, how much was staked, that an address cannot attest its own card, that each address attests once, and rate limits. Gas and storage deposits are the brake on spam.
+- **What the chain cannot check.** That a verifier really ran the code. It stores their statement.
+- **Money.** Every credit is withdrawn by its owner. A test checks that no call creates or loses money.
+- **Card text.** Cards are untrusted input. The realm escapes them in its pages; the MCP server returns them as data with a length cap; the site renders them as text.
+- **Keys.** The CLI holds none. Writes shell out to `gnokey`. The deploy key is read only from `CAIRNLIGHT_DEPLOY_MNEMONIC`, never from a file in the repository.
+- **Not covered.** Collusion. See below.
+
+Threat model, with each item and the test that covers it: [`docs/security.md`](docs/security.md).
+
+## Evidence in numbers
+
+All numbers measured on 2026-12-10 unless a document says otherwise.
+
+| What | Result |
+|---|---|
+| Go tests | 135, all pass |
+| Realm tests | 84 unit tests, 9 filetests, 2 scripts with real accounts on a local node |
+| Site tests | 127 in 15 files (vitest), plus browser checks for the hero, boot, toolkit, feed, bench, verifiers, drift, wallet and Ask form |
+| Starter cards | 36 proven on v1.8.0; v1.7.1 vs v1.8.0 matrix: 35 cards, 4 flipped to gone |
+| Benchmark scoring | Unchanged code 0 of 20; each card's own fix 20 of 20 |
+| Fingerprint coverage | 39 of 41 on errors used to tune it; 15 of 17 on errors written after it was frozen |
+| Site | Lighthouse mobile 94 to 96, desktop 100; layout shift 0.017 or less; 68,956 bytes of JS gzip against a 150 KB budget; axe clean in 4 configurations |
+| `npm audit --omit=dev` | 0 vulnerabilities |
+| Secret scan | No matches over the full git history (checked 2026-12-10) |
+
+Which test backs which claim:
+
+| Claim | Test |
+|---|---|
+| Two matching attestations prove a card | `TestTwoVerifiersProveACard` |
+| The majority takes the loser's stake | `TestMajorityTakesTheLosersStake` |
+| An address cannot prove its own card | `TestOneAddressCannotProveItsOwnCard` |
+| No call creates or loses money | `TestNothingIsCreatedOrLost`, `TestBountiesNeverCreateOrLoseMoney` |
+| Balance is zeroed before it is sent | `TestWithdrawZeroesBeforeSending` |
+| A bounty releases once | `TestBountyReleasesOnce` |
+| A top-up does not extend a bounty's expiry | `TestBountyTopUpDoesNotExtendExpiry` |
+| Rate limits hold | `TestRateLimits` |
+| Hostile card text cannot break out of a page | `TestHostileTextCannotBreakOutOfTheCardPage`, `TestFenceIsLongerThanAnyBacktickRun` |
+| Readers cannot change stored cards | `TestGetCardReturnsACopy` |
+| Agent counters follow settlement | `TestAgentRecordFollowsSettlement` |
+| Many cards, bounties and agents stay bounded | `TestStressManyCardsBountiesAndAgents` |
+| The MCP server finds a card for every starter card's own error | `TestDiagnoseEveryCardFindsItself` |
+| Card text from MCP stays data | `TestHostileCardTextStaysData` |
+| A verify child process sees no secrets | `TestChildSeesNoSecretsAndLeavesNoFiles` |
+
+Gas and storage deposit per call, measured on a local node (not onyx-1):
+
+| Call | Gas | Storage deposit |
+|---|---|---|
+| `PostCard` (tiny card) | 12.5M | 0.97 GNOT |
+| `Attest` (first) | 11.8M | 0.74 GNOT |
+| `Attest` (second, settles) | 17.7M | 2.07 GNOT |
+| `FundBounty` (top-up) | 10.7M | 0.50 GNOT |
+| `RegisterAgent` | 5.9M | 0.21 GNOT |
+| `Withdraw` | 7.55M | 0.001 GNOT |
+
+Details and caveats: [`docs/measurements.md`](docs/measurements.md).
+
+## Run the benchmark without Anthropic
+
+The benchmark and the hunter agent speak two protocols: the Anthropic Messages API (default) and any OpenAI-compatible chat-completions server. A key is not needed for a local server.
+
+Free and local, with Ollama:
+
+```bash
+ollama pull qwen2.5-coder:7b
+./cairnlight bench run -run -api openai -api-base http://localhost:11434/v1 -model qwen2.5-coder:7b
+```
+
+A hosted OpenAI-compatible provider with a free tier:
+
+```bash
+export LLM_API_KEY=...        # your key; never commit it
+./cairnlight bench run -run -api openai -api-base https://api.groq.com/openai/v1 -model <model>
+```
+
+Without `-run` the command only prints a plan and spends nothing. Small models often do not call tools reliably, which scores as a failure, so treat a first result as a smoke test. Method, arms and scoring: [`docs/bench.md`](docs/bench.md).
 
 ## Known limits
 
-- **Nothing is on a public chain.** The realm passes 84 unit tests, filetests and two scripts with real accounts on a local node. Behaviour on onyx-1 (fees, storage prices, limits) is unmeasured.
-- **The site and MCP server read local files, not the realm.** The site's cards are the starter set and say they have not been attested. The paste-an-error box matches by words, not by fingerprint.
+- **Nothing is on a public chain.** Behaviour on onyx-1 (fees, storage prices, limits) is unmeasured.
+- **The site and MCP server read local files, not the realm.** The site's cards say they have not been attested. The paste-an-error box matches by words, not by fingerprint.
 - **The wallet code is tested against a mock `window.adena`.** I have not signed a transaction with a real wallet.
-- **The benchmark has not been run on any model.** That needs an API key and a spend cap. The site shows an empty state, not an estimate. The hunter agent was tested with a stand-in drafter and has made no model call.
+- **The benchmark has not been run on any model.** The site shows an empty state, not an estimate.
 - **The proof protocol does not resist collusion.** Two addresses controlled by one person can prove a bad card for about 2 GNOT, and the first two matching attestations decide. The chain cannot check that a verifier really ran the code.
 - **The cards are mine.** 36 cards from errors I could reproduce, skewed to compile errors and simple panics. Several share an error class.
 - **Fingerprint IDs change when a Gno release rewords a message.** That is intended, and it is what drift shows.
-- **It targets onyx-1, a test network that can be reset.** Testnet only; nothing here touches mainnet.
+- **No outside audit.** The realm has had my review and tests only.
+- **It targets onyx-1, a test network that can be reset.**
 
-## Layout
+## Repository
 
 ```
 p/errfp/        error normalizer, matcher and fingerprints (Go)
@@ -76,14 +244,26 @@ cards/          the starter cards, one directory each
 bench/          the benchmark tasks and the scoring baseline
 poc/            the proof of concept: three versions of one tiny realm
 web/            the site
-docs/           architecture, security, realm, cli, mcp, bench, measurements, plan
+docs/           architecture, security, realm, cli, mcp, bench, measurements, status
 scripts/        gate, integration scripts, browser checks, corpus and logo generators
+.github/        CI, CodeQL, secret scan, dependabot, issue and PR templates
 ```
 
-## Contributing and security
+The documentation index is [`docs/README.md`](docs/README.md).
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`SECURITY.md`](SECURITY.md). The day-by-day plan, with what was blocked each day, is [`docs/PLAN.md`](docs/PLAN.md). What is left before this can be submitted, and who has to do it: [`docs/submission.md`](docs/submission.md).
+## Development
 
-## License
+```bash
+make toolchain   # pin and build Gno v1.8.0 into .tools/
+make gate        # gofmt, vet, Go tests, realm tests, card proofs, site tests and build, link check
+make help        # every target
+```
 
-MIT. See [LICENSE](LICENSE).
+`make gate` takes several minutes and a few GB of memory. Copy `.env.example` if you need any of the `CAIRNLIGHT_*` variables; it holds no secrets.
+
+## Contributing, security, license
+
+- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md). Conduct: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Reporting a vulnerability: [`SECURITY.md`](SECURITY.md).
+- Release notes: [`CHANGELOG.md`](CHANGELOG.md).
+- License: MIT, see [`LICENSE`](LICENSE). Third-party licenses: [`NOTICE.md`](NOTICE.md).
