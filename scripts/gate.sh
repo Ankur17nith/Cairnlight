@@ -33,4 +33,6 @@ if [ -f web/package.json ] && [ -d web/node_modules ]; then
   echo "== web typecheck, tests, build"
   (cd web && npm run --silent typecheck && npm run --silent test && npm run --silent build)
 fi
+echo "== markdown links"
+python3 -I scripts/check-links.py
 echo "gate ok"
