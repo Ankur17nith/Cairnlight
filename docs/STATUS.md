@@ -12,7 +12,7 @@ As of 2026-12-17. The realm is deployed on onyx-1 and renders; 33 of the 36 star
 - 36 cards, each proven on Gno v1.8.0; a v1.7.1 against v1.8.0 comparison.
 - The MCP server with a proven-only filter and card text kept as data.
 - The benchmark harness, with scoring checked without a model (0 of 20 unchanged, 20 of 20 with each card's fix). It talks to Anthropic or to any OpenAI-compatible server, including a local one.
-- The site, with a wallet layer tested against a mock wallet. Lighthouse 94 to 96 on mobile, 100 on desktop; axe reports no violations.
+- The site, with a wallet layer tested against a mock wallet and once with a real Adena wallet (connect, then one `Ask` that landed on onyx-1 on 2026-12-17). Lighthouse 94 to 96 on mobile, 100 on desktop; axe reports no violations.
 - Measured gas and storage deposit per call on a local node.
 
 ## Blocked, and on what
@@ -21,7 +21,7 @@ As of 2026-12-17. The realm is deployed on onyx-1 and renders; 33 of the 36 star
 |---|---|
 | Gas and deposits for card, proof and bounty calls on onyx-1 | Posting cards from a funded key |
 | Benchmark results for any model | A model to run: a local Ollama needs nothing; a hosted provider needs its free-tier key. See [`bench.md`](bench.md). |
-| A real-wallet transaction from the site | The deployment above and an Adena wallet |
+| More real-wallet coverage (vote, a rejected transaction, another wallet) | An Adena wallet and testnet funds |
 | The demo video | A recording; see [`video-plan.md`](video-plan.md) |
 
 ## Next

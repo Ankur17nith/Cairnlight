@@ -52,7 +52,7 @@ It does not say that `std` was split into `chain`, `chain/runtime` and `chain/ba
 | **Where it runs** | The site is live at [ankur17nith.github.io/Cairnlight](https://ankur17nith.github.io/Cairnlight/) (static, reads local cards). The realm is **deployed on the onyx-1 test network** at `gno.land/r/nym-cairnlight001/cairnlight/v0` (deployed 2026-12-17; 33 of the 36 starter cards posted, all drafts because no two verifiers have attested them). Testnet only. |
 | **Trade-off** | Two accounts agreeing is not proof of honesty. The protocol does not resist one person running both accounts (see [Known limits](#known-limits)). |
 | **What is proven** | 36 cards each reproduce their error and pass when fixed, on Gno v1.8.0. The realm passes its tests. The benchmark's scoring is checked without a model. |
-| **What is not done** | No deployment, no benchmark run on any model, no signature from a real wallet. |
+| **What is not done** | No benchmark run on any model, no attested (proven) card on the chain, and no wallet test beyond one connect and one question. |
 
 I built this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18 01:00 UTC).
 
@@ -99,7 +99,7 @@ make gate            # everything a commit has to pass
 | MCP server | Works. `cairnlight_diagnose`, `_search`, `_verify`; proven-only by default. Serves local cards, not the chain. | [`docs/mcp.md`](docs/mcp.md) |
 | Cairnlight-Bench | Harness works, scoring checked. **No model has been run.** | [`docs/bench.md`](docs/bench.md), [`docs/bench-method.md`](docs/bench-method.md) |
 | Hunter agent | Works against a stand-in drafter. No model call has been made. | [`docs/cli.md`](docs/cli.md) |
-| The site | Works. Wallet layer tested against a mock wallet only. | `web/`, [`docs/perf-baseline.md`](docs/perf-baseline.md) |
+| The site | Works. Wallet layer tested against a mock, and on 2026-12-17 with a real Adena wallet: connect and one `Ask` on onyx-1. | `web/`, [`docs/perf-baseline.md`](docs/perf-baseline.md) |
 | Deployment on onyx-1 | Done 2026-12-17: `gno.land/p/nym-cairnlight001/errfp/v0` and the realm. 33 of the 36 starter cards are posted, all drafts. | [`docs/deploy-onyx.md`](docs/deploy-onyx.md) |
 | Site and MCP reading the realm | **Not done.** They read local files. | [`docs/STATUS.md`](docs/STATUS.md) |
 | Outside review of the realm | **Not done.** | |
@@ -225,7 +225,7 @@ Without `-run` the command only prints a plan and spends nothing. Small models o
 
 - **The realm is on onyx-1 but nearly empty.** It was deployed on 2026-12-17 and holds 33 draft cards. Nobody has attested any of them, so nothing has been proven on the chain yet. Gas figures from onyx-1 are simulations of the deploy, not of the card, proof and bounty calls; those are still local-node numbers.
 - **The site and MCP server read local files, not the realm.** The site's cards say they have not been attested. The paste-an-error box matches by words, not by fingerprint.
-- **The wallet code is tested against a mock `window.adena`.** I have not signed a transaction with a real wallet.
+- **The wallet has been tried once with a real wallet.** On 2026-12-17 a new Adena wallet connected to the live site and sent one `Ask` that reached onyx-1 (the realm then showed 1 question). Voting, other wallets and failure cases are tested only against a mock `window.adena`.
 - **The benchmark has not been run on any model.** The site shows an empty state, not an estimate.
 - **The proof protocol does not resist collusion.** Two addresses controlled by one person can prove a bad card for about 2 GNOT, and the first two matching attestations decide. The chain cannot check that a verifier really ran the code.
 - **The cards are mine.** 36 cards from errors I could reproduce, skewed to compile errors and simple panics. Several share an error class.
