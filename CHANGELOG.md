@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). There is no tagged release yet, so everything is under Unreleased.
+All notable changes. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). 
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-17
+
+First tagged release. Pre-alpha: tested on a local node, not deployed.
 
 ### Added
 
@@ -20,6 +24,13 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - The benchmark and hunter accept `-api openai -api-base URL` for any OpenAI-compatible provider; the key comes from `LLM_API_KEY` (or `-key-env`) and is not needed for a local server.
+
+### Removed
+
+
+### Security
+
+- The Go MCP SDK moved from 1.1.0 to 1.9.1 (two published advisories, GO-2026-5771 and GO-2026-4773), and the module now requires Go 1.25. CI builds with Go 1.26 and runs govulncheck, CodeQL and a secret scan.
 
 ### Removed
 

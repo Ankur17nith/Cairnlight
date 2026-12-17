@@ -16,3 +16,7 @@ npm run build            # output in web/dist
 - Any static host works: copy `web/dist`. There is no server code, no cookie and no analytics.
 
 Check a deploy with `node scripts/web-a11y-check.cjs <url>` and `node scripts/web-hero-check.cjs <url>`, and run Lighthouse as in [`perf-baseline.md`](perf-baseline.md).
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds the site with `VITE_BASE=/Cairnlight/` and publishes it. It only runs when started by hand. One-time setup by the repository owner: Settings, Pages, Source: GitHub Actions. Then Actions, pages, Run workflow. The site would live at `https://ankur17nith.github.io/Cairnlight/`. I have not run it: it needs that setting and publishes the site.
