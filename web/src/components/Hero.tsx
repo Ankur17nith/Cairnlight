@@ -1,4 +1,4 @@
-import { REPO_URL } from '../content'
+import { REPO_URL, VIDEO_URL } from '../content'
 import { ErrorInput } from '../hero/ErrorInput'
 import { Sphere } from '../hero/Sphere'
 import { ChainChip } from './ChainChip'
@@ -26,6 +26,9 @@ export function Hero() {
         <div className="hero-actions">
           <a className="btn primary" href="#proof">
             How it works
+          </a>
+          <a className="btn" href={VIDEO_URL}>
+            Watch the demo (2:37) ↗
           </a>
           <a className="btn" href={REPO_URL}>
             Source on GitHub ↗

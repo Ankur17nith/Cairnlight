@@ -1,4 +1,4 @@
-import { REPO_URL } from '../content'
+import { REPO_URL, VIDEO_URL } from '../content'
 
 export function Footer() {
   return (
@@ -8,6 +8,7 @@ export function Footer() {
         <nav aria-label="Project links" className="footer-links">
           <a href={REPO_URL}>Source</a>
           <a href={`${REPO_URL}/tree/main/docs`}>Docs</a>
+          <a href={VIDEO_URL}>Demo video</a>
           <a href={`${REPO_URL}/blob/main/SECURITY.md`}>Security</a>
           <a href="#faq">FAQ</a>
         </nav>

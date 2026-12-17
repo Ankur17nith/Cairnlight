@@ -8,6 +8,7 @@ export interface SectionContent {
 }
 
 export const REPO_URL = 'https://github.com/Ankur17nith/cairnlight'
+export const VIDEO_URL = 'https://youtu.be/GJI1iYV8spo'
 
 export const SECTIONS: SectionContent[] = [
   {

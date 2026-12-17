@@ -63,7 +63,7 @@ const check = (name, ok, detail = '') => {
 
   // footer
   const links = await p.locator('.footer-links a').allInnerTexts();
-  check('footer links: source, docs, security, faq', links.join() === 'Source,Docs,Security,FAQ', links.join());
+  check('footer links: source, docs, demo video, security, faq', links.join() === 'Source,Docs,Demo video,Security,FAQ', links.join());
   check('footer says the realm is on onyx-1 and the list is local', /realm is on onyx-1/.test(await p.locator('.footer').innerText()));
 
   await p.setViewportSize({ width: 375, height: 800 });
