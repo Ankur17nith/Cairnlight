@@ -7,7 +7,36 @@
     "oraclePass": 20
   },
   "gno": "v1.8.0",
-  "runs": [],
+  "runs": [
+    {
+      "schema": 1,
+      "id": "openai_gpt-oss-120b-cards-heldout",
+      "date": "2026-12-17",
+      "model": "openai/gpt-oss-120b",
+      "arm": "cards-heldout",
+      "gno": "v1.8.0",
+      "tasks": 20,
+      "passed": 19,
+      "toolCalls": 2,
+      "inputTokens": 15245,
+      "outputTokens": 4982,
+      "results": null
+    },
+    {
+      "schema": 1,
+      "id": "openai_gpt-oss-120b-without",
+      "date": "2026-12-17",
+      "model": "openai/gpt-oss-120b",
+      "arm": "without",
+      "gno": "v1.8.0",
+      "tasks": 20,
+      "passed": 19,
+      "toolCalls": 0,
+      "inputTokens": 7253,
+      "outputTokens": 6600,
+      "results": null
+    }
+  ],
   "schema": 1,
   "taskCount": 20
 }

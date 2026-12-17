@@ -1,0 +1,34 @@
+{
+  "arm": "without",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "main.gno:\n```gno\npackage vault\n\nimport \"chain/banker\"\n\nfunc Send() {\n\tb := banker.NewBanker(banker.BankerTypeRealmSend)\n\t_ = b\n}\n```\n\nmain_test.gno (do not change):\n```gno\npackage vault\n\nimport \"testing\"\n\nfunc TestSend(cur realm, t *testing.T) {\n\tSend(cross(cur))\n}\n```\n\n`gno test` printed:\n```\nmain.gno:6:50: not enough arguments in call to banker.NewBanker\n\thave (banker.BankerType)\n\twant (banker.BankerType, banker.realm) (code=gnoTypeCheckError)\nFAIL    . \t0.92s\nFAIL\nFAIL: 0 build errors, 1 test errors\n```\n\nReturn the corrected main.gno."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "```gno\npackage vault\n\nimport \"chain/banker\"\n\nfunc Send(cur realm) {\n\tb := banker.NewBanker(banker.BankerTypeRealmSend, cur)\n\t_ = b\n}\n```"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "result": {
+    "task": "t-banker-needs-realm",
+    "pass": true,
+    "toolCalls": 0,
+    "turns": 1,
+    "inputTokens": 332,
+    "outputTokens": 469,
+    "gas": 373603
+  },
+  "task": "t-banker-needs-realm"
+}

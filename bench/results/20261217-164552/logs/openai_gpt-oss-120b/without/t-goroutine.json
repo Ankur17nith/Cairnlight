@@ -1,0 +1,34 @@
+{
+  "arm": "without",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "main.gno:\n```gno\npackage jobs\n\nvar done bool\n\nfunc work() { done = true }\n\nfunc Start() {\n\tgo work()\n}\n```\n\nmain_test.gno (do not change):\n```gno\npackage jobs\n\nimport \"testing\"\n\nfunc TestStart(t *testing.T) {\n\tStart()\n\tif !done {\n\t\tt.Fatal(\"not run\")\n\t}\n}\n```\n\n`gno test` printed:\n```\nmain.gno:main.gno:8:2: goroutines are not permitted (code=gnoUnknownError)\nFAIL    . \t1.23s\nFAIL\nFAIL: 0 build errors, 1 test errors\n```\n\nReturn the corrected main.gno."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "```gno\npackage jobs\n\nvar done bool\n\nfunc work() { done = true }\n\nfunc Start() {\n    work()\n}\n```"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "result": {
+    "task": "t-goroutine",
+    "pass": true,
+    "toolCalls": 0,
+    "turns": 1,
+    "inputTokens": 306,
+    "outputTokens": 266,
+    "gas": 352262
+  },
+  "task": "t-goroutine"
+}

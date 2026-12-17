@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "id": "openai_gpt-oss-120b-without",
+  "date": "2026-12-17",
+  "model": "openai/gpt-oss-120b",
+  "arm": "without",
+  "gno": "v1.8.0",
+  "tasks": 20,
+  "passed": 19,
+  "toolCalls": 0,
+  "inputTokens": 7253,
+  "outputTokens": 6600,
+  "results": [
+    {
+      "task": "t-divide-by-zero",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 471,
+      "outputTokens": 337,
+      "gas": 354920,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-divide-by-zero.json"
+    },
+    {
+      "task": "t-init-with-arguments",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 331,
+      "outputTokens": 181,
+      "gas": 350056,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-init-with-arguments.json"
+    },
+    {
+      "task": "t-banker-needs-realm",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 332,
+      "outputTokens": 469,
+      "gas": 373603,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-banker-needs-realm.json"
+    },
+    {
+      "task": "t-assign-to-constant",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 312,
+      "outputTokens": 207,
+      "gas": 351419,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-assign-to-constant.json"
+    },
+    {
+      "task": "t-goroutine",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 306,
+      "outputTokens": 266,
+      "gas": 352262,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-goroutine.json"
+    },
+    {
+      "task": "t-emit-odd-attributes",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 432,
+      "outputTokens": 413,
+      "gas": 354140,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-emit-odd-attributes.json"
+    },
+    {
+      "task": "t-realm-param-name",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 332,
+      "outputTokens": 180,
+      "gas": 356042,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-realm-param-name.json"
+    },
+    {
+      "task": "t-redeclared",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 315,
+      "outputTokens": 154,
+      "gas": 350747,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-redeclared.json"
+    },
+    {
+      "task": "t-assign-to-string-index",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 320,
+      "outputTokens": 224,
+      "gas": 353068,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-assign-to-string-index.json"
+    },
+    {
+      "task": "t-nil-map-write",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 450,
+      "outputTokens": 213,
+      "gas": 357849,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-nil-map-write.json"
+    },
+    {
+      "task": "t-std-import",
+      "pass": false,
+      "reason": "gno test failed: main.gno:8:17: undefined: chain.Address (code=gnoTypeCheckError)",
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 421,
+      "outputTokens": 899,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-std-import.json"
+    },
+    {
+      "task": "t-avl-key-type",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 329,
+      "outputTokens": 242,
+      "gas": 355379,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-avl-key-type.json"
+    },
+    {
+      "task": "t-slice-bounds",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 467,
+      "outputTokens": 291,
+      "gas": 362823,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-slice-bounds.json"
+    },
+    {
+      "task": "t-too-many-arguments",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 323,
+      "outputTokens": 154,
+      "gas": 351662,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-too-many-arguments.json"
+    },
+    {
+      "task": "t-break-outside-loop",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 312,
+      "outputTokens": 249,
+      "gas": 351540,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-break-outside-loop.json"
+    },
+    {
+      "task": "t-type-assertion-panic",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 455,
+      "outputTokens": 200,
+      "gas": 352922,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-type-assertion-panic.json"
+    },
+    {
+      "task": "t-constant-overflows-int",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 330,
+      "outputTokens": 592,
+      "gas": 351846,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-constant-overflows-int.json"
+    },
+    {
+      "task": "t-cross-old-call-syntax",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 399,
+      "outputTokens": 697,
+      "gas": 356042,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-cross-old-call-syntax.json"
+    },
+    {
+      "task": "t-crossing",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 306,
+      "outputTokens": 514,
+      "gas": 356042,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-crossing.json"
+    },
+    {
+      "task": "t-declared-not-used",
+      "pass": true,
+      "toolCalls": 0,
+      "turns": 1,
+      "inputTokens": 310,
+      "outputTokens": 118,
+      "gas": 351670,
+      "log": "bench/results/20261217-164552/logs/openai_gpt-oss-120b/without/t-declared-not-used.json"
+    }
+  ]
+}

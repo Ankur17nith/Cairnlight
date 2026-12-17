@@ -82,6 +82,13 @@ export function Bench({ src = `${import.meta.env.BASE_URL}bench/results.json` }:
         included” arm is close to a lookup, since the task came from that card; the held-out arm is the fairer one. Twenty
         tasks is a small sample.
       </p>
+      {models.length > 0 && (
+        <p className="cards-note">
+          Read this as a smoke test. The first model run found no difference between the arms: the model already knew
+          most of these errors and used the card tool in only a few tasks. That says nothing for or against the cards
+          on weaker models or harder tasks.
+        </p>
+      )}
     </div>
   )
 }

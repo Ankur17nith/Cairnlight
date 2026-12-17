@@ -1,0 +1,34 @@
+{
+  "arm": "cards-heldout",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "main.gno:\n```gno\npackage ev\n\nimport \"chain\"\n\nfunc Fire() { chain.Emit(\"Fired\", \"only-a-key\") }\n```\n\nmain_test.gno (do not change):\n```gno\npackage ev\n\nimport \"testing\"\n\nfunc TestFire(t *testing.T) {\n\tFire()\n}\n```\n\n`gno test` printed:\n```\npanic: cannot pair attributes due to odd count\nStacktrace:\nemit\u003cVPBlock(3,20)\u003e(typ\u003cVPBlock(1,0)\u003e,attrs\u003cVPBlock(1,1)\u003e)\n    gonative:chain/emit_event.gno\nref(chain).Emit(Fired,only-a-key)\n    chain/emit_event.gno:18\nFire\u003cVPBlock(3,0)\u003e()\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\n```\n\nReturn the corrected main.gno."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "```gno\npackage ev\n\nimport \"chain\"\n\nfunc Fire() {\n\t// Provide a value for the attribute key to ensure an even number of arguments.\n\tchain.Emit(\"Fired\", \"only-a-key\", \"\")\n}\n```"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "result": {
+    "task": "t-emit-odd-attributes",
+    "pass": true,
+    "toolCalls": 0,
+    "turns": 1,
+    "inputTokens": 714,
+    "outputTokens": 259,
+    "gas": 354140
+  },
+  "task": "t-emit-odd-attributes"
+}

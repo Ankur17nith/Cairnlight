@@ -1,0 +1,34 @@
+{
+  "arm": "cards-heldout",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "main.gno:\n```gno\npackage reg\n\nfunc Add() int {\n\tvar m map[string]int\n\tm[\"a\"] = 1\n\treturn len(m)\n}\n```\n\nmain_test.gno (do not change):\n```gno\npackage reg\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n\tif Add() != 1 {\n\t\tt.Fatal(\"want 1\")\n\t}\n}\n```\n\n`gno test` printed:\n```\npanic: runtime error: uninitialized map index\nStacktrace:\nAdd\u003cVPBlock(4,0)\u003e()\n    gno.land/r/verify/card/main.gno:5\nfn\u003cVPBlock(1,1)\u003e(t\u003c~VPBlock(1,0)\u003e)\n    gno.land/r/verify/card/main_test.gno:6\ntRunner\u003cVPBlock(3,89)\u003e(t\u003cVPBlock(1,5)\u003e,test\u003cVPBlock(1,3)\u003e.F,verbose\u003cVPBlock(1,1)\u003e)\n    testing/testing.gno:450\nRunTest(,true,false,(const-type testing.InternalTest)\u003clen=3\u003e)\n    testing/testing.gno:341\n\n--- FAIL: TestAdd (0.00s)\n--- GAS:  564630\nfailed: \"TestAdd\"\nFAIL    . \t1.12s\nFAIL\n```\n\nReturn the corrected main.gno."
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "```gno\npackage reg\n\nfunc Add() int {\n\tm := make(map[string]int) // initialize the map\n\tm[\"a\"] = 1\n\treturn len(m)\n}\n```"
+        }
+      ]
+    }
+  ],
+  "model": "openai/gpt-oss-120b",
+  "result": {
+    "task": "t-nil-map-write",
+    "pass": true,
+    "toolCalls": 0,
+    "turns": 1,
+    "inputTokens": 732,
+    "outputTokens": 117,
+    "gas": 357849
+  },
+  "task": "t-nil-map-write"
+}

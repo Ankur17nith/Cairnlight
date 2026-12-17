@@ -35,13 +35,22 @@ const synthetic = {
   };
   const desk = { viewport: { width: 1280, height: 900 } };
 
-  // 1. the file the repository ships
+  // 1. the file the repository ships: one real run, two arms, no difference
   const p = await open(desk);
-  const empty = await p.locator('.bench-empty').innerText();
-  check('the shipped file shows the empty state', /No model has been run yet/.test(empty));
-  check('it says why and shows how to run one', /no key has been supplied/.test(empty) && /bench run -run/.test(empty));
-  check('no bars are drawn without runs', (await p.locator('.bench-bar').count()) === 0);
+  const shipped = await p.locator('#bench').innerText();
+  check('the shipped file shows the real model', /openai\/gpt-oss-120b/.test(shipped));
+  check('a smoke-test caveat is shown', /smoke test/.test(shipped));
+  check('both arms read 19 of 20', (shipped.match(/19 of 20/g) || []).length === 2);
+  check('two bars are drawn', (await p.locator('.bench-bar').count()) === 2);
+  check('the empty state is not shown', (await p.locator('.bench-empty').count()) === 0);
   check('the scoring check is stated with its numbers', /passes 0 of 20 tasks and the cards’ own fixes pass 20 of 20/.test(await p.locator('.bench-baseline').innerText()));
+
+  // 1b. the empty state, with a synthetic file that has no runs (never shipped)
+  const e = await open(desk, (r) => r.fulfill({ json: { ...synthetic, runs: [] } }));
+  const empty = await e.locator('.bench-empty').innerText();
+  check('a file with no runs shows the empty state', /No model has been run yet/.test(empty));
+  check('it says why and shows how to run one', /no key has been supplied/.test(empty) && /bench run -run/.test(empty));
+  check('no bars are drawn without runs', (await e.locator('.bench-bar').count()) === 0);
 
   // 2. a results file with runs
   const q = await open(desk, (r) => r.fulfill({ json: synthetic }));
