@@ -44,7 +44,7 @@ The deploy was simulated on onyx-1 before it was sent (`scripts/deploy-onyx.sh -
 | Deploy the realm `r/nym-cairnlight001/cairnlight/v0` | 101,180,937 |
 | Register the name `nym-cairnlight001` | more than 20,000,000 (a 20M limit failed at 32,255,225) |
 
-These are the chain's estimates before sending. I did not record the storage deposit the deploy was charged, and one `PostCard` has been sent on onyx-1 (its gas and deposit were not recorded) and no attestation or bounty call has, so those rows above are still the local-node numbers.
+These are the chain's estimates before sending. I did not record the storage deposit the deploy was charged, and 33 `PostCard` calls have been sent on onyx-1 (gas and deposit were not recorded; the failed ones used 8.6M to 9.9M gas) and no attestation or bounty call has, so those rows above are still the local-node numbers.
 
 ## Not measured
 

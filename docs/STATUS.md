@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-17. The realm is deployed on onyx-1 and renders; one starter card (`std-import`) is posted as a draft; the rest are not. The rest was tested on a local node.
+As of 2026-12-17. The realm is deployed on onyx-1 and renders; 33 of the 36 starter cards are posted as drafts (the other 3 hit the comma bug in the Known limits). The rest was tested on a local node.
 
 ## Done
 

@@ -49,7 +49,7 @@ It does not say that `std` was split into `chain`, `chain/runtime` and `chain/ba
 | **Who uses it** | Developers who hit an error and want a fix that was run; AI coding agents that call it over MCP; people who run verifiers or post bounties for cards they need. |
 | **Name** | A cairn is the stack of stones a hiker leaves to say "this way is safe". A proven card is that, for a compiler error. |
 | **Security** | Pull payments only, entry points that cannot panic across a crossing call, card text always handled as data. See [Trust model](#trust-model) and [`docs/security.md`](docs/security.md). |
-| **Where it runs** | The site is live at [ankur17nith.github.io/Cairnlight](https://ankur17nith.github.io/Cairnlight/) (static, reads local cards). The realm is **deployed on the onyx-1 test network** at `gno.land/r/nym-cairnlight001/cairnlight/v0` (deployed 2026-12-17; one card posted, still a draft because no two verifiers have attested it). Testnet only. |
+| **Where it runs** | The site is live at [ankur17nith.github.io/Cairnlight](https://ankur17nith.github.io/Cairnlight/) (static, reads local cards). The realm is **deployed on the onyx-1 test network** at `gno.land/r/nym-cairnlight001/cairnlight/v0` (deployed 2026-12-17; 33 of the 36 starter cards posted, all drafts because no two verifiers have attested them). Testnet only. |
 | **Trade-off** | Two accounts agreeing is not proof of honesty. The protocol does not resist one person running both accounts (see [Known limits](#known-limits)). |
 | **What is proven** | 36 cards each reproduce their error and pass when fixed, on Gno v1.8.0. The realm passes its tests. The benchmark's scoring is checked without a model. |
 | **What is not done** | No deployment, no benchmark run on any model, no signature from a real wallet. |
@@ -100,7 +100,7 @@ make gate            # everything a commit has to pass
 | Cairnlight-Bench | Harness works, scoring checked. **No model has been run.** | [`docs/bench.md`](docs/bench.md), [`docs/bench-method.md`](docs/bench-method.md) |
 | Hunter agent | Works against a stand-in drafter. No model call has been made. | [`docs/cli.md`](docs/cli.md) |
 | The site | Works. Wallet layer tested against a mock wallet only. | `web/`, [`docs/perf-baseline.md`](docs/perf-baseline.md) |
-| Deployment on onyx-1 | Done 2026-12-17: `gno.land/p/nym-cairnlight001/errfp/v0` and the realm. One card (`std-import`) has been posted; it is a draft. | [`docs/deploy-onyx.md`](docs/deploy-onyx.md) |
+| Deployment on onyx-1 | Done 2026-12-17: `gno.land/p/nym-cairnlight001/errfp/v0` and the realm. 33 of the 36 starter cards are posted, all drafts. | [`docs/deploy-onyx.md`](docs/deploy-onyx.md) |
 | Site and MCP reading the realm | **Not done.** They read local files. | [`docs/STATUS.md`](docs/STATUS.md) |
 | Outside review of the realm | **Not done.** | |
 | Mainnet | **Not planned.** Testnet only. | |
@@ -223,7 +223,7 @@ Without `-run` the command only prints a plan and spends nothing. Small models o
 
 ## Known limits
 
-- **The realm is on onyx-1 but nearly empty.** It was deployed on 2026-12-17 and holds one draft card. Nobody has attested it, so nothing has been proven on the chain yet. Gas figures from onyx-1 are simulations of the deploy, not of the card, proof and bounty calls; those are still local-node numbers.
+- **The realm is on onyx-1 but nearly empty.** It was deployed on 2026-12-17 and holds 33 draft cards. Nobody has attested any of them, so nothing has been proven on the chain yet. Gas figures from onyx-1 are simulations of the deploy, not of the card, proof and bounty calls; those are still local-node numbers.
 - **The site and MCP server read local files, not the realm.** The site's cards say they have not been attested. The paste-an-error box matches by words, not by fingerprint.
 - **The wallet code is tested against a mock `window.adena`.** I have not signed a transaction with a real wallet.
 - **The benchmark has not been run on any model.** The site shows an empty state, not an estimate.
