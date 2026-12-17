@@ -25,6 +25,7 @@ jobs:
         if: matrix.language == 'go'
         with:
           go-version: "1.26"   # patched release: 1.24 no longer gets standard-library fixes
+          check-latest: true
       - uses: github/codeql-action/init@v3
         with:
           languages: ${{ matrix.language }}
