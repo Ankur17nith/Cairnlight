@@ -36,6 +36,10 @@ First tagged release. Pre-alpha: tested on a local node, not deployed.
 
 - Internal planning notes, competitor research and a study of another site's design, which did not belong in a project repository.
 
+### Known issues
+
+- `PostCard` splits its fingerprints argument on commas, so a fingerprint containing a comma is rejected (found on onyx-1: the `init-with-arguments` card). Needs a new realm version.
+
 ### Known limits
 
 See the README. Nothing is deployed on a public chain, the site and the MCP server read local cards rather than the realm, and the proof protocol does not resist colluding verifiers.
