@@ -1,7 +1,7 @@
 /**
  * The numbers the site states about itself. Each one is something measured in
- * this repo (see the docs named in `source`), and none is about the chain: until
- * the realm is deployed the chain count is 0 and says so.
+ * this repo (see the docs named in `source`). The one chain figure is the count
+ * of cards posted to the realm on onyx-1 on 2026-12-17 (drafts, none attested).
  */
 export interface Fact {
   value: number
@@ -13,7 +13,7 @@ export const FACTS: Fact[] = [
   { value: 2367, label: 'error templates extracted from gno v1.8.0', source: 'docs/fingerprint-coverage.md' },
   { value: 58, label: 'real error outputs in the corpus', source: 'docs/fingerprint-coverage.md' },
   { value: 80, label: 'inputs checked Go against the Gno VM', source: 'docs/gno-port.md' },
-  { value: 0, label: 'cards on-chain (not deployed yet)', source: 'docs/STATUS.md' },
+  { value: 33, label: 'draft cards posted on onyx-1 (none proven yet)', source: 'docs/STATUS.md' },
 ]
 
 /** Lines for the scrolling tape. Plain statements of what exists. */

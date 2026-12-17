@@ -37,7 +37,7 @@ export function Hero() {
           <div className="row fix">
             <b>fix</b> std was split into chain, chain/runtime and chain/banker
           </div>
-          <figcaption>From the proof of concept in the repo. Nothing is deployed yet.</figcaption>
+          <figcaption>From the proof of concept in the repo.</figcaption>
         </figure>
         </div>
         <Sphere />

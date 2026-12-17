@@ -88,7 +88,7 @@ const mock = (behaviour) => () => {
     await q.goto(noRealm + '#toolkit', { waitUntil: 'networkidle' });
     await q.waitForTimeout(900);
     await q.fill('#vote-id', '7');
-    check('no realm: vote buttons stay off and say why', (await q.getByRole('button', { name: 'Vote up' }).isDisabled()) && /nothing is deployed/.test(await q.locator('.votepanel').innerText()));
+    check('no realm: vote buttons stay off and say why', (await q.getByRole('button', { name: 'Vote up' }).isDisabled()) && /no realm to write to/.test(await q.locator('.votepanel').innerText()));
   }
   await b.close();
   console.log(failed ? `${failed} failed` : 'all passed');

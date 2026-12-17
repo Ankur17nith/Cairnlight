@@ -4,6 +4,11 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Changed
+
+- The Ask form and the vote panel now show a lasting result in the page (posted, or not sent and why) instead of only a 5-second toast, clear the form after a successful send, and show "Waiting for your wallet…" on the button. A new "On the chain now" panel reads the realm's counts and open questions from onyx-1 and refreshes after a send. Found by trying the live site with a real wallet.
+- Site texts that said nothing was deployed were updated; the footer says the card list still reads local files.
+
 ## [0.1.0] - 2026-12-17
 
 First tagged release. Pre-alpha: tested on a local node, not deployed.

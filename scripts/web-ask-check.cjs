@@ -40,6 +40,9 @@ const check = (name, ok, detail = '') => {
   const calls = await p.evaluate(() => window.__calls);
   const v = calls[0] && calls[0].messages[0].value;
   check('Ask is sent with title, body, error, no fingerprint', v && v.func === 'Ask' && v.args[0] === 'package std is not in std' && v.args[2].includes('package std is not in std') && v.args[3] === '' && v.args[4] === '');
+  check('a lasting posted message stays in the form', /Question posted/.test(await form.locator('.sent.ok').innerText()));
+  check('the form is cleared after a send', (await p.inputValue('#ask-q-title')) === '' && (await p.inputValue('#ask-q-err')) === '');
+  check('the on-chain panel is on the page', await p.locator('.onchain').count() === 1);
   check('it says GNOT on an error goes through FundBounty', /FundBounty/.test(await form.innerText()));
 
   await p.fill('#ask-q-err', 'x'.repeat(600));
@@ -61,7 +64,7 @@ const check = (name, ok, detail = '') => {
   // footer
   const links = await p.locator('.footer-links a').allInnerTexts();
   check('footer links: source, docs, security, faq', links.join() === 'Source,Docs,Security,FAQ', links.join());
-  check('footer says nothing is deployed', /nothing is deployed yet/.test(await p.locator('.footer').innerText()));
+  check('footer says the realm is on onyx-1 and the list is local', /realm is on onyx-1/.test(await p.locator('.footer').innerText()));
 
   await p.setViewportSize({ width: 375, height: 800 });
   await p.waitForTimeout(300);

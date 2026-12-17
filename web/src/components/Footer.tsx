@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <span>Built for the Gnome Tavern hackathon on Gno.land. MIT licensed. Testnet only; nothing is deployed yet.</span>
+        <span>Built for the Gnome Tavern hackathon on Gno.land. MIT licensed. Testnet only. The realm is on onyx-1; this page's card list still reads local files.</span>
         <nav aria-label="Project links" className="footer-links">
           <a href={REPO_URL}>Source</a>
           <a href={`${REPO_URL}/tree/main/docs`}>Docs</a>
