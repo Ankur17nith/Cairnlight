@@ -5,7 +5,8 @@ Testnet only. `scripts/deploy-onyx.sh` fixes the chain id to `onyx-1` and refuse
 ## What you need
 
 1. **A funded throwaway key.** Create one, fund its address from the faucet at https://faucet.gno.land, and put its seed phrase in the environment variable `CAIRNLIGHT_DEPLOY_MNEMONIC` through the environment's settings. Not in chat, and not in the repository. Anyone who can run commands in that environment can read the variable, so the key should hold nothing you care about.
-2. **A namespace that belongs to that address.** A package at `gno.land/p/<ns>/errfp/v0` can only be deployed by the address that owns the name `<ns>` on the chain.
+2. **A namespace that belongs to that address.** On onyx-1 (checked 2026-12-17) names are registered for free through `r/sys/namereg/v0`: `gnokey maketx call -pkgpath gno.land/r/sys/namereg/v0 -func Register -args nym-<letters><3 digits> ...`, where the stem is 5 to 13 lowercase letters (for example `nym-cairnlight001`). Registration price is 0 ugnot.
+   The rule: A package at `gno.land/p/<ns>/errfp/v0` can only be deployed by the address that owns the name `<ns>` on the chain.
 
 ```bash
 make toolchain gnokey          # once

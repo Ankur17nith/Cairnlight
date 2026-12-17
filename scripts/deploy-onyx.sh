@@ -36,8 +36,8 @@ if [ -z "${NS:-}" ]; then
   echo "set NS to the Gno namespace to deploy under, for example NS=alice" >&2
   exit 2
 fi
-if ! [[ "$NS" =~ ^[a-z][a-z0-9_]*$ ]]; then
-  echo "NS must be lower-case letters, digits and underscores, starting with a letter" >&2
+if ! [[ "$NS" =~ ^[a-z][a-z0-9_-]*$ ]]; then
+  echo "NS must be lower-case letters, digits, hyphens and underscores, starting with a letter" >&2
   exit 2
 fi
 [ -x "$GNOKEY" ] || { echo "run 'make gnokey' first" >&2; exit 2; }
