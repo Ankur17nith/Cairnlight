@@ -44,7 +44,7 @@ The rules as I understood them. I could not re-read the official page from this 
 
 **What works today.** 36 starter cards, each proven on Gno v1.8.0 (four are bugs in v1.7.1 that v1.8.0 fixed). The realm with its protocol, bounties, drift and agent registry, with 84 unit tests plus account-level tests on a local node. A command line (`why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`). A site with a lookup, a drift slider and a wallet layer. Measured gas and deposits per call on a local node.
 
-**What does not, yet.** It is not deployed on onyx-1, so there is nothing live to try; the site and the MCP server read local cards, not the chain. The benchmark has not been run on any model, so I make no claim about whether it helps an assistant. The wallet code has only met a mock. The proof protocol does not resist colluding verifiers. These are in the README's known limits.
+**What does not, yet.** The realm is not deployed on onyx-1, so there is no live chain to try. The static site is live at https://ankur17nith.github.io/Cairnlight/ (axe and the hero check passed against it on 2026-12-17); the site and the MCP server read local cards, not the chain. The benchmark has not been run on any model, so I make no claim about whether it helps an assistant. The wallet code has only met a mock. The proof protocol does not resist colluding verifiers. These are in the README's known limits.
 
 **Try it.** `git clone`, `go build ./cmd/cairnlight`, and the two-minute lookup in the README. `make gate` runs everything.
 

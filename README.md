@@ -49,7 +49,7 @@ It does not say that `std` was split into `chain`, `chain/runtime` and `chain/ba
 | **Who uses it** | Developers who hit an error and want a fix that was run; AI coding agents that call it over MCP; people who run verifiers or post bounties for cards they need. |
 | **Name** | A cairn is the stack of stones a hiker leaves to say "this way is safe". A proven card is that, for a compiler error. |
 | **Security** | Pull payments only, entry points that cannot panic across a crossing call, card text always handled as data. See [Trust model](#trust-model) and [`docs/security.md`](docs/security.md). |
-| **Where it runs** | Tested on a local Gno node. **Not deployed on any public chain.** Target is the onyx-1 test network. Testnet only. |
+| **Where it runs** | The site is live at [ankur17nith.github.io/Cairnlight](https://ankur17nith.github.io/Cairnlight/) (static, reads local cards). The realm was tested on a local Gno node and is **not deployed on any public chain**. Target is the onyx-1 test network. Testnet only. |
 | **Trade-off** | Two accounts agreeing is not proof of honesty. The protocol does not resist one person running both accounts (see [Known limits](#known-limits)). |
 | **What is proven** | 36 cards each reproduce their error and pass when fixed, on Gno v1.8.0. The realm passes its tests. The benchmark's scoring is checked without a model. |
 | **What is not done** | No deployment, no benchmark run on any model, no signature from a real wallet. |
@@ -70,7 +70,7 @@ python3 scripts/mcp-call.py cairnlight_diagnose \
 
 The output is the `std-import` card with its explanation (about a second on a fresh clone, checked 2026-12-10). The fix is the code under [`poc/fixed/`](poc/fixed).
 
-To see the site:
+To see the site, open the live one above, or run it:
 
 ```bash
 cd web && npm ci && npm run dev
