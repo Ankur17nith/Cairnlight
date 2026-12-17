@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>scenes</title>
+<style>
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Plex';src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Pix';src:url(fonts/pixelify-sans-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Pix';src:url(fonts/pixelify-sans-latin-600-normal.woff2) format('woff2');font-weight:600}
+:root{--bg:#efe8d6;--card:#f6f0e0;--line:#cfc4a8;--ink:#2b2a24;--muted:#6d6556;--accent:#c4670a;--accent-ink:#9c4d00;--proven:#1f7a5c;--danger:#b53124;
+ --nbg:#0e1116;--ncard:#151a21;--nline:#2a313b;--nink:#e8e2d0;--nmuted:#8d9487;--namber:#ffb340;--nproven:#5fd6c1;--ndanger:#ff6b5e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:'Plex',monospace;color:var(--ink);background:var(--bg)}
+#stage{position:absolute;inset:0;overflow:hidden}
+.paper{background:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+.paper::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(239,232,214,.55) 0%,rgba(239,232,214,.93) 70%)}
+.night{background:var(--nbg);background-image:linear-gradient(#161b22 1px,transparent 1px),linear-gradient(90deg,#161b22 1px,transparent 1px);background-size:48px 48px;color:var(--nink)}
+.abs{position:absolute}
+.lbl{font-family:'Pix';font-size:26px;letter-spacing:.06em;color:var(--accent-ink)}
+.night .lbl{color:var(--namber)}
+.h{font-weight:600;text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
+.acc{color:var(--accent)}
+.term{overflow:hidden;background:#0b0e12;border:1px solid var(--nline);color:var(--nink);font-size:27px;line-height:1.55}
+.term .bar{height:46px;border-bottom:1px solid var(--nline);display:flex;align-items:center;padding:0 18px;gap:10px;color:var(--nmuted);font-size:20px}
+.dot{width:13px;height:13px;border-radius:50%;background:#2a313b}
+.term pre{font-family:'Plex',monospace;padding:22px 30px;white-space:pre;}
+.pr{color:var(--nproven)} .er{color:var(--ndanger)} .am{color:var(--namber)} .mu{color:var(--nmuted)}
+.panel{background:var(--ncard);border:1px solid var(--nline);padding:26px 30px}
+.chip{display:inline-block;border:1px solid var(--namber);color:var(--namber);padding:4px 14px;margin-right:12px;font-size:26px}
+.card{background:var(--card);border:1px solid var(--line);padding:26px 28px}
+.stamp{font-family:'Pix';font-weight:600;color:var(--danger);border:4px solid var(--danger);padding:2px 16px;font-size:40px;letter-spacing:.08em}
+.strike{position:absolute;left:-6px;top:52%;height:4px;background:var(--ndanger)}
+.code{font-family:'Plex';font-size:26px;background:#e7dfc9;border:1px solid var(--line);padding:10px 16px;display:inline-block}
+.num{font-family:'Plex';font-weight:600;color:var(--accent);font-size:140px;line-height:1;letter-spacing:-.03em}
+.row{display:flex;align-items:center;gap:18px}
+.ok{color:var(--proven);font-weight:600}
+.badge{font-family:'Pix';font-size:24px;padding:3px 14px;border:2px solid currentColor}
+</style></head>
+<body><div id="stage"></div>
+<script>
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+const ease = (x) => { x = clamp(x); return 1 - Math.pow(1 - x, 3) }
+const prog = (t, s, d = 0.5) => ease((t - s) / d)
+function show(el, t, s, d = 0.5, dy = 24) { const p = prog(t, s, d); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)` }
+function typed(el, text, t, s, cps = 40) { const n = Math.floor(clamp((t - s) * cps, 0, text.length)); el.textContent = text.slice(0, n); return n }
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+let MARK = null, WHY = null
+async function preload() {
+  MARK = await (await fetch('mark-day.svg')).text()
+  WHY = await (await fetch('why.json')).json()
+}
+
+const S = {}
+
+// 01: the error, real output
+S.problem = { cls: 'night', init(st) {
+  st.append($(`<div class="abs lbl" style="left:120px;top:84px" id="l">GNO v1.8.0 · REAL OUTPUT</div>`))
+  st.append($(`<div class="abs term" style="left:120px;top:150px;width:1680px;height:300px" id="t"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/tipjar</span></div><pre id="p"><span class="pr">$ </span><span id="cmd"></span><span id="cur">▌</span>
+<span id="o1"><span class="mu">tipjar.gno:3:8:</span> <span class="er" id="msg">package std is not in std</span> <span class="mu">(…/gnovm/stdlibs/std)</span></span>
+<span id="o2" class="mu">FAIL    .   [setup failed]</span>
+<span id="o3" class="er">FAIL: 2 build errors, 0 test errors</span></pre></div>`))
+  st.append($(`<div class="abs" id="hl" style="border:3px solid var(--namber);left:0;top:0;width:0;height:0"></div>`))
+  st.append($(`<div class="abs panel" style="left:120px;top:510px;width:820px;height:360px" id="a"><div class="lbl" style="font-size:24px">WHAT IT DOESN'T SAY</div><div style="font-size:30px;margin:22px 0 28px;line-height:1.45">std was split into new<br>chain packages:</div><div><span class="chip" id="c1">chain</span><span class="chip" id="c2">chain/runtime</span><span class="chip" id="c3">chain/banker</span></div></div>`))
+  st.append($(`<div class="abs panel" style="left:980px;top:510px;width:820px;height:360px" id="b"><div class="lbl" style="font-size:24px">WHAT OLD ANSWERS STILL SAY</div><div style="position:relative;display:inline-block;margin:26px 0 30px;font-size:34px" id="oldc"><span class="am">caller</span> := std.PrevRealm().Addr()<div class="strike" id="sk"></div></div><div style="font-size:26px;color:var(--nmuted);line-height:1.8"><div id="s1">· old tutorials</div><div id="s2">· forum answers</div><div id="s3">· most AI assistants</div></div></div>`))
+}, update(t, st) {
+  const L = 0.6, q = (id) => st.querySelector('#' + id)
+  show(q('l'), t, 0.1); show(q('t'), t, 0.2, 0.6)
+  typed(q('cmd'), 'gno test .', t, L + 1.6, 9)
+  q('cur').style.opacity = (t < L + 4.0 && Math.floor(t * 2.5) % 2 === 0) ? 1 : 0
+  ;['o1', 'o2', 'o3'].forEach((id, i) => { q(id).style.opacity = t > L + 3.9 + i * 0.12 ? 1 : 0 })
+  const m = q('msg').getBoundingClientRect(), hp = prog(t, L + 4.6, 0.5)
+  Object.assign(q('hl').style, { left: (m.left - 10) + 'px', top: (m.top - 4) + 'px', width: ((m.width + 20) * hp) + 'px', height: (m.height + 8) + 'px', opacity: hp })
+  show(q('a'), t, L + 5.0); ['c1', 'c2', 'c3'].forEach((id, i) => show(q(id), t, L + 7.4 + i * 0.4, 0.4, 12))
+  show(q('b'), t, L + 9.6); ['s1', 's2', 's3'].forEach((id, i) => show(q(id), t, L + [10.0, 11.4, 12.4][i], 0.4, 10))
+  q('sk').style.width = (prog(t, L + 14.9, 0.6) * (q('oldc').offsetWidth + 12)) + 'px'
+}}
+
+// 02: stale advice
+S.stale = { cls: 'paper', init(st) {
+  st.append($(`<div class="abs h" style="left:160px;top:150px;font-size:76px;width:1600px" id="h">Advice goes <span class="acc">stale</span><br>in a release or two.</div>`))
+  const srcs = [['a tutorial', 'written for v1.6'], ['a forum answer', 'from last year'], ['an AI assistant', 'trained on old code']]
+  srcs.forEach(([a, b], i) => st.append($(`<div class="abs card" style="left:${160 + i * 540}px;top:440px;width:500px;height:250px" id="k${i}"><div style="font-size:24px;color:var(--muted)">${a} · ${b}</div><div class="code" style="margin-top:26px;font-size:24px">std.PrevRealm().Addr()</div><div class="abs stamp" style="right:24px;bottom:22px" id="st${i}">STALE</div></div>`)))
+  st.append($(`<div class="abs" style="left:160px;top:790px;font-size:40px;font-weight:500" id="n">Nothing marks which fix <span class="acc">still works</span>.</div>`))
+}, update(t, st) {
+  const L = 0.4, q = (id) => st.querySelector('#' + id)
+  show(q('h'), t, 0.1)
+  for (let i = 0; i < 3; i++) { show(q('k' + i), t, L + 0.3 + i * 0.25); const p = prog(t, L + 1.1 + i * 0.3, 0.25); const s = q('st' + i); s.style.opacity = p; s.style.transform = `rotate(-8deg) scale(${1.8 - 0.8 * p})` }
+  show(q('n'), t, L + 2.9)
+}}
+
+// 03: title
+S.title = { cls: 'paper', init(st) {
+  const m = $(`<div class="abs" style="left:760px;top:170px;width:400px;height:400px">${MARK}</div>`)
+  const svg = m.querySelector('svg'); svg.setAttribute('width', 400); svg.setAttribute('height', 400)
+  st.append(m)
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:600px;text-align:center;font-size:132px;font-weight:600;letter-spacing:-.02em" id="w">cairnlight</div>`))
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:790px;text-align:center;font-size:40px" id="g">Error fixes for Gno that have to be <span class="acc" style="font-weight:600">run</span> before they count.</div>`))
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:890px;text-align:center;font-size:28px;color:var(--muted)" id="d"><span style="font-family:Pix;color:var(--accent-ink)">cairn</span>, n. &nbsp;a stack of stones a hiker leaves to say: <i>this way is safe</i>.</div>`))
+}, update(t, st) {
+  const L = 0.4, q = (id) => st.querySelector('#' + id)
+  const cs = st.querySelectorAll('circle'); const n = cs.length
+  cs.forEach((c, i) => { const p = prog(t, 0.05 + (i / n) * 1.3, 0.35); c.style.opacity = p })
+  show(q('w'), t, L + 0.3, 0.6); show(q('g'), t, L + 1.4, 0.6); show(q('d'), t, L + 6.6, 0.6)
+}}
+
+// 04: how it works
+S.how = { cls: 'paper', init(st) {
+  st.append($(`<div class="abs lbl" style="left:120px;top:90px" id="l">[ HOW IT WORKS ]</div>`))
+  const cols = [
+    ['01', 'FINGERPRINT', `<div style="font-size:21px;color:var(--muted);line-height:1.5" id="raw">tipjar.gno:3:8: package std is not in std (/opt/gno/gnovm/stdlibs/std)</div><div style="margin-top:26px;font-size:22px;line-height:1.5" id="fp"><span style="color:var(--accent-ink);font-weight:600">gno:tool:a01b1091/std</span><div style="color:var(--muted);margin-top:14px">paths, line numbers and addresses stripped: one stable ID</div></div>`],
+    ['02', 'CARD', `<div style="font-size:23px;line-height:1.6"><div id="r0"><b>broken.gno</b><br><span style="color:var(--muted)">must fail with the error</span></div><div id="r1" style="margin-top:14px"><b>fixed.gno</b><br><span style="color:var(--muted)">must pass</span></div><div id="r2" style="margin-top:14px"><b>a test</b><br><span style="color:var(--muted)">run on a named Gno release</span></div></div>`],
+    ['03', 'PROVE', `<div style="font-size:23px;line-height:1.6"><div id="v0"><b>verifier A</b> <span class="ok">✓ holds</span><br><span style="color:var(--muted)">1 GNOT staked</span></div><div id="v1" style="margin-top:14px"><b>verifier B</b> <span class="ok">✓ holds</span><br><span style="color:var(--muted)">1 GNOT staked</span></div><div id="pv" style="margin-top:34px"><span class="badge" style="color:var(--proven)">PROVEN</span><div style="color:var(--muted);margin-top:12px;font-size:20px">neither is the author</div></div></div>`],
+    ['04', 'SETTLE', `<div style="font-size:23px;line-height:1.6" id="dz"><div>If the two disagree,</div><div>the majority takes</div><div>the loser's stake.</div></div><div style="margin-top:30px;position:relative;height:60px"><span class="badge abs" style="color:var(--danger);left:0" id="coin">1 GNOT</span></div><div style="font-size:20px;color:var(--muted);margin-top:8px" id="pl">payouts are pulled with Withdraw, never pushed</div>`]]
+  cols.forEach(([n, h, body], i) => st.append($(`<div class="abs card" style="left:${120 + i * 430}px;top:250px;width:390px;height:600px" id="c${i}"><div class="lbl" style="font-size:22px">${n}</div><div style="font-size:38px;font-weight:600;margin:10px 0 30px">${h}</div>${body}</div>`)))
+  for (let i = 0; i < 3; i++) st.append($(`<div class="abs" style="left:${510 + i * 430}px;top:530px;width:40px;text-align:center;font-size:34px;color:var(--accent)" id="a${i}">→</div>`))
+}, update(t, st) {
+  const L = 0.5, q = (id) => st.querySelector('#' + id)
+  show(q('l'), t, 0.1)
+  const starts = [1.4, 7.4, 12.3, 16.6]
+  starts.forEach((s, i) => { show(q('c' + i), t, L + s, 0.6); if (i) show(q('a' + (i - 1)), t, L + s - 0.2, 0.4, 0) })
+  show(q('raw'), t, L + 1.8); q('raw').style.textDecoration = t > L + 5.0 ? 'line-through' : 'none'; q('raw').style.opacity *= 1 - 0.45 * prog(t, L + 5.0, 0.6)
+  show(q('fp'), t, L + 3.6)
+  ;[9.1, 10.4, 11.3].forEach((s, i) => show(q('r' + i), t, L + s, 0.4, 10))
+  ;[13.0, 14.4].forEach((s, i) => show(q('v' + i), t, L + s, 0.4, 10)); show(q('pv'), t, L + 15.6, 0.4, 10)
+  show(q('dz'), t, L + 16.9, 0.5, 10)
+  const cp = prog(t, L + 18.4, 1.0); q('coin').style.left = (cp * 200) + 'px'; q('coin').style.opacity = prog(t, L + 18.0, 0.3)
+  show(q('pl'), t, L + 19.2, 0.4, 8)
+}}
+
+// 11: terminal lookup against onyx-1
+S.cli = { cls: 'night', init(st) {
+  st.append($(`<div class="abs lbl" style="left:100px;top:60px" id="l">LIVE LOOKUP · REALM ON ONYX-1 · 2026-12-17</div>`))
+  const shown = WHY.slice(0, 24).map(esc).join('\n')
+  st.append($(`<div class="abs term" style="left:100px;top:110px;width:1180px;height:910px;font-size:21px;line-height:1.5" id="t"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/tipjar</span></div><pre id="p" style="padding:18px 24px;white-space:pre-wrap;word-break:break-word"><span class="pr">$ </span><span id="cmd"></span>
+<span id="out"></span></pre></div>`))
+  st.append($(`<div class="abs panel" style="left:1320px;top:110px;width:500px;height:500px" id="m"><div class="lbl" style="font-size:22px">FOR AI AGENTS · MCP</div><div style="font-size:24px;line-height:2.1;margin-top:20px"><div id="m0" class="am">cairnlight_diagnose</div><div id="m1" class="am">cairnlight_search</div><div id="m2" class="am">cairnlight_verify</div></div><div style="font-size:20px;color:var(--nmuted);margin-top:18px;line-height:1.5" id="mn">claude mcp add cairnlight --<br>  cairnlight mcp -cards ./cards</div></div>`))
+  st.append($(`<div class="abs panel" style="left:1320px;top:650px;width:500px;height:370px" id="pv"><div class="lbl" style="font-size:22px">BY DEFAULT</div><div style="font-size:30px;margin-top:22px;line-height:1.45"><span class="pr">proven cards only.</span><br><span style="color:var(--nmuted);font-size:22px">The card shown here is a draft: no two verifiers have run it yet, and the CLI says so.</span></div></div>`))
+  this.shown = shown
+}, update(t, st) {
+  const L = 0.4, q = (id) => st.querySelector('#' + id)
+  show(q('l'), t, 0.05); show(q('t'), t, 0.1, 0.5)
+  typed(q('cmd'), 'gno test . 2>&1 | cairnlight why -chain onyx-1 \\\n    -remote https://rpc.onyx.testnets.gno.land:443 \\\n    -realm gno.land/r/nym-cairnlight001/cairnlight/v0', t, L + 1.0, 70)
+  const lines = this.shown.split('\n'); const k = Math.floor(clamp((t - (L + 3.6)) * 22, 0, lines.length))
+  q('out').innerHTML = lines.slice(0, k).map((s, i) => i === 0 ? `<span class="am">${s}</span>` : i === 1 ? `<span class="mu">${s}</span>` : s).join('\n')
+  show(q('m'), t, L + 4.5); ['m0', 'm1', 'm2'].forEach((id, i) => show(q(id), t, L + 5.0 + i * 0.3, 0.3, 8)); show(q('mn'), t, L + 6.2, 0.4, 8)
+  show(q('pv'), t, L + 8.5)
+}}
+
+// 13: numbers
+S.numbers = { cls: 'paper', init(st) {
+  st.append($(`<div class="abs lbl" style="left:160px;top:120px" id="l">[ WHAT IS MEASURED ]</div>`))
+  const N = [['36', 'cards reproduce their error and pass when fixed, on Gno v1.8.0'], ['33', 'of them posted to the realm on onyx-1, as drafts'], ['350+', 'tests on every commit: Go, realm and site'], ['pull', 'payments only: credited, then withdrawn by the owner']]
+  N.forEach(([n, d], i) => st.append($(`<div class="abs" style="left:${160 + (i % 2) * 820}px;top:${230 + Math.floor(i / 2) * 370}px;width:760px" id="n${i}"><div class="num">${n}</div><div style="font-size:30px;margin-top:18px;line-height:1.4">${d}</div></div>`)))
+}, update(t, st) {
+  const L = 0.4, q = (id) => st.querySelector('#' + id)
+  show(q('l'), t, 0.05); [0.0, 2.6, 4.9, 8.6].forEach((s, i) => show(q('n' + i), t, L + s, 0.6))
+}}
+
+// 14: limits
+S.limits = { cls: 'paper', init(st) {
+  st.append($(`<div class="abs h" style="left:160px;top:140px;font-size:84px" id="h">Not done <span style="color:var(--danger)">yet</span></div>`))
+  const R = [['No card is proven on-chain.', 'Proof needs two verifiers who are not the author. Nobody has attested yet.'], ['The site reads local cards.', 'The realm is live; the site and the MCP server do not read it yet.'], ['Two accounts agreeing is not proof of honesty.', 'One person running both accounts is not stopped by the protocol.']]
+  R.forEach(([a, b], i) => st.append($(`<div class="abs" style="left:160px;top:${330 + i * 200}px;width:1600px;border-top:2px solid var(--line);padding-top:26px" id="r${i}"><div style="font-size:42px;font-weight:600">${a}</div><div style="font-size:28px;color:var(--muted);margin-top:10px">${b}</div></div>`)))
+}, update(t, st) {
+  const L = 0.4, q = (id) => st.querySelector('#' + id)
+  show(q('h'), t, 0.05); [1.3, 6.7, 9.1].forEach((s, i) => show(q('r' + i), t, L + s, 0.5))
+}}
+
+// 15: close
+S.close = { cls: 'paper', init(st) {
+  const m = $(`<div class="abs" style="left:860px;top:120px;width:200px;height:200px">${MARK}</div>`)
+  const svg = m.querySelector('svg'); svg.setAttribute('width', 200); svg.setAttribute('height', 200); st.append(m)
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:340px;text-align:center;font-size:110px;font-weight:600;letter-spacing:-.02em" id="w">cairnlight</div>`))
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:500px;text-align:center;font-size:46px" id="g">Fixes that were <span class="acc" style="font-weight:600">run</span>, not guessed.</div>`))
+  st.append($(`<div class="abs" style="left:390px;top:640px;width:1300px;font-size:30px;line-height:2" id="k"><div><span style="font-family:Pix;color:var(--accent-ink);display:inline-block;width:150px">site</span>ankur17nith.github.io/Cairnlight</div><div><span style="font-family:Pix;color:var(--accent-ink);display:inline-block;width:150px">code</span>github.com/Ankur17nith/Cairnlight</div><div><span style="font-family:Pix;color:var(--accent-ink);display:inline-block;width:150px">realm</span>gno.land/r/nym-cairnlight001/cairnlight/v0 <span style="color:var(--muted)">(onyx-1)</span></div></div>`))
+  st.append($(`<div class="abs" style="left:0;width:1920px;top:960px;text-align:center;font-size:22px;color:var(--muted)" id="f">Built for the Gnome Tavern hackathon on Gno.land · MIT licensed · testnet only</div>`))
+}, update(t, st) {
+  const L = 0.5, q = (id) => st.querySelector('#' + id)
+  st.querySelectorAll('circle').forEach((c, i, a) => { c.style.opacity = prog(t, (i / a.length) * 0.8, 0.3) })
+  show(q('w'), t, 0.3); show(q('g'), t, L + 0.5); show(q('k'), t, L + 2.4); show(q('f'), t, L + 3.0)
+}}
+
+// backgrounds for composited shots (site captures and the owner's recordings)
+S.browser = { cls: 'paper', init(st) {
+  st.append($(`<div class="abs" style="left:100px;top:36px;width:1720px;height:40px;background:#e2d9c2;border:1px solid var(--line);border-bottom:none;display:flex;align-items:center;gap:10px;padding:0 16px"><span class="dot" style="background:#cfc4a8"></span><span class="dot" style="background:#cfc4a8"></span><span class="dot" style="background:#cfc4a8"></span><div style="margin-left:24px;flex:1;height:26px;background:var(--card);border:1px solid var(--line);font-size:17px;line-height:24px;padding:0 14px;color:var(--muted)">🔒 ankur17nith.github.io/Cairnlight</div></div>`))
+  st.append($(`<div class="abs" style="left:100px;top:76px;width:1720px;height:968px;background:#000"></div>`))
+}, update() {}}
+S.adena = { cls: 'night', init(st) {
+  st.append($(`<div class="abs lbl" style="left:80px;top:46px">REAL TRANSACTION · ADENA WALLET · ONYX-1 · 2026-12-17</div>`))
+}, update() {}}
+S.readback = { cls: 'night', init(st) {
+  st.append($(`<div class="abs lbl" style="left:120px;top:250px">READ BACK FROM THE CHAIN · gnokey query vm/qrender</div>`))
+  st.append($(`<div class="abs term" style="left:100px;top:310px;width:1720px;height:250px;background:#1b1b1b"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span style="margin-left:14px">~/Cairnlight</span></div></div>`))
+  st.append($(`<div class="abs" style="left:120px;top:640px;font-size:34px;line-height:1.6"><span class="am" style="font-family:Pix;font-size:30px">33 cards</span> <span style="color:var(--nmuted)">posted as drafts ·</span> <span class="am" style="font-family:Pix;font-size:30px">1 question</span> <span style="color:var(--nmuted)">— the one asked from the site</span></div>`))
+}, update() {}}
+
+let cur = null
+window.setScene = (name) => { const st = document.getElementById('stage'); st.innerHTML = ''; st.className = S[name].cls; S[name].init(st); cur = S[name]; cur.update(0, st) }
+window.render = (t) => cur.update(t, document.getElementById('stage'))
+window.ready = (async () => { await document.fonts.load('600 40px Plex'); await document.fonts.load('400 40px Plex'); await document.fonts.load('500 40px Plex'); await document.fonts.load('400 40px Pix'); await document.fonts.load('600 40px Pix'); await preload(); return true })()
+</script></body></html>

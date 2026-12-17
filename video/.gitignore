@@ -1,0 +1,11 @@
+renders/
+vo/
+models/
+fonts_ttf/
+scenes/fonts/
+scenes/*.svg
+scenes/why.json
+why.txt
+words.json
+music.wav
+*.mp4

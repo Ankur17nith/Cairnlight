@@ -1,6 +1,8 @@
 # Video plan
 
-The script with exact commands is [`demo-script.md`](demo-script.md). This page is the production plan around it. **I have not recorded or rendered anything**, and I do not have the owner's video style reference, so none of this fixes a style.
+> **Superseded.** The video was made on 2026-12-17 from [`video/`](../video/); its script is [`video/script.md`](../video/script.md). This page is the plan written before the realm was deployed and is kept for the record.
+
+The script with exact commands is [`demo-script.md`](demo-script.md). This page is the production plan around it.
 
 ## What is blocked
 

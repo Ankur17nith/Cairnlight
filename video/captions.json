@@ -1,0 +1,17 @@
+{
+"01": "Gno moves fast. Run code written for the last release, and you get this. | It doesn't tell you the standard library was split into new chain packages. | Old tutorials, forum answers, and most AI assistants | still give you the old answer.",
+"02": "Advice goes stale within a release or two. | And nothing tells you which fix still works.",
+"03": "This is Cairnlight: a registry of error fixes for Gno, | where a fix has to be run before it counts. | A cairn is the stack of stones a hiker leaves, to say: this way is safe.",
+"04": "Here's how it works. | The raw error is fingerprinted into a stable ID, with paths and line numbers stripped out. | A card under that ID holds broken code, fixed code, and a test. | Two other accounts run it, and each one stakes tokens on the result. | If they disagree, the majority takes the loser's stake.",
+"05": "This is the live site. | Paste an error, and you get a fix that was actually run.",
+"06": "Every error gets a class and a stable fingerprint, | so the same mistake finds the same card, whatever file or line it came from.",
+"07": "A fix only counts when the broken code reproduces the error, and the fixed code passes, | checked by verifiers who are not the author.",
+"08": "When a new release ships, every card runs again. | Between v1.7.1 and v1.8.0, four of 35 cards stopped reproducing, | because the release fixed the bug. | They're shown as gone, not silently kept.",
+"09": "Stuck on an error nobody has covered? Ask on chain. | This is a real question, sent from the live site with the Adena wallet, | to the realm on the onyx-1 test network.",
+"10": "Reading the realm back from the chain: 33 cards, and that one question.",
+"11": "From your terminal, pipe a failing test into the cairnlight command. | AI coding agents get the same lookup over MCP, | with proven cards only, by default.",
+"12": "Do the cards actually help a model? | I ran a first benchmark on one open model: 19 of 20 tasks, with and without the cards. | No difference shown yet, and I'd rather say that than invent one.",
+"13": "36 cards reproduce and pass on v1.8.0. | More than 350 tests run on every commit, | and every payout is pulled, never pushed.",
+"14": "What's not done yet: no card is proven on chain, because that needs two outside verifiers. | The site still reads local cards. | And two accounts agreeing is not proof of honesty.",
+"15": "Cairnlight. Fixes that were run, not guessed."
+}
