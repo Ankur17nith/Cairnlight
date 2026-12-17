@@ -38,7 +38,7 @@ First tagged release. Pre-alpha: tested on a local node, not deployed.
 
 ### Known issues
 
-- `PostCard` splits its fingerprints argument on commas, so a fingerprint containing a comma is rejected (found on onyx-1: the `init-with-arguments` and `shadowed-const-crash` cards). Needs a new realm version.
+- `PostCard` splits its fingerprints argument on commas, so a fingerprint containing a comma is rejected (found on onyx-1: the `init-with-arguments`, `shadowed-const-crash` and `unexported-field` cards). Needs a new realm version.
 
 ### Known limits
 
