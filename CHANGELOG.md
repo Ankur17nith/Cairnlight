@@ -11,6 +11,7 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 ### Changed
 
 - `docs/submission.md` and `docs/STATUS.md` record the submission, the video and the missing mainnet deployment.
+- The top bar stays on one line at every width. On phones up to 440px the logo shows only its mark and the buttons are tighter; the section links hide below 860px instead of 760px, and header buttons never wrap. Before, at 375px the theme and wallet buttons broke onto two lines, and at about 800px all three did.
 
 ## [0.1.1] - 2026-12-17
 
