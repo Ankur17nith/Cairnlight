@@ -4,8 +4,19 @@ All notable changes. The format follows [Keep a Changelog](https://keepachangelo
 
 ## [Unreleased]
 
+### Added
+
+- The demo video's link (https://youtu.be/GJI1iYV8spo) on the site, as a button under the headline and in the footer, and at the top of the README.
+
 ### Changed
 
+- `docs/submission.md` and `docs/STATUS.md` record the submission, the video and the missing mainnet deployment.
+
+## [0.1.1] - 2026-12-17
+
+### Changed
+
+- The demo video drops the "not done yet" scene and runs 2:37; the known limits stay in the README.
 - `bench run` waits out rate limits and server errors (up to 8 retries, honouring a "try again in" hint) and marks tasks the API failed on as `errored`, with the run flagged `stopped: errors`, instead of counting them as model failures. Found when the first Groq run recorded every 429 as a failed task.
 - The Ask form and the vote panel now show a lasting result in the page (posted, or not sent and why) instead of only a 5-second toast, clear the form after a successful send, and show "Waiting for your wallet…" on the button. A new "On the chain now" panel reads the realm's counts and open questions from onyx-1 and refreshes after a send. Found by trying the live site with a real wallet.
 - Site texts that said nothing was deployed were updated; the footer says the card list still reads local files. The Ask section, the fixes list, the toolkit note, the verifiers note and the FAQ answer "Is anything live on the chain?" now say what is on onyx-1 and what the site still reads locally.

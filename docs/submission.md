@@ -1,6 +1,6 @@
 # Submission pack
 
-Prepared 2026-12-10, updated after the repository clean-up. **I have not submitted anything, tagged a release or posted anywhere. The owner does those.** Submissions close 2026-12-18 01:00 UTC (06:30 IST).
+Prepared 2026-12-10. **Submitted on DoraHacks by the owner on 2026-12-17**, before the 2026-12-18 01:00 UTC close. Releases `v0.1.0` and `v0.1.1` are tagged on GitHub. Demo video: https://youtu.be/GJI1iYV8spo
 
 ## Rules check, against what exists today
 
@@ -8,16 +8,19 @@ The rules as I understood them. I could not re-read the official page from this 
 
 | Rule | State | What is needed |
 |---|---|---|
-| Deployed on onyx-1, with the link | Met on 2026-12-17: `gno.land/r/nym-cairnlight001/cairnlight/v0` (and `gno.land/p/nym-cairnlight001/errfp/v0`). The realm renders; it holds no cards until some are posted. | A funded onyx-1 key and a namespace. Then `docs/deploy-onyx.md`: deploy `p/errfp`, then the realm, with `CAIRNLIGHT_DEPLOY_MNEMONIC` set on your machine. |
+| Deployed on onyx-1, with the link | Met on 2026-12-17: `gno.land/r/nym-cairnlight001/cairnlight/v0` (and `gno.land/p/nym-cairnlight001/errfp/v0`), at https://onyx.testnets.gno.land/r/nym-cairnlight001/cairnlight/v0. It holds 33 draft cards and 1 question. | None. |
 | Public repo | Met: the repository is public (checked through the GitHub API on 2026-12-10). CodeQL passes on it. | None. |
 | A real Gno realm or package, with tests | Met locally: realm and package, 84 realm unit tests, filetests and two local-node scripts. | |
 | README | Met. | |
-| Demo video | **Made 2026-12-17**, 2:37. Script and shot list in [`video/script.md`](../video/script.md); rebuilt from [`video/`](../video/). | Upload it (YouTube or similar, unlisted is fine) and put the link below. |
+| Demo video | Met: https://youtu.be/GJI1iYV8spo (2:37, made 2026-12-17). Script and shot list in [`video/script.md`](../video/script.md); rebuilt from [`video/`](../video/). | None. |
 | No "Gno" at the start of the name | Met: Cairnlight. | |
 | No faked usage | Met so far: there is no usage. The site labels samples as samples, and the bench shows an empty state. | Do not fund your own cards or verifiers to make numbers appear; the rules treat that as disqualifying. |
 | Testnet only | Met. Nothing touches mainnet. | |
+| Mainnet deployment (added by the organisers in December) | Not met. The deploy address held 0 GNOT on gnoland-1 when I checked on 2026-12-17, because the build passed screening after the second GNOT batch. The BUIDL says so in its first two lines. | Mainnet GNOT, then a deploy from the owner's machine. Mainnet paths are permanent, so the comma bug in Known limits should be fixed first. |
 
 ## Order of operations for the owner
+
+All done by 2026-12-17 except the benchmark re-run on a second model. Kept as the record of what was needed.
 
 1. Make the repo public.
 2. Post the starter cards to the deployed realm with `cairnlight seed -post` (see docs/cards.md). Put the real path in the README and in `VITE_REALM`.
@@ -50,9 +53,9 @@ The rules as I understood them. I could not re-read the official page from this 
 
 **Built with.** Gno (realm and `p/` package), Go (CLI, MCP server on the official SDK, verifier), TypeScript and React (site), Playwright and axe-core for browser and accessibility checks.
 
-**Links.** Repository: https://github.com/Ankur17nith/Cairnlight (after it is public). Realm on onyx-1: `gno.land/r/nym-cairnlight001/cairnlight/v0`. Video: (link, once uploaded).
+**Links.** Repository: https://github.com/Ankur17nith/Cairnlight. Site: https://ankur17nith.github.io/Cairnlight/. Realm on onyx-1: `gno.land/r/nym-cairnlight001/cairnlight/v0`. Video: https://youtu.be/GJI1iYV8spo.
 
-## Share copy (drafts, not posted)
+## Share copy (drafts, not posted by me)
 
 > Gno says `package std is not in std` and stops there. Cairnlight is a registry of error-to-fix cards where each fix was actually run: two other accounts stake GNOT to say so. Pre-alpha, testnet only, built for the Gnome Tavern hackathon. Repo and demo: (links)
 

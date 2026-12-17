@@ -16,6 +16,8 @@
 
 ![The site's front page](docs/screenshots/hero.png)
 
+**Demo video (2:37):** https://youtu.be/GJI1iYV8spo · **Site:** https://ankur17nith.github.io/Cairnlight/ · **Realm on onyx-1:** [gno.land/r/nym-cairnlight001/cairnlight/v0](https://onyx.testnets.gno.land/r/nym-cairnlight001/cairnlight/v0)
+
 ## Contents
 
 - [Cairnlight in 60 seconds](#cairnlight-in-60-seconds)
@@ -54,7 +56,7 @@ It does not say that `std` was split into `chain`, `chain/runtime` and `chain/ba
 | **What is proven** | 36 cards each reproduce their error and pass when fixed, on Gno v1.8.0. The realm passes its tests. The benchmark's scoring is checked without a model. |
 | **What is not done** | The benchmark has one weak result (below), no attested (proven) card on the chain, and no wallet test beyond one connect and one question. |
 
-I built this for the Gnome Tavern hackathon on Gno.land (submissions close 2026-12-18 01:00 UTC).
+I built this for the Gnome Tavern hackathon on Gno.land and submitted it on 2026-12-17. The demo video is at https://youtu.be/GJI1iYV8spo; its script and the files that build it are in [`video/`](video/).
 
 ## Try it in two minutes
 
