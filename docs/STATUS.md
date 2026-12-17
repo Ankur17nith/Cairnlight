@@ -1,9 +1,10 @@
 # Status
 
-As of 2026-12-10. Everything works on a local node and in tests. Nothing is deployed on a public chain.
+As of 2026-12-17. The realm is deployed on onyx-1 and renders; the starter cards are not posted yet. The rest was tested on a local node.
 
 ## Done
 
+- The realm and its normalizer package are deployed on onyx-1: `gno.land/r/nym-cairnlight001/cairnlight/v0`.
 - The site is live on GitHub Pages: https://ankur17nith.github.io/Cairnlight/ (static; checked 2026-12-17).
 - Error fingerprinting in Go and inside the Gno VM, with a measured coverage report.
 - The realm: cards, questions, the proof protocol with stakes and slashing, bounties, drift runs, benchmark results, declared agents, gnoweb pages. 84 unit tests, filetests and two scripts with real accounts on a local node.
@@ -18,8 +19,7 @@ As of 2026-12-10. Everything works on a local node and in tests. Nothing is depl
 
 | Item | Needs |
 |---|---|
-| The realm on onyx-1 | A funded onyx-1 key (set as `CAIRNLIGHT_DEPLOY_MNEMONIC`) and a registered namespace |
-| Gas and deposits on onyx-1 | The deployment above |
+| Gas and deposits for card, proof and bounty calls on onyx-1 | Posting cards from a funded key |
 | Benchmark results for any model | A model to run: a local Ollama needs nothing; a hosted provider needs its free-tier key. See [`bench.md`](bench.md). |
 | A real-wallet transaction from the site | The deployment above and an Adena wallet |
 | The demo video | A recording; see [`video-plan.md`](video-plan.md) |

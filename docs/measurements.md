@@ -34,7 +34,19 @@ I looked at each limit against the numbers above and the stress test (`stress_te
 
 I did not find a limit that needed loosening or tightening beyond adding caps for the new agent list. If onyx-1 prices storage differently the deposit column changes and the rate limit is worth another look.
 
+## On onyx-1 (2026-12-17)
+
+The deploy was simulated on onyx-1 before it was sent (`scripts/deploy-onyx.sh --simulate`, gas price 1 ugnot per 1,000 gas):
+
+| Step | Gas used |
+|---|---|
+| Deploy `p/nym-cairnlight001/errfp/v0` | 17,049,711 |
+| Deploy the realm `r/nym-cairnlight001/cairnlight/v0` | 101,180,937 |
+| Register the name `nym-cairnlight001` | more than 20,000,000 (a 20M limit failed at 32,255,225) |
+
+These are the chain's estimates before sending. I did not record the storage deposit the deploy was charged, and no card, attestation or bounty call has been made on onyx-1 yet, so those rows above are still the local-node numbers.
+
 ## Not measured
 
 - Gas of `Render` on a large corpus: the unit-test VM reports no gas, and the local node's `qrender` does not print it. The stress test only shows that pages stay bounded.
-- Anything on onyx-1. Re-run `scripts/gno-integration.sh` for the local figures, and repeat the calls on onyx-1 after deploy.
+- The card, attestation, bounty and withdraw calls on onyx-1. Re-run `scripts/gno-integration.sh` for the local figures, and repeat the calls on onyx-1 once cards are posted.

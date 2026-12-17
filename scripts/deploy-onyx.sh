@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.."
 CHAIN_ID="onyx-1"
 REMOTE="${REMOTE:-https://rpc.onyx.testnets.gno.land:443}"
 GAS_FEE="${GAS_FEE:-1000000ugnot}"
-GAS_WANTED="${GAS_WANTED:-100000000}"
+GAS_WANTED="${GAS_WANTED:-200000000}"
 GNOKEY=".tools/bin/gnokey"
 
 mode="${1:-}"

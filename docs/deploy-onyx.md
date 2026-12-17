@@ -33,3 +33,10 @@ Tested, on 2026-11-30:
 ## One finding while building this
 
 `gnokey add -recover` reads the seed phrase first and the password twice after it. My first version had them the other way round and every valid key was rejected with a message I had thrown away. The script now shows the first line `gnokey` gives for a failure.
+
+## What the real deploy needed (2026-12-17)
+
+- Registering the name through `r/sys/namereg/v0` took more than 20 million gas (it failed at 32.3 million), so use `-gas-wanted 60000000`.
+- The realm used 101,180,937 gas, over the script's old 100 million default. The default is now 200 million; it is only a ceiling, you pay for what is used.
+- Deploy `errfp` first (`--yes`), then the realm (`WHAT=realm --yes`). The realm cannot be simulated before its package exists.
+- A name with a hyphen, such as `nym-cairnlight001`, is valid on this chain, and the script now accepts it.

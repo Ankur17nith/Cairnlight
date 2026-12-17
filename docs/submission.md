@@ -8,7 +8,7 @@ The rules as I understood them. I could not re-read the official page from this 
 
 | Rule | State | What is needed |
 |---|---|---|
-| Deployed on onyx-1, with the link | **Not met.** Nothing is deployed. | A funded onyx-1 key and a namespace. Then `docs/deploy-onyx.md`: deploy `p/errfp`, then the realm, with `CAIRNLIGHT_DEPLOY_MNEMONIC` set on your machine. |
+| Deployed on onyx-1, with the link | Met on 2026-12-17: `gno.land/r/nym-cairnlight001/cairnlight/v0` (and `gno.land/p/nym-cairnlight001/errfp/v0`). The realm renders; it holds no cards until some are posted. | A funded onyx-1 key and a namespace. Then `docs/deploy-onyx.md`: deploy `p/errfp`, then the realm, with `CAIRNLIGHT_DEPLOY_MNEMONIC` set on your machine. |
 | Public repo | Met: the repository is public (checked through the GitHub API on 2026-12-10). CodeQL passes on it. | None. |
 | A real Gno realm or package, with tests | Met locally: realm and package, 84 realm unit tests, filetests and two local-node scripts. | |
 | README | Met. | |
@@ -20,7 +20,7 @@ The rules as I understood them. I could not re-read the official page from this 
 ## Order of operations for the owner
 
 1. Make the repo public.
-2. Deploy to onyx-1 (needs the key and namespace), record the realm path, then run `scripts/dev-seed.sh` or `cairnlight seed -post` to load the starter cards. Put the real path in the README and in `VITE_REALM`.
+2. Post the starter cards to the deployed realm with `cairnlight seed -post` (see docs/cards.md). Put the real path in the README and in `VITE_REALM`.
 3. Re-run the measurements in [`measurements.md`](measurements.md) on onyx-1 and replace the local figures. Do not leave the local ones labelled as onyx-1.
 4. Optional: run the benchmark ([`bench.md`](bench.md)) on a model you can reach. A local Ollama or a free-tier hosted key costs nothing; only then quote a number.
 5. Record the video, deploy the static site ([`deploy-site.md`](deploy-site.md)), tag `v0.1.0`:
@@ -44,13 +44,13 @@ The rules as I understood them. I could not re-read the official page from this 
 
 **What works today.** 36 starter cards, each proven on Gno v1.8.0 (four are bugs in v1.7.1 that v1.8.0 fixed). The realm with its protocol, bounties, drift and agent registry, with 84 unit tests plus account-level tests on a local node. A command line (`why`, `post`, `attest`, `verify`, `seed`, `matrix`, `mcp`, `bench`, `hunt`). A site with a lookup, a drift slider and a wallet layer. Measured gas and deposits per call on a local node.
 
-**What does not, yet.** The realm is not deployed on onyx-1, so there is no live chain to try. The static site is live at https://ankur17nith.github.io/Cairnlight/ (axe and the hero check passed against it on 2026-12-17); the site and the MCP server read local cards, not the chain. The benchmark has not been run on any model, so I make no claim about whether it helps an assistant. The wallet code has only met a mock. The proof protocol does not resist colluding verifiers. These are in the README's known limits.
+**What does not, yet.** The realm is deployed on onyx-1 but holds no cards yet (or only a few I posted), so there is little on the chain to try. The static site is live at https://ankur17nith.github.io/Cairnlight/ (axe and the hero check passed against it on 2026-12-17); the site and the MCP server read local cards, not the chain. The benchmark has not been run on any model, so I make no claim about whether it helps an assistant. The wallet code has only met a mock. The proof protocol does not resist colluding verifiers. These are in the README's known limits.
 
 **Try it.** `git clone`, `go build ./cmd/cairnlight`, and the two-minute lookup in the README. `make gate` runs everything.
 
 **Built with.** Gno (realm and `p/` package), Go (CLI, MCP server on the official SDK, verifier), TypeScript and React (site), Playwright and axe-core for browser and accessibility checks.
 
-**Links.** Repository: https://github.com/Ankur17nith/Cairnlight (after it is public). Realm: (onyx-1 path, once deployed). Video: (link, once recorded).
+**Links.** Repository: https://github.com/Ankur17nith/Cairnlight (after it is public). Realm on onyx-1: `gno.land/r/nym-cairnlight001/cairnlight/v0`. Video: (link, once recorded).
 
 ## Share copy (drafts, not posted)
 

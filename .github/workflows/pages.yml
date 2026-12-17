@@ -29,6 +29,8 @@ jobs:
         env:
           VITE_BASE: /Cairnlight/
           VITE_SITE_URL: https://ankur17nith.github.io/Cairnlight/
+          VITE_RPC_URL: https://rpc.onyx.testnets.gno.land
+          VITE_REALM: gno.land/r/nym-cairnlight001/cairnlight/v0
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

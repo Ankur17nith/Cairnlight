@@ -12,7 +12,7 @@ npm run build            # output in web/dist
 
 - `VITE_BASE` sets a sub-path (for GitHub Pages at `/<repo>/`), default `/`.
 - `VITE_SITE_URL` makes the build add Open Graph and Twitter tags with an absolute image URL (`/brand/og.png`); without it the tags are left out, because a relative image URL does not work for link previews.
-- `VITE_REALM` turns on the write buttons (vote, ask). Leave it unset until a realm exists; the buttons stay off and say why. The site does not read cards from the chain yet whatever this is set to.
+- `VITE_REALM` turns on the write buttons (vote, ask). Leave it unset when there is no realm; the buttons stay off and say why. The site does not read cards from the chain yet whatever this is set to.
 - Any static host works: copy `web/dist`. There is no server code, no cookie and no analytics.
 
 Check a deploy with `node scripts/web-a11y-check.cjs <url>` and `node scripts/web-hero-check.cjs <url>`, and run Lighthouse as in [`perf-baseline.md`](perf-baseline.md).
