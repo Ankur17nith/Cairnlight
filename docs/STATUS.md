@@ -1,6 +1,6 @@
 # Status
 
-As of 2026-12-17. The realm is deployed on onyx-1 and renders; the starter cards are not posted yet. The rest was tested on a local node.
+As of 2026-12-17. The realm is deployed on onyx-1 and renders; one starter card (`std-import`) is posted as a draft; the rest are not. The rest was tested on a local node.
 
 ## Done
 
