@@ -5,7 +5,7 @@ SEGS = [  # (video, vo, vo offset inside the segment, kind)
  ("renders/how.mp4","04",0.5,"full"), ("renders/site_hero.mp4","05",0.4,"site"), ("renders/site_errors.mp4","06",0.4,"site"),
  ("renders/site_proof.mp4","07",0.4,"site"), ("renders/site_drift.mp4","08",0.4,"site"), ("renders/adena.mp4","09",0.4,"full"),
  ("renders/readback.mp4","10",0.4,"full"), ("renders/cli.mp4","11",0.4,"full"), ("renders/site_bench.mp4","12",0.4,"site"),
- ("renders/numbers.mp4","13",0.4,"full"), ("renders/limits.mp4","14",0.4,"full"), ("renders/close.mp4","15",0.5,"full")]
+ ("renders/numbers.mp4","13",0.4,"full"), ("renders/close.mp4","15",0.5,"full")]
 dur = lambda f: float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]).decode())
 words = json.load(open("words.json")); caps = json.load(open("captions.json"))
 # 1. composite site captures into the browser frame

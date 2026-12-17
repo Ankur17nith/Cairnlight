@@ -52,10 +52,6 @@
   "Thirty-six cards reproduce and pass on version one point eight. More than three hundred and fifty tests run on every commit, and every payout is pulled, never pushed."
  ],
  [
-  "14",
-  "What's not done yet: no card is proven on chain, because that needs two outside verifiers. The site still reads local cards. And two accounts agreeing is not proof of honesty."
- ],
- [
   "15",
   "Cairnlight. Fixes that were run, not guessed."
  ]

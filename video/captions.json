@@ -12,6 +12,5 @@
 "11": "From your terminal, pipe a failing test into the cairnlight command. | AI coding agents get the same lookup over MCP, | with proven cards only, by default.",
 "12": "Do the cards actually help a model? | I ran a first benchmark on one open model: 19 of 20 tasks, with and without the cards. | No difference shown yet, and I'd rather say that than invent one.",
 "13": "36 cards reproduce and pass on v1.8.0. | More than 350 tests run on every commit, | and every payout is pulled, never pushed.",
-"14": "What's not done yet: no card is proven on chain, because that needs two outside verifiers. | The site still reads local cards. | And two accounts agreeing is not proof of honesty.",
 "15": "Cairnlight. Fixes that were run, not guessed."
 }

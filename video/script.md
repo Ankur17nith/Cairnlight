@@ -1,6 +1,6 @@
-# Demo video script (2:49)
+# Demo video script (2:37)
 
-Made 2026-12-17. The order follows the films I looked at before writing it: the problem first, then how it works, then the product doing the thing, then what is measured and what is not done.
+Made 2026-12-17. The order follows the films I looked at before writing it: the problem first, then how it works, then the product doing the thing, then what is measured. The known limits are in the README, not in the film.
 
 `scene` = drawn in `scenes/scenes.html`. `site` = the real site, recorded frame by frame from the Pages build. `recording` = my own screen recording, cropped.
 
@@ -19,7 +19,6 @@ Made 2026-12-17. The order follows the films I looked at before writing it: the 
 | 11 | 12.2 | scene `cli`: `gno test . 2>&1 \| cairnlight why` against the realm on onyx-1, with its real output; the three MCP tools. | From your terminal, pipe a failing test into the cairnlight command. AI coding agents get the same lookup over MCP, with proven cards only, by default. |
 | 12 | 13.7 | site: the bench section, 19 of 20 in both arms, and its smoke-test note. | Do the cards actually help a model? I ran a first benchmark on one open model: 19 of 20 tasks, with and without the cards. No difference shown yet, and I'd rather say that than invent one. |
 | 13 | 12.2 | scene `numbers`: 36, 33, 350+, pull. | 36 cards reproduce and pass on v1.8.0. More than 350 tests run on every commit, and every payout is pulled, never pushed. |
-| 14 | 13.0 | scene `limits`: the three things that are not done. | What's not done yet: no card is proven on chain, because that needs two outside verifiers. The site still reads local cards. And two accounts agreeing is not proof of honesty. |
 | 15 | 8.0 | scene `close`: the name, the line, the site, the code and the realm path. | Cairnlight. Fixes that were run, not guessed. |
 
 ## What was changed in the recordings

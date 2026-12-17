@@ -12,7 +12,7 @@ The rules as I understood them. I could not re-read the official page from this 
 | Public repo | Met: the repository is public (checked through the GitHub API on 2026-12-10). CodeQL passes on it. | None. |
 | A real Gno realm or package, with tests | Met locally: realm and package, 84 realm unit tests, filetests and two local-node scripts. | |
 | README | Met. | |
-| Demo video | **Made 2026-12-17**, 2:49. Script and shot list in [`video/script.md`](../video/script.md); rebuilt from [`video/`](../video/). | Upload it (YouTube or similar, unlisted is fine) and put the link below. |
+| Demo video | **Made 2026-12-17**, 2:37. Script and shot list in [`video/script.md`](../video/script.md); rebuilt from [`video/`](../video/). | Upload it (YouTube or similar, unlisted is fine) and put the link below. |
 | No "Gno" at the start of the name | Met: Cairnlight. | |
 | No faked usage | Met so far: there is no usage. The site labels samples as samples, and the bench shows an empty state. | Do not fund your own cards or verifiers to make numbers appear; the rules treat that as disqualifying. |
 | Testnet only | Met. Nothing touches mainnet. | |
