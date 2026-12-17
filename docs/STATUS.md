@@ -20,7 +20,7 @@ As of 2026-12-17. The realm is deployed on onyx-1 and renders; 33 of the 36 star
 | Item | Needs |
 |---|---|
 | Gas and deposits for card, proof and bounty calls on onyx-1 | Posting cards from a funded key |
-| Benchmark results for any model | A model to run: a local Ollama needs nothing; a hosted provider needs its free-tier key. See [`bench.md`](bench.md). |
+| A benchmark that can tell the arms apart | A weaker model or harder tasks, and several samples per task. One model has been run: no difference ([`bench.md`](bench.md)). |
 | More real-wallet coverage (vote, a rejected transaction, another wallet) | An Adena wallet and testnet funds |
 | The demo video | A recording; see [`video-plan.md`](video-plan.md) |
 

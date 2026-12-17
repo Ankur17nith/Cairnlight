@@ -2,10 +2,13 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestToOpenAIKeepsTheConversationShape(t *testing.T) {
@@ -129,4 +132,25 @@ func TestNewAPIClientRules(t *testing.T) {
 	if _, err := newAPIClient(apiAnthropic, "", "ANTHROPIC_API_KEY"); err == nil {
 		t.Fatal("anthropic without a key accepted")
 	}
+}
+
+func TestRetryDelayReadsTheServersHint(t *testing.T) {
+	err := errors.New("HTTP 429: Rate limit reached ... Please try again in 6s. Need more tokens?")
+	if !retryable(err) {
+		t.Fatal("a 429 should be retried")
+	}
+	if d := retryDelay(err, 0); d < 6*time.Second || d > 9*time.Second {
+		t.Fatalf("delay %v, want about 8s", d)
+	}
+	if retryable(errors.New("HTTP 401: bad key")) {
+		t.Fatal("a 401 must not be retried")
+	}
+	if d := retryDelay(errors.New("HTTP 503"), 10); d != 60*time.Second {
+		t.Fatalf("backoff should cap at 60s, got %v", d)
+	}
+}
+
+func TestMain(m *testing.M) {
+	maxAPIRetries = 0 // error-path tests must not sit through real backoff
+	os.Exit(m.Run())
 }

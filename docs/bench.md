@@ -1,6 +1,6 @@
 # Cairnlight-Bench
 
-The question: does a model write working Gno more often when it can look the error up in a card? The harness is built and its scoring is checked. **No model has been run yet.** It works with any provider (see "Running it"), including a local model that costs nothing, but nobody has pointed it at one. This page has no results to report, and nothing on the site is estimated.
+The question: does a model write working Gno more often when it can look the error up in a card? The harness is built and its scoring is checked. **One model has been run (2026-12-17, see "First result") and it showed no difference.** It works with any provider (see "Running it"), including a local model that costs nothing, but nobody has pointed it at one. This page has no results to report, and nothing on the site is estimated.
 
 ## The tasks
 
@@ -64,3 +64,18 @@ Go tests against a fake Anthropic API that behaves like a model: with no tools i
 - Cards were written by me, for errors I could reproduce, so the tasks skew to compile errors and simple panics.
 - The harness uses `max_tokens` and a turn limit but no sampling settings, so a rerun can differ.
 - The harness talks to the API directly rather than through a coding agent, so it measures "model plus lookup tool", not "Claude Code plus MCP".
+
+## First result (2026-12-17)
+
+One model, `openai/gpt-oss-120b` through Groq's free tier, one sample per task, arms `without` and `cards-heldout` (the `cards` arm was not run). Run files and every transcript are in `bench/results/20261217-164552/`.
+
+| Arm | Passed | Tool calls | Input / output tokens |
+|---|---|---|---|
+| without | 19 of 20 | 0 | 7,253 / 6,600 |
+| cards-heldout | 19 of 20 | 2 (in 2 of 20 tasks) | 15,245 / 4,982 |
+
+The same task, `t-std-import`, failed in both arms. In the card arm the model looked a card up in only 2 of 20 tasks, so mostly it did not use the tool at all.
+
+What this does and does not say. It does not show the cards help, and it does not show they don't. A strong model already writes correct fixes for most of these 20 errors, so there is little room for a card to add anything (a ceiling effect). One model, one sample per task and 20 tasks is a smoke test: a difference of one task is noise. A weaker model, a harder task set, or several samples per task are the next experiments.
+
+Two problems in my harness showed up on the first attempt, and are fixed. Groq's free tier allows 10 requests a minute, and the first run recorded every rate-limit error as a failed task. That run was discarded and is not in the repository. The harness now waits out rate limits and server errors (up to 8 retries, using the server's "try again in" hint) and marks a task that still fails because of the API as `errored`, not as a failure of the model.

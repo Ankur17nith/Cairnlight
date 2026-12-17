@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -111,6 +112,7 @@ func genTasks(dir, target string, n int) ([]BenchTask, error) {
 type TaskResult struct {
 	Task         string `json:"task"`
 	Pass         bool   `json:"pass"`
+	Errored      bool   `json:"errored,omitempty"` // the API failed (after retries); not a verdict on the model
 	Reason       string `json:"reason,omitempty"`
 	ToolCalls    int    `json:"toolCalls"`
 	Turns        int    `json:"turns"`
@@ -133,7 +135,8 @@ type BenchRun struct {
 	ToolCalls int          `json:"toolCalls"`
 	InputTok  int          `json:"inputTokens"`
 	OutputTok int          `json:"outputTokens"`
-	Stopped   string       `json:"stopped,omitempty"` // "budget" when the token budget ended the run early
+	Stopped   string       `json:"stopped,omitempty"` // "budget" or "errors" when the run did not complete cleanly
+	Errored   int          `json:"errored,omitempty"` // tasks where the API failed after retries
 	Results   []TaskResult `json:"results"`
 }
 
@@ -185,7 +188,57 @@ type apiClient struct {
 	http      *http.Client
 }
 
+var retryAfter = regexp.MustCompile(`(?i)try again in (\d+(?:\.\d+)?)(ms|s|m)`)
+
+// retryable says whether an API error is worth waiting out: rate limits and server errors.
+func retryable(err error) bool {
+	m := err.Error()
+	return strings.Contains(m, "HTTP 429") || strings.Contains(m, "HTTP 500") || strings.Contains(m, "HTTP 502") ||
+		strings.Contains(m, "HTTP 503") || strings.Contains(m, "HTTP 504") || strings.Contains(m, "timeout") || strings.Contains(m, "EOF")
+}
+
+// retryDelay reads "Please try again in 6s" from the error when the server says so, else backs off.
+func retryDelay(err error, attempt int) time.Duration {
+	if m := retryAfter.FindStringSubmatch(err.Error()); m != nil {
+		v, _ := strconv.ParseFloat(m[1], 64)
+		d := time.Duration(v * float64(time.Second))
+		switch strings.ToLower(m[2]) {
+		case "ms":
+			d = time.Duration(v * float64(time.Millisecond))
+		case "m":
+			d = time.Duration(v * float64(time.Minute))
+		}
+		return d + 2*time.Second
+	}
+	d := time.Duration(5<<uint(attempt)) * time.Second
+	if d > 60*time.Second {
+		d = 60 * time.Second
+	}
+	return d
+}
+
+// maxAPIRetries is how many times a rate limit or server error is waited out. Tests set it to 0.
+var maxAPIRetries = 8
+
+// message sends one request, waiting out rate limits and server errors a few times.
 func (c apiClient) message(ctx context.Context, r apiRequest) (apiResponse, error) {
+	var out apiResponse
+	var err error
+	for attempt := 0; attempt <= maxAPIRetries; attempt++ {
+		out, err = c.messageOnce(ctx, r)
+		if err == nil || !retryable(err) || attempt == maxAPIRetries {
+			return out, err
+		}
+		select {
+		case <-ctx.Done():
+			return out, ctx.Err()
+		case <-time.After(retryDelay(err, attempt)):
+		}
+	}
+	return out, err
+}
+
+func (c apiClient) messageOnce(ctx context.Context, r apiRequest) (apiResponse, error) {
 	if c.style == apiOpenAI {
 		return c.messageOpenAI(ctx, r)
 	}
@@ -535,6 +588,8 @@ func benchRun(args []string, stdout, stderr io.Writer) int {
 				if err != nil {
 					fmt.Fprintf(stderr, "cairnlight bench run: %s/%s/%s: %v\n", m, arm, t.ID, err)
 					r.Reason = "error: " + err.Error()
+					r.Errored = true
+					run.Errored++
 				}
 				run.Results = append(run.Results, r)
 				if r.Pass {
@@ -545,13 +600,19 @@ func benchRun(args []string, stdout, stderr io.Writer) int {
 				run.OutputTok += r.OutputTokens
 				fmt.Fprintf(stdout, "%-32s %-14s %-34s pass=%v\n", m, arm, t.ID, r.Pass)
 			}
+			if run.Errored > 0 && run.Stopped == "" {
+				run.Stopped = "errors"
+			}
 			b, _ := json.MarshalIndent(run, "", "  ")
 			if err := os.MkdirAll(runDir, 0o755); err == nil {
 				_ = os.WriteFile(filepath.Join(runDir, run.ID+".json"), append(b, '\n'), 0o644)
 			}
-			if run.Stopped != "" {
+			if run.Stopped == "budget" {
 				fmt.Fprintln(stdout, "stopped: token budget reached; this run is incomplete and says so in its file")
 				return 1
+			}
+			if run.Errored > 0 {
+				fmt.Fprintf(stdout, "%d of %d tasks hit an API error after retries; those are not failures of the model, and the run file says so\n", run.Errored, len(tasks))
 			}
 		}
 	}
