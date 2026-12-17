@@ -22,7 +22,7 @@ export function Toolkit() {
     <div className="kit">
       <p className="cards-note">
         Build from a clone for now: there is no release binary yet. The MCP server reads the cards in a folder; it does
-        not read the chain until a realm is deployed.
+        not read the realm on onyx-1 yet.
       </p>
       <Block title="1. build the tool" text={BUILD} label="copy" />
       <Block title="2. look an error up" text={WHY} label="copy" />

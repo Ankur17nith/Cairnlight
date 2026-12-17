@@ -8,7 +8,7 @@ export interface Verifier {
 export type VerifierSource = 'sample' | 'chain'
 
 /**
- * Made-up rows, because nothing is deployed yet. The addresses are not real
+ * Made-up rows, because nobody has attested on onyx-1 yet. The addresses are not real
  * accounts. When the realm is live this reads Reputation(address) instead, and
  * the interface drops the notice.
  */

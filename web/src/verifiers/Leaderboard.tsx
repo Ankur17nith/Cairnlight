@@ -7,8 +7,8 @@ export function Leaderboard() {
   return (
     <div className="board">
       <p className="cards-note">
-        Sample addresses. Nothing is deployed yet, so these rows are made up; the realm's Reputation function will fill
-        this in.
+        Sample addresses. Nobody has attested on onyx-1 yet, so these rows are made up; the realm's Reputation function
+        will fill this in.
       </p>
       <ol className="board-list" aria-label="Verifiers by reputation (sample data)">
         {rows.map((v, i) => (

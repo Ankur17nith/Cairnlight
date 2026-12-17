@@ -42,7 +42,7 @@ export const SECTIONS: SectionContent[] = [
     code: 'FIX',
     title: 'Fixes that were',
     accent: 'run',
-    body: ['The cards, with who verified each one and on which release. Until the realm is deployed this is the starter set, run on a development machine.'],
+    body: ['The cards, with who verified each one and on which release. This list is the starter set, run on a development machine; the same cards are posted on onyx-1 as drafts, and the site does not read them from the chain yet.'],
   },
   {
     id: 'verifiers',
@@ -74,7 +74,7 @@ export const SECTIONS: SectionContent[] = [
     code: 'ASK',
     title: 'Ask about an',
     accent: 'error',
-    body: ['Post an error nobody has covered yet. Posting is off in this build because nothing is deployed on onyx-1; the form still gives you the exact command.'],
+    body: ['Post an error nobody has covered yet. With Adena connected, the question goes to the realm on onyx-1; without a wallet, the form gives you the exact gnokey command.'],
   },
   {
     id: 'faq',
@@ -89,7 +89,7 @@ export const SECTIONS: SectionContent[] = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'Is anything live on the chain?',
-    a: 'No. The realm is written and tested on a local node, but it is not deployed on onyx-1: that needs a funded key and a namespace. The cards on this site are the starter set, run on a development machine, and each one says so.',
+    a: 'Yes, on the onyx-1 test network: the realm is at gno.land/r/nym-cairnlight001/cairnlight/v0, with 33 starter cards posted as drafts. None is proven on-chain yet, because that needs two other verifiers. The card list on this site still reads local files.',
   },
   {
     q: 'What does "proven" mean?',
